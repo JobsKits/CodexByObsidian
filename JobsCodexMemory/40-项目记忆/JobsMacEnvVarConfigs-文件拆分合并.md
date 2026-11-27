@@ -2,7 +2,7 @@
 type: project-memory
 status: active
 scope: JobsMacEnvVarConfigs-file-parts
-repository: /Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/🌍JobsMacEnvVarConfigs
+repository: /Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs
 source: 2026-11-13 用户要求以 WindowsOS_11 的 split.command 和 merge.command 为蓝本补齐功能
 created: 2026-11-13
 updated: 2026-11-13

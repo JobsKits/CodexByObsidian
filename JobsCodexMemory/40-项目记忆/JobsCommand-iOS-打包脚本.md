@@ -13,7 +13,7 @@ tags:
   - shell
 ---
 
-# JobsCommand iOS 打包脚本
+# JobsCommand@SourceTree iOS 打包脚本
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 

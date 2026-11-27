@@ -2,9 +2,9 @@
 type: project-memory
 status: active
 scope: JobsCodexAccountSwitcher
-source: 用户于 2026-10-02 至 2026-10-28 明确要求
+source: 用户于 2026-10-02 至 2026-11-19 明确要求
 created: 2026-10-02
-updated: 2026-10-28
+updated: 2026-11-19
 tags:
   - python
   - codex-account-switcher
@@ -23,6 +23,7 @@ tags:
 - [一、已确认范围](#jobs-toc-heading-2)
 - [二、Token 用量与对话归属](#jobs-toc-heading-3)
 - [三、双平台主分支映射](#repository-branches)
+- [四、账户窗口交互](#account-switcher-interaction-20261119)
 
 </details>
 <!-- jobs-toc:end -->
@@ -61,5 +62,12 @@ tags:
 - 来源：用户于 2026-10-16 要求修正本仓远端分支；状态：已确认并实际核验；创建 / 更新：2026-10-16；适用仓库：`/Users/jobs/Documents/Github/JobsGenesis/JobsPythonTools.py/JobsCodexAccountSwitcher.py`。
 - 复用已有本地 `main`，对应 [**GitHub**](https://github.com) 与 [**Gitee**](https://gitee.com) 的 `main`；Gitee 默认分支为 `main`。本仓原先的远端目标 `gitee` 已替代（`superseded`），逐层推送不得按通用默认映射重建它。
 - 2026-10-28 用户明确指定本仓远端别名为 `Github` / `码云`，替代旧 `origin` / `gitee`；实际跟踪引用为 `Github/main` / `码云/main`，不改变本地 `main` 或提交历史。改名后原分支覆盖配置缺失，本轮已恢复仓库本地 `remote.码云.jobsPushBranch=main`；旧键 `remote.gitee.jobsPushBranch` 的记录已替代（`superseded`）。该例外不传给父仓、子仓或其它项目，不改变其它仓库默认的码云 `gitee` 目标与 OC 独立快照边界。脚本兼容和验证见[[SourceTree-脚本体系#remote-alias-push|远端改名与逐层推送]]。
+
+## 四、<span id="account-switcher-interaction-20261119">账户窗口交互</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 来源为用户于 2026-11-19 对账户切换工具的修复要求，状态 confirmed，创建及更新日期为 2026-11-19。适用工程 `/Users/jobs/Documents/Github/JobsGenesis/JobsPythonTools.py/JobsCodexAccountSwitcher.py`。
+- 打开或解锁账户库后须给出可见反馈。添加账户期间中断浏览器授权后应能结束本轮并继续操作。删除本地保存仅在选中账户时可用。
+- 主题与语言切换位于面板右上角。MacOS 中文面板标题为“Codex账户切换工具”，系统标题栏移除“Jobs · Codex 账户切换器”。
+- 保留双击切换并重启及既有账户右键操作，新增“启动 Codex”。自动重启后应延续从桌面图标启动时的应用语言偏好。成品与实机验证记录在本工程的 `项目相关报告/Codex账户切换工具资产盘点.md`。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

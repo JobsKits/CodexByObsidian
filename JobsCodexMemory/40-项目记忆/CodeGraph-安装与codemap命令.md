@@ -5,7 +5,7 @@ scope: codegraph-codemap
 repository: /Users/jobs/Documents/Github/JobsGenesis/JobsCommand@iOS
 source: 2026-10-17 用户明确要求三处集成，并确认全依赖链健康体检
 created: 2026-10-17
-updated: 2026-10-20
+updated: 2026-11-24
 tags:
   - codex-memory
   - project
@@ -44,7 +44,7 @@ tags:
 | --- | --- |
 | 独立安装器 | `/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@iOS/配置相关/【MacOS】⚙️安装代码地图CodeGraph.command/【MacOS】⚙️安装代码地图CodeGraph.command` |
 | 新系统入口 | `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】🆕新系统配置.command/【MacOS】🆕新系统配置.command` |
-| 命令源码 | `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/🌍JobsMacEnvVarConfigs/scripts/codemap.command/codemap.command` |
+| 命令源码 | `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs/scripts/codemap.command/codemap.command` |
 | 命令运行副本 | 当前用户 `.JobsMacEnv/Scripts/codemap.command`，并注册 `.local/bin/codemap` 及现行 entrypoints 函数 |
 
 新系统脚本已由根目录文件迁入同完整名称目录，同目录有 README。系统入口以自身位置定位相邻 `JobsCommand@iOS` 安装器，路径不依赖终端当前目录。CLI 安装与给业务项目建立地图分开。
@@ -61,7 +61,7 @@ tags:
 
 - 来源：用户于 2026-10-18 明确要求；状态：已确认；适用范围：`MacOS@Extension`。Finder 的“更新代码地图（.codegraph）”与既有 `codemap` 命令独立：健康 CLI 直接更新目标地图，CLI 缺失时允许在终端回车确认后经 Homebrew / Node/npm / 官方包安装链补齐。完整实现、版本兼容和目标隔离边界见 [[MacOS-Finder-扩展体系#五、更新目标文件夹代码地图|Finder 代码地图入口]]；本轮没有修改前两节列出的其它安装器或命令副本。
 
-- 来源：用户于 2026-10-20 明确要求 Windows / macOS 各提供代码地图右键入口，缺失时补齐安装，全部工具链均做健康体检；状态：需求已确认。macOS 保留 `JobsTerminalOpener` 既有兼容入口，每次运行均体检 CLI、zsh、SQLite / JSON、bash / curl / Git / CLT、Homebrew 与 Node/npm。健康独立 CLI 不需要的安装上游缺失只告警，真正进入安装链时必须逐层修复一次并复检。Node/npm 通道按官方 `1.6.2` 的 `>=20 <25` 范围识别兼容性，使用 Brew `node@24` 修复；只读诊断的 PATH 变化隔离在子 Shell。源码语法、真实 Swift 编译与隔离回归通过；新菜单产物仍需按安装器正常安装后在 Finder 验收。
+- 来源：用户于 2026-10-20 明确要求 Windows / macOS 各提供代码地图右键入口，缺失时补齐安装，全部工具链均做健康体检；状态：需求已确认。macOS 保留 `JobsTerminalOpener` 既有兼容入口，每次运行均体检 CLI、zsh、SQLite / JSON、bash / curl / Git / CLT、Homebrew 与 Node/npm。健康独立 CLI 不需要的安装上游缺失只告警，真正进入安装链时必须逐层修复一次并复检。初版 Node/npm 曾固定主版本区间。MacOS Finder 当前按 [[MacOS-Finder-扩展体系#codegraph-node-runtime-discovery-20261124|按真实能力选择 Node]] 执行。源码语法、真实 Swift 编译与隔离回归通过；新菜单产物仍需按安装器正常安装后在 Finder 验收。
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、CocoaPods 集成后的地图更新 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -70,6 +70,10 @@ tags:
 - 体检包括系统工具 / CLT、Brew 版本 / 配置 / doctor、Node 实际执行 / npm 只读配置、SQLite / JSON、CLI 接口和隔离样例建图。doctor 无关警告保留并按实际依赖可执行性判断，不借此修复其它 cask、tap 或未链接包。
 - 全局安装锁串行化环境修复，工程锁覆盖索引与导出；采用全局 `TRAPEXIT` 清理，避免 zsh 函数内 EXIT trap 提前触发。索引校验精确目标 DB schema 与 JSON 项目 / 输出路径、完整状态及待处理计数，拒绝地图符号链接；Apple SQLite 无 WAL sidecar 的只读兼容仅用于无 WAL 主库 schema，完整结果继续交 CLI 校验。
 - README 与实际挂载同步；隔离回归及真实 CLI 临时样例验证覆盖安装链与地图 / Markdown，未为验收运行真实 `pod install` 或业务工程构建。本地修改不代表已提交或推送。
+
+- <span id="ios-pod-codegraph-status-20261122">iOS CocoaPods 代码地图状态显示</span>：来源为用户 2026-11-22 提出的四工程终端日志要求，状态 confirmed，创建 / 更新 2026-11-22。Xcode 的 Install / Update 完整模式随各工程的 `post_integrate` 前台执行现有 CodeGraph 脚本，替代本节早期的异步调度。CLI 状态须在终端按 JSON 层级缩进展示，工程专用纯文本日志保留原始状态，解析失败如实报告。完整且已同步的业务索引如有文件解析诊断，保留数量告警并允许按原确认流程导出，解析失败文件可能缺少符号。隔离体检样例仍严格校验，索引未完成、重建未处理和真实工具失败继续报告失败。已用老 OC 用户日志中的完整状态与本机只读 schema 回放，复验 26 个文件的解析诊断返回告警并通过索引校验。
+
+- <span id="ios-pod-codegraph-enter-20261123">iOS 工程代码地图回车更新</span>。用户于 2026-11-23 确认，适用范围为 Swift、SwiftUI 与 OC 新旧基础工程的 CocoaPods 代码地图脚本。看到项目初始化 / 更新询问时，直接回车执行，任意非空输入后回车或输入结束则跳过。工具安装、修复、升级和 Markdown / Mermaid 导出以非空输入确认。CLI 报告需要全量重建时，仍须输入精确大写 `YES`。四工程语法检查与隔离终端回归通过，覆盖首次初始化、增量同步、非空与 EOF 跳过和全量重建确认。
 
 ## 五、<span id="windows-codegraph">Windows 目标地图更新入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

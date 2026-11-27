@@ -2,10 +2,10 @@
 type: project-memory
 status: active
 scope: JobsMacEnvVarConfigs-window-recording
-repository: /Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/🌍JobsMacEnvVarConfigs
+repository: /Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs
 source: 2026-11-14 用户要求从本地 screcord 蒸馏改写 .command，并先体检、补齐及复检依赖
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-11-21
 tags:
   - codex-memory
   - project
@@ -26,7 +26,9 @@ tags:
 
 ## 一、<span id="scope">已确认方向</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- 来源：用户于 2026-11-14 明确要求；状态：需求 confirmed。只录浏览器／明确窗口，不框选区域；从终端使用，不采用浏览器扩展。要求扫描本地第三方源码，蒸馏成目标环境配置仓库的 `.command`，依赖先体检、不满足则补齐并复检后再运行。
+- 来源：用户于 2026-11-14 明确要求；状态：需求 confirmed。只录明确选中的窗口，不框选区域；从终端使用，不采用浏览器扩展。要求扫描本地第三方源码，蒸馏成目标环境配置仓库的 `.command`，依赖先体检、不满足则补齐并复检后再运行。初始的浏览器默认范围已 `superseded`，见[默认枚举全部应用](#all-app-windows-by-default)。
+- <span id="all-app-windows-by-default">默认枚举全部应用</span>（2026-11-21，用户明确要求，confirmed）：`jrecord` 在终端用 fzf 搜索并单选一个可录的应用窗口，浏览器与其它应用进入同一默认列表；同一应用的多个窗口分别选择。`--list` 使用相同默认范围，`--browsers` 显式筛选浏览器，`--all` 显式列全部应用，选窗中也可切换范围。无标题辅助窗口仍通过 `--include-auxiliary` 诊断。
+  - 限定验证（2026-11-21，scoped-verified）：源码和本机短命令默认列出自建非浏览器 App 窗口，`--browsers` 滤除。真实 fzf 选中后生成 H.264 MP4（39 帧／1.3 秒／0 音轨），样本像素与自建窗口一致。已备份同步本机启动包及仓库安装面板的 jrecord 资源，面板 175 项资源哈希、严格签名和自检通过。
 - 上游只读参考仓为 `/Users/jobs/Documents/GitHub/3rd/screcord`，来源 [bcharleson/screcord](https://github.com/bcharleson/screcord)，本次基线 `c8d6e37f70301009fa8bc8b8a86686e1b65ab681`；未修改或提交上游。新包为 Jobs 独立实现，不以下载目录或上游构建产物作为运行依赖。
 - 用户同日补充 confirmed：工具 README 靠前明确写“参考自 screcord”，其中 screcord 必须超链接至原仓库。
 - 用户同日再次补充 confirmed：本仓 `scripts/` 下功能包按终端调用名命名，例如 `code.command` 对应短命令 `code`；本次窗口录屏统一为 `jrecord.command/` 内的 `jrecord.command`，旧中文包名已 `superseded`。本次实施范围为录屏包及真实调用引用，其它功能不纳入本轮重命名。

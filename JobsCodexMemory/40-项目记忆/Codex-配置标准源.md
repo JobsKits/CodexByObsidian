@@ -2,7 +2,7 @@
 type: project-memory
 status: active
 scope: codex-config
-repository: /Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/💻JobsCodexConfigs
+repository: /Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】💻JobsCodexConfigs
 created: 2026-07-15
 updated: 2026-11-14
 tags:
@@ -41,17 +41,17 @@ tags:
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、路径映射 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- 全局指导标准源：`/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/💻JobsCodexConfigs/AGENTS.md`。
+- 全局指导标准源：`/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】💻JobsCodexConfigs/AGENTS.md`。
 - `AGENTS.md` 运行态目标：`/Users/jobs/.codex/AGENTS.md`。
 - 用户级 Skills 标准仓库：`https://github.com/JobsKits/JobsSkills`。
 - Skills 运行态、内容最大集和基准工作树：`/Users/jobs/.agents/skills`。
-- Skills 备份态，同时是父仓子模块挂载：`/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/💻JobsCodexConfigs/skills`。
+- Skills 备份态，同时是父仓子模块挂载：`/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】💻JobsCodexConfigs/skills`。
 
 ## 二、<span id="skills-runtime-backup-sync">同步规则</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 来源：用户于 2026-10-21 明确要求；状态：已确认；适用范围：Jobs 自有 Skills；创建 / 更新：2026-10-21。绑定具体仓库或固定文件路径的专项内容，从原 `SKILL.md` 提取为同一 Skill 文件夹内、与 `SKILL.md` 同级的独立附件；主文件保留相对链接及命中范围下的必读入口，保留完整约束和验证，不另建 Skill、不机械拆通用目录或示例。长期维护规则归 `jobs-codex-config-audit`，README 的 `OS@Extension` 裸露安装 / 卸载入口规则归 `jobs-markdown-docs/README规范-OS@Extension脚本布局.md`。
 - 全局指导新增或修改先写 `JobsCodexConfigs/AGENTS.md`，再在同一任务结束前单向部署到 `/Users/jobs/.codex/AGENTS.md`，用 `cmp` 验证逐字节一致，不等待下次启动注入脚本或用户提醒。来源：用户于 2026-10-12 再次明确确认；状态：已确认；更新时间：2026-10-12。此次本地 AGENTS 同步确认不扩展为 Git 提交、推送、Skills 文件复制或 gitlink 更新授权。
-- <span id="skills-backup-git-pull"><span id="skills-backup-on-request">Skills 备份态仅部署与拉取</span></span>：来源：用户于 2026-11-13 明确要求运行态“不用每次都同步到备份态”，随后补充“以后也别改备份态。备份态只有在第一次使用的时候进行环境部署，以后都是拉取”；状态：confirmed；适用范围：本机用户级 Skills；创建 / 更新：2026-11-13。日常新增、修改或删除只维护运行态 `/Users/jobs/.agents/skills`；不直接编辑备份态 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/💻JobsCodexConfigs/skills`，不把运行态内容复制过去。备份态只在首次使用时进行环境部署，此后通过 Git 拉取更新；日常修改和审计均不自动拉取。全局 `AGENTS.md` 的同任务部署与 `cmp` 核验继续保留。
+- <span id="skills-backup-git-pull"><span id="skills-backup-on-request">Skills 备份态仅部署与拉取</span></span>：来源：用户于 2026-11-13 明确要求运行态“不用每次都同步到备份态”，随后补充“以后也别改备份态。备份态只有在第一次使用的时候进行环境部署，以后都是拉取”；状态：confirmed；适用范围：本机用户级 Skills；创建 / 更新：2026-11-13。日常新增、修改或删除只维护运行态 `/Users/jobs/.agents/skills`；不直接编辑备份态 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】💻JobsCodexConfigs/skills`，不把运行态内容复制过去。备份态只在首次使用时进行环境部署，此后通过 Git 拉取更新；日常修改和审计均不自动拉取。全局 `AGENTS.md` 的同任务部署与 `cmp` 核验继续保留。
 - 已替代（`superseded`，2026-11-13）：用户于 2026-11-03 确认的“只要写了运行态，都要立即同步备份态”及免重复确认的常驻同步授权；原适用范围为本机用户级 Skills 本地同步，创建于 2026-11-03，现执行[[#skills-backup-git-pull|备份态部署与拉取规则]]。
 - 已替代（`superseded`，2026-11-13 同日补充）：本轮曾拟定“用户明确要求备份 / 同步或主动运行人工入口时，按范围复制运行态到备份态”；用户后续明确禁止编辑备份态，该按需复制方案不再执行，改按[[#skills-backup-git-pull|备份态部署与拉取规则]]维护。
 - 获准进行备份态首次部署或后续 Git 拉取前，检查备份工作区并保护已有改动；目标存在独有修改、冲突或无法安全继续时保留现场并报告，不用复制运行态、反向覆盖、强制重置或清理目标独有文件消除差异。外援软链接不写穿上游，沿用既有所有权和 Git 排除边界。
@@ -85,14 +85,14 @@ tags:
 ## <span id="jobs-toc-heading-6" data-jobs-toc="v2">五、永久记忆与自动任务备份 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-04 在任务 `01a104bf-fb16-7f02-9185-4261501ba4fe` 明确要求；状态：已确认；适用范围：Obsidian 永久记忆及自动任务备份 / 恢复；创建 / 更新：2026-10-05。
-- 记忆仓库根目录 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/📒CodexByObsidian` 下的 `同步Obsidian记忆.command` 将本机记忆同步到相邻 `JobsCodexMemory`，项目内目标按脚本位置计算；源与目标相同时无需复制，不删除目标独有内容。
+- 记忆仓库根目录 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】📒CodexByObsidian` 下的 `同步Obsidian记忆.command` 将本机记忆同步到相邻 `JobsCodexMemory`，项目内目标按脚本位置计算；源与目标相同时无需复制，不删除目标独有内容。
 - 同目录 `Obsidian自动任务备份/同步Obsidian自动任务.command` 提供两个同步方向：本机自动任务同步至备份，或备份恢复至本机。恢复遇到不同的本机文件时，由操作者逐项选择保留本机或覆盖；覆盖前保存快照。自动任务运行态目录由用户环境动态解析，不硬编码本机路径。
 - 永久记忆 Vault 与自动任务配置备份是不同数据域；只在用户明确运行对应脚本时同步，不把整个 Vault 复制进 Skills 或运行态配置目录。
 
 ## <span id="jobs-toc-heading-7" data-jobs-toc="v2">六、用户级 Skills 手动双向同步 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 历史来源：用户于 2026-10-06 明确要求；原范围：`JobsCodexConfigs/skills` 与系统用户级 Skills 的人工选择同步；创建：2026-10-06；更新：2026-11-13；状态：`superseded`。旧人工双向复制入口对该备份目录的授权已被[[#skills-backup-git-pull|备份态部署与拉取规则]]替代，不再作为现行备份更新方式。
-- 历史脚本仍位于 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/💻JobsCodexConfigs/skills/同步Skills.command`；曾支持系统 `/Users/jobs/.agents/skills` → 当前目录，以及当前目录 → 系统两个方向，项目路径从自身位置计算、系统路径动态解析。保留脚本存在事实不表示继续授权复制。
+- 历史脚本仍位于 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】💻JobsCodexConfigs/skills/同步Skills.command`；曾支持系统 `/Users/jobs/.agents/skills` → 当前目录，以及当前目录 → 系统两个方向，项目路径从自身位置计算、系统路径动态解析。保留脚本存在事实不表示继续授权复制。
 - 历史交互能力：`fzf` 多选 Skill，第一项和默认光标为“全部同步”，直接回车选择全量，也可搜索并多选特定 Skill；这些能力不构成现行备份操作指引。
 - 历史保护能力：选择方向和范围、预览确认后复制，覆盖前备份目标、保留目标独有文件，排除根 Git 元数据、内置 Skills、插件缓存和脚本自身；外援软链接实体化且不写穿上游。当前不据此启动旧复制入口或修改备份态。
 - 2026-11-03 的常驻即时同步授权与 2026-11-13 本轮先拟定的按需复制方案均已 `superseded`；当前仅执行[[#skills-backup-git-pull|备份态部署与拉取规则]]。

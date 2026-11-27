@@ -4,7 +4,7 @@ status: active
 scope: JobsSystemMonitor
 source: 用户于 2026-10-15 要求双端整机监控，并反馈运行时抢焦点
 created: 2026-10-15
-updated: 2026-10-15
+updated: 2026-11-20
 tags:
   - python
   - system-monitor
@@ -24,6 +24,7 @@ tags:
 - [二、焦点约束与基线](#jobs-toc-heading-3)
 - [三、远端与母子仓库关联](#jobs-toc-heading-4)
 - [四、跨机器打包兼容性](#jobs-toc-heading-5)
+- [五、应用流量与面板入口](#jobs-system-monitor-process-traffic)
 
 </details>
 <!-- jobs-toc:end -->
@@ -64,5 +65,10 @@ tags:
 - 历史方案，已撤销（superseded，2026-10-15）：用户要求新系统最小成本启动，Python 必须通过自检后的 Brew 管理；助手曾将运行时发现 / uv 替代实现收口到随仓 `HomebrewSupport/python-runtime.zsh`，先更新或安装 Homebrew，再按业务版本检查 / 修复 Python。全 JobsGenesis 的公共实现与分发见 [[30-工作流决策/工作流决策#十三、Python 跨端软件依赖与打包收尾|Python 公共自检工作流]]；此阶段监控工具 66 项回归、公共 Python 54 项与 Homebrew 安装选择 15 项隔离回归通过，未执行真实环境安装或重新打包。监控子仓提交 `b1d3460` 已推送 Gitee 并核验，包含独立克隆所需公共模块；其它接入仓库仅本地修改，未提交或推送。
 
 - 用户同日明确纠正：每个涉及 Homebrew／Python 的脚本必须在自己的文件内，以具名函数独立封装完整自检；外置模块不是用户需求。监控入口已完整内嵌，相关外置目录已移出项目到临时恢复备份；Python57、Homebrew15及全部软件测试合计138项通过，包括没有任何支持目录的孤立中文、空格、新emoji路径测试。Brew／Python准备流程和业务版本边界保留，未执行真实安装、升级或重新打包。单文件内嵌版已提交 `2d7d31e` 并推送 Gitee；外置方案的 `b1d3460` 仅为历史记录。
+
+## 五、<span id="jobs-system-monitor-process-traffic">应用流量与面板入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 来源：用户于 2026-11-20 确认监控面板右上角提供主题与语言切换，两个标题同一行置于各自下拉框左侧。系统监控条的 CPU、GPU、内存和上下行四组读数各带图标，面板实时状态点在正常采集时呈呼吸灯效果。应用流量按活跃程序显示图标、进程名、上行和下行，双击展开；目标粒度为原始活动线程。用户同日明确要求进程列表按序号稳定排列；实现按可见 PID 数值升序，速率更新只刷新现有行，维持选择、展开与近期活跃范围。适用范围为 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsPythonTools.py/JobsSystemMonitor.py`。创建／更新：2026-11-20。
+- 本次实现与验证：十语和三态主题复用设置持久化，真实进程/连接流量只在详情可见时采集。macOS 使用 nettop 进程与 socket 计数，Windows 使用按 PID 归属的 ETW TCP／UDP 事件。当前连接明细不能当作线程级归属。macOS 用独立 TCP 进程实测 PID、双向速率与展开，并生成 APP／DMG；Windows 实机仍待验。后续验收以项目 `项目相关报告/应用资产盘点.md` 为准。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

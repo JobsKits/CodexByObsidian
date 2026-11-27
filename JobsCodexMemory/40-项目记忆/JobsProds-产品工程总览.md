@@ -6,7 +6,7 @@ repository: /Users/jobs/Documents/GitHub/JobsProds
 source: 用户2026-11-17明确要求维护产品工程总览、修改任何内容必须同步README及工程改名
 confirmation: confirmed
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-25
 tags:
   - codex-memory
   - project
@@ -25,6 +25,7 @@ tags:
 - [🔥 前言](#%E5%89%8D%E8%A8%80)
 - [一、任何修改必须同步根总览](#root-readme-sync)
 - [二、当前产品与命名](#projects)
+- [三、基础工程共享依赖同任务同步](#shared-dependencies-sync)
 
 </details>
 <!-- jobs-toc:end -->
@@ -47,5 +48,10 @@ tags:
 2026-11-17按根目录实际一级产品工程核对为五项：`JobsDeviceInfo/`、`JobsIM/`、`啄木鸟维修平台/`、`学术服务平台/`、`语言学习（单机版）/`。规约、报告及同一产品的内部版本不另计；后续以实际目录和根README为准，不把此次数量当固定上限。
 
 用户明确将“啄木鸟维修平台-V3.8”改名为“啄木鸟维修平台”，包含根目录及程序相关产品名称，原名称为 superseded；当前根目录为 `/Users/jobs/Documents/GitHub/JobsProds/啄木鸟维修平台`。版本化API、数据表及依赖版本保留各自语义，改名与验证状态见该项目根的 `项目相关报告/README.md`。详细项目约束见[[40-项目记忆/啄木鸟维修平台#jobsprods-location|啄木鸟维修平台当前位置与名称]]。
+
+## 三、<span id="shared-dependencies-sync">基础工程共享依赖同任务同步</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 用户于 2026-11-25 明确要求，OC 版或 Swift 版 `JobsByPods`、Flutter 基础工程 `JobsByPubs` 发生变更时，同一任务同步 JobsProds 中所有实际使用这些依赖的地方。常用调试工程为 iOS OC 新旧、Swift UIKit、SwiftUI 与 Flutter。状态为 confirmed，创建及更新日期均为 2026-11-25。
+- 具体的依赖定位、同步与验证遵循现行 `jobs-objective-c-pods/项目路径与同步映射.md#jobsprods-shared-dependencies`，由 OC、Swift、Podspec 和 Flutter 专项 Skill 进入。产品内容发生变更时继续执行本页的[根总览同步](#root-readme-sync)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

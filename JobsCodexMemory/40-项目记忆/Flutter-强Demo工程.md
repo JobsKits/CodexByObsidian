@@ -5,7 +5,7 @@ scope: flutter-demo-hub
 repository: /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo
 source: 用户于 2026-11-14、2026-11-15、2026-11-16 明确提出的工程长期建设及首页骨架要求
 created: 2026-11-14
-updated: 2026-11-17
+updated: 2026-11-24
 tags:
   - codex-memory
   - project
@@ -26,18 +26,39 @@ tags:
 
 ## 一、确认的工程要求 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- <span id="standalone-terminal-and-menu-20261117">每Demo独立启动与两种简化入口</span>：来源为用户2026-11-17明确要求，状态 confirmed，适用本Flutter工程及其终端／右键启动工具。每个Demo实际源码必须独立可运行；新终端输入命令进入等待状态，再手动输入／拖入`.dart`，或右键该文件从终端运行。终端入口归`JobsGenesis/JobsConfigOS/🌍JobsMacEnvVarConfigs`，系统右键归`JobsGenesis/OS@Extension`；命令采用`frun`，含main实际源码为目标，向上定位所属工程pubspec并使用工程SDK／依赖／平台宿主，不复制到临时工程、不改写主入口。辅助文件／part／生成文件不补无意义main。本聊天2026-11-17追加确认：只有一个可执行项的右键组展开为父级‘从终端运行 Flutter Demo’，设备选择每行仅名称，内部标识隐藏且重名精确回映；工具行为及平台门禁的当前事实查[[MacOS-Finder-扩展体系#flutter-unified-device-menu-20261115|双端运行器记录]]。两端菜单源码、隔离测试、已安装菜单与实际运行分别记录于工程`项目相关报告/Demo源码目录整理.md#file-launchers`，不把静态入口全覆盖当成所有Demo设备业务实测。
+- <span id="network-image-placeholder-20261124">Flutter 图片透明占位</span>：用户于 2026-11-24 明确要求图片加载使用 transparent_image，状态 confirmed，适用当前 Flutter 强 Demo 工程。网络图需要透明占位时使用 `kTransparentImage`，保留各入口的加载进度、缓存和本地失败回退。具体覆盖范围和验证以工程《Flutter-App骨架资产盘点》为准。
 
-- <span id="flat-demo-source-20261116">Demo源码目录扁平化</span>：来源：用户2026-11-16本轮明确要求，状态 confirmed，范围本工程lib/demos。删除全部入口.dart，独立main直接放真实实现；原“源码”目录内容上移一层并删除中间目录，维护import／export／part、登记、测试和文档，生成内容保字节、稳定ID及偏好不变。此前保留lib/demos内纯转发入口的做法在本范围superseded；lib/JobsDemoTools历史兼容层继续指向实际源码，不由本条扩大删除。当前实现及本批验证查项目相关报告/Demo源码目录整理.md。
+- <span id="standalone-terminal-and-menu-20261117">每Demo独立启动与两种简化入口</span>：来源为用户2026-11-17明确要求，状态 confirmed，适用本Flutter工程及其终端／右键启动工具。每个Demo实际源码必须独立可运行；新终端输入命令进入等待状态，再手动输入／拖入`.dart`，或右键该文件从终端运行。终端入口归`JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs`，系统右键归`JobsGenesis/OS@Extension`；命令采用`frun`，含main实际源码为目标，向上定位所属工程pubspec并使用工程SDK／依赖／平台宿主，不复制到临时工程、不改写主入口。辅助文件／part／生成文件不补无意义main。本聊天2026-11-17追加确认：只有一个可执行项的右键组展开为父级‘从终端运行 Flutter Demo’，设备选择每行仅名称，内部标识隐藏且重名精确回映；工具行为及平台门禁的当前事实查[[MacOS-Finder-扩展体系#flutter-unified-device-menu-20261115|双端运行器记录]]。两端菜单源码、隔离测试、已安装菜单与实际运行分别记录于工程`项目相关报告/Demo源码目录整理.md#file-launchers`，不把静态入口全覆盖当成所有Demo设备业务实测。
+
+- <span id="flat-demo-source-20261116">Demo源码目录扁平化</span>：来源：用户2026-11-16明确要求，状态 confirmed，范围本工程lib/demos。删除全部入口.dart，独立main直接放真实实现；原“源码”目录内容上移一层并删除中间目录，维护import／export／part、登记、测试和文档，生成内容保字节、稳定ID及偏好不变。此前保留 lib/demos 内纯转发入口的做法已 superseded，当时的 lib/JobsDemoTools 兼容层保留决定由[[#single-demo-tree-20261120|唯一 Demo 目录]]替代。
+
+- <span id="numbered-responsive-demos-20261120">Demo 编号、比例尺与明暗配色</span>：来源为用户 2026-11-20 明确要求，状态 confirmed，创建／更新 2026-11-20，范围为当前 Flutter Demo 工程。三位目录前缀已由[[#demo-topic-collections-20261121|Demo@专题与子项]]替代，源码引用、目录登记与独立运行命令随目录同步。可见布局尺寸和字体使用公共比例尺，颜色经名称明确的单一 Dart 色板函数按生效主题解析。白天与黑夜是两套配色，既有跟随系统选择其中一套。普通目录、置顶、最近和搜索均可进入实际页面；源码维护清理可替换的弃用导入与冗余导入。实现、默认值与实际验证见工程「项目相关报告/Demo源码目录整理.md」的编号章节。
+
+- <span id="single-demo-tree-20261120">唯一 Demo 目录</span>：来源为用户 2026-11-20 明确要求，状态 confirmed，创建／更新 2026-11-20，适用 Jobs 自维护 Flutter App 工程。唯一工程 Demo 根为 `lib/demos/`，每个 Demo 按中文功能名单独收纳实际入口、专属源码、生成配套文件、资源和说明。当前工程已合并 `lib/JobsDemoTools`，该旧路径兼容决定 superseded。跨功能共用能力按职责维护。规则已收口到现行 `jobs-gui/references/platforms/flutter.md#single-demo-directory`，实现与验证见仓库 `项目相关报告/Demo源码目录整理.md`。
+
+- <span id="demo-topic-collections-20261121">Demo@专题与子项</span>：来源为用户 2026-11-21 明确要求，状态 confirmed，创建／更新 2026-11-21，范围为当前 Flutter 工程及今后的 Jobs Flutter Demo 命名。沿用 Swift 的 `Demo@名字`，首页点击专题，进入按教学顺序重新编号的子项列表，再点击运行。GetX、Provider、Riverpod、BLoC、国际化、标签分页、组件互调、容器各有专题。GetX 容器随 Cupertino 与 Material 同收在容器专题，GetX 列表可打开同一个实现。子项稳定 ID 和独立 main 保留，搜索和旧置顶／最近归到对应专题。当前源码与验证见仓库「项目相关报告/Demo源码目录整理.md」。
+
+- <span id="one-app-main-20261121">唯一主应用入口</span>：来源为用户 2026-11-21 明确要求，状态 confirmed，创建／更新 2026-11-21。当前 Flutter 强 Demo 工程定位为统一功能实验室，主应用只从 `lib/main.dart` 启动，`mainss.dart` 的可复用初始化与教学归入同一启动链或 `lib/demos/` 并移除备用入口。所有工程内 Demo 位于 [[#single-demo-tree-20261120|唯一 Demo 目录]] 内的中文功能目录。此前确认的 Demo 独立源码 main 与原生二引擎回调仍是调试和宿主能力。旧偏好迁移、入口和验证见工程「项目相关报告/Demo源码目录整理.md」的唯一主应用入口章节。 2026-11-22 补充确认：这是尽量展示 Flutter 特性的演示工程，迁移旧实现时要核对实际入口与可观察行为。系统栏等有独立演示价值的 API 落到真实启动链或目录里的可操作 Demo，文档说明作为索引和验收记录。与主题、路由和平台系统设置相关的效果按对应平台核验。
+
+  2026-11-22 用户细化系统栏教学要求：可运行源码显式传入当前 `SystemUiOverlayStyle` 构造器的全部八个属性，并在对应参数处逐项写中文注释。Demo 同时展示实际取值，系统呈现按平台支持验证。
+
+  2026-11-22 用户进一步确认：Flutter 强 Demo 也是未来起新项目的基座，参考 OC 新旧工程 AppDelegate 的启动编排，默认接齐可复用的公共能力，派生项目按需删减。唯一主入口用中文说明用途、执行时机和依赖，关键调用在入口可见，较大的配置可以封装成可定位的方法。已点名 Flutter 绑定、时区、语言、比例尺、横屏、Ping、全局加载以及使用中的数据库初始化。具体接入和实测范围查当前工程资产盘点。
+
+  2026-11-22 用户补充确认：继续吸收旧入口的 EngageLab、根部点击收键盘和方向设置完成后启动无状态 `JobsApp`。同一主入口提供可选的 Material、Cupertino、GetMaterialApp 三种真实宿主，选项位置由实现安排，共用现有功能目录。具体入口、平台条件和验收范围查当前工程资产盘点。
 
 - App 进入先开屏，结束移除开屏，再进入首页。首页是按功能分组的列表，每个 cell 对应实际可观摩功能，支持搜索。
+- 搜索结果的匹配文字沿用[[40-项目记忆/Jobs-iOS-仓库族#search-result-highlighting-20261124|四类基础工程的关键词高亮要求]]，实际入口和验证见本工程资产盘点。
 - 首页左向右滑出菜单，半开／全开可设置；其它能力以 OC 新旧／Swift 工程实际功能为蓝本，保留所有 Flutter 既有功能再补缺项。
 - 2026-11-15 用户明确追加：首页不常驻搜索框，右上圆圈省略号下拉菜单进入独占搜索页；搜索期间临时抑制首页浮控／抽屉，取消还原。侧栏须可选择覆盖与跟随平移，平移时菜单右缘和首页左缘连接。组支持折叠／展开／拖动，置顶进入独立顶部区；用户要求提供记忆／重启还原选项（原生现状只有持久化，不应误写成既有开关）。补齐时间、左下“按”、右下旋转计时与长按隐藏／摇动恢复Bug入口；全局设置增加控件样式分组，区分Flutter效果和Jobs封装效果。状态 confirmed，具体实现／验证以根目录资产盘点当前条目为准，不由本条需求推断已完成。
 - 本轮对齐流程改为先核查 OC 新旧／Swift 与 Flutter 的 App 骨架资产，排除具体 Demo 子页面；报告归 `项目相关报告/`。每次改 App 必须在同一任务更新资产表，规则主归 [[30-工作流决策/工作流决策#app-asset-inventory-sync|App资产盘点同步]]。OC 新旧需求完全同源，装配／代码写法差异不构成需求差异。
 - <span id="home-menu-and-recent-scope">首页菜单视觉与最近使用范围</span>：来源为用户2026-11-15同轮确认，状态 confirmed；创建／更新2026-11-15，范围为本工程及对应原生骨架。用户满意 Flutter 右上下拉菜单的立体层次，并以其作为 OC 新旧／Swift UIKit 的UI参考；本轮采纳“收藏可去掉”的建议，保留置顶与最近使用。最近使用进一步明确辐射 OC 新旧／Swift UIKit／SwiftUI，原生限定实现与验证见 [[40-项目记忆/Jobs-iOS-仓库族#native-home-menu-and-recents|原生首页菜单与四工程最近使用]]。收藏移除限于本轮首页侧栏和行菜单收藏动作，不自动删除遗留 `hub.favorites` 数据，也不继续读写或发送收藏偏好；不外推为清理所有Demo子页的收藏功能。
 - <span id="home-pull-follow-20261116">首页分组操作与跟手刷新</span>：来源为用户2026-11-16的两张截图及明确纠正，状态 confirmed；创建／更新2026-11-16，范围为本工程首页和普通刷新适配。移除分组头“三点→上移／下移”菜单，保留组折叠、数量及右侧拖动柄；条目行源码／运行命令菜单与右上全局菜单不在该移除范围。下拉刷新时列表必须像iOS一样随手势移动，配合阻尼、有界拉距及松手回弹；此前为限制过拉而将目录固定不动的Clamping方案已 superseded，不应以消除全部内容位移替代防止无限下拉。新行为的实现和验证以当批资产表为准，不能沿用下方旧31项回归当作新验收。
 - <span id="refresh-interaction-20261116">Jobs刷新与加载合同</span>：来源为用户2026-11-16明确追加，状态 confirmed；创建／更新2026-11-16，范围为本工程公共Jobs刷新与分页包。参考OC的MJRefresh体验及Swift JobsByPods四边封装，横纵两端均可刷新／加载，按实际AxisDirection处理reverse／RTL并允许两端角色互换；达阈值松手请求、执行互斥、列表有界跟手、运行留区和完成回弹。上次刷新与上次加载分别显示，仅成功完成后推进，失败保留旧值、首次明确无记录，稳定业务键隔离且可跨启动恢复。有效用户触发带声音和触觉，各有默认开启的全局持久开关，自动首屏／静默预取不反复反馈，覆盖／后台／销毁停止。实际实现、音频资源与通道验证查当前资产表；模拟器与单元测试不代表真机听感／触感。
-- <span id="demo-theme-entry-20261116">Demo公共动作与首页视觉</span>：来源为用户2026-11-16确认，状态 confirmed；创建／更新2026-11-16。每个Flutter Demo右上有唯一动作入口，纯主题页切白天／黑夜，已有业务动作汇入同一菜单且保留回调／禁用／返回；全局设置仍支持跟随系统，独立源码main与首页进入共用。先同步需求和资产再改代码；不通过第二导航栏或修改外源页面实现。首页Section／Cell与OC新旧、SwiftUI共同向Swift UIKit卡片的层级、留白和文字靠齐，保留稳定ID、折叠／拖排／置顶／最近。浮钟不得遮开屏，按当前路由、前台及真正完成的转场恢复，长按全屏拖动范围不缩减；原生同一约束见[[40-项目记忆/Jobs-iOS-仓库族#native-home-behavior-20261116|首页行为合同]]。
+- <span id="demo-theme-entry-20261116">Demo公共动作与首页视觉</span>：来源为用户2026-11-16确认，状态 superseded（右上动作约定，见下条）；创建／更新2026-11-16。每个Flutter Demo右上有唯一动作入口，纯主题页切白天／黑夜，已有业务动作汇入同一菜单且保留回调／禁用／返回；全局设置仍支持跟随系统，独立源码main与首页进入共用。先同步需求和资产再改代码；不通过第二导航栏或修改外源页面实现。首页Section／Cell与OC新旧、SwiftUI共同向Swift UIKit卡片的层级、留白和文字靠齐，保留稳定ID、折叠／拖排／置顶／最近。浮钟不得遮开屏，按当前路由、前台及真正完成的转场恢复，长按全屏拖动范围不缩减；原生同一约束见[[40-项目记忆/Jobs-iOS-仓库族#native-home-behavior-20261116|首页行为合同]]。
+
+- <span id="demo-teaching-catalog-20261121">三组 Demo 与说明页</span>：来源为用户 2026-11-21 明确要求，状态 confirmed，创建／更新 2026-11-21，范围为当前 Flutter 强 Demo 工程。功能实验室主目录依次提供 Flutter 原生控件、Jobs 封装控件、功能 Demo。前两组每个 Demo 聚焦一个控件，实际构造参数以中文备注解释，外层保持轻量，样例使用本地数据。状态管理归功能组，项目使用的各状态工具分别演示，只有此类教学按需使用网络示例。所有 Demo 接入主目录并保留实际源码独立 main，尺寸和字号走公共比例尺。头部导入区下说明与 App 可滚动说明页共用内容。右上从右至左为直接切换全局明暗主题、问号打开独立说明页，业务动作如有位于两者左侧。旧右上唯一动作合同更新为此条，实现和验证见工程「项目相关报告/Demo源码目录整理.md」对应章节。
+  2026-11-22 用户补充确认：原生组包含 `CustomPaint / CustomPainter` 自绘示例，Demo 内须明确解释名称相近的画布 Widget 与绘制委托的分工。覆盖入口及验收见工程的三组教学资产。
+
 - 公共能力按用途拆到 `JobsByPubs`，类似 iOS 的 JobsByPods；不要把业务 Demo 全堆进公共包。
 - 每个功能统一放中文命名文件夹，不论一个还是多个 Dart 文件；尽量单文件，同时优先解耦。页面提供独立 main 入口，便于 VS Code 直接运行并观察效果，主 App 复用同一 Widget；入口与名称的具体合同见下条。
 - <span id="source-head-entry-20261116">功能语义与源码头部入口</span>：用户2026-11-16进一步明确，范围为本工程Demo目录、首页与源定位，状态 confirmed。移除目录“旧例·”前缀、首页“原有功能”来源桶和“原有完整示例”副标题／标签，按实际功能语义统一，不靠运行时来源标签区分入口。真实实现源码应在导入／part指令之后直接提供main，头注给出对应 `flutter run -t` 命令，源码定位直接到该实现，避免 `入口.dart` 与主体源码割裂。执行时先盘点、再按显式稳定ID归组，保持既有功能和偏好标识，迁移后重新验证；实现与验收另记，不能只用入口数量推断功能完成。
@@ -48,7 +69,7 @@ tags:
 
 ## 二、实现定位与边界 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- 主入口 `lib/main.dart`，目录框架 `lib/demo_hub`，中文功能入口 `lib/demos`，公共基础包 `JobsByPubs/JobsDemoFoundationByPub`；旧 `lib/JobsDemoTools` 保留兼容转发，实际 Demo 与专属依赖集中在中文目录。
+- 主入口 `lib/main.dart`，目录框架 `lib/demo_hub`，唯一 Demo 目录 `lib/demos`，公共基础包 `JobsByPubs/JobsDemoFoundationByPub`。实际 Demo 与专属依赖位于 `Demo@名字` 目录。
 - <span id="ios-native-build-cache-20261116">iOS直编的缓存与产物边界</span>：2026-11-16本机实际验证，状态 scoped-verified。优先沿用当前SDK官方Flutter构建流程；需要直接xcodebuild限制jobs时，先读当前工具的`fetchDependenciesAndGenerateXcodebuildArgs`，保留其Swift Package缓存参数。本次SDK使用`-clonedSourcePackagesDirPath <项目>/build/ios/SourcePackages`；漏传会在已有checkout情况下重新等待远程SPM解析，不能将等待冒称实际编译。直接Xcode构建的最新App可能在`build/ios/Debug-iphonesimulator/Runner.app`，而`build/ios/iphonesimulator/Runner.app`仍是旧Flutter副本；冻结／安装前核对实际Kernel、责任源码SHA及资源，不能只依路径名称认定最新。上述为当前SDK事实，频道升级后重查，不把本机绝对路径写入分发依赖。
 - 原 `main.dart` 异形按钮已完整保留到 `lib/demos/异形按钮/异形按钮.dart`，回归测试引用功能文件而不是假定它仍是默认入口。
 - 原生实际入口清单为 `docs/native_feature_inventory.json`，对照见 `docs/原生功能对照.md`；385 个跨工程注册条目含大量重复及条件编译，不等于385种独立能力。ARKit、BLE、直播、Widget、Runtime、播放器及Unity有实际原生实现，平台条件、编译通过与实体设备验收分开记录，不用说明页替代设备功能。
@@ -58,7 +79,7 @@ tags:
 
 - 创建／更新：2026-11-14；来源为本任务用户要求继续完成及实际本机验证，状态 implemented-and-scoped-verified。仓库 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo`。
 - 首页281个功能入口：189个旧能力／配置、14个平行交互、7个算法基础、16个数据／微应用、7个补充实验、34个UI、13个平台、1个真实iOS双引擎往返。原生385条注册记录对应245个独立类型，完整映射保存在工程JSON与对照文档。
-- 175个旧main及85个专属依赖已归并；119个旧例目录使用具体中文功能名。旧路径保留兼容导出；操作控件十语与主题响应、局部路由、取消和生命周期有回归覆盖。
+- 历史迁移基线归并了 175 个旧 main 和 85 个专属依赖，119 个旧例目录使用具体中文功能名。该批兼容导出已由[[#single-demo-tree-20261120|唯一 Demo 目录]]替代。该批回归覆盖操作控件十语与主题响应、局部路由、取消和生命周期。
 - 公共包：`JobsDemoFoundationByPub` 承接主题／十语／菜单／空态／输入／双向刷新／文字／队列／缓存／球形点选／冻结表格；`JobsLabRuntimeByPub` 承接隔离存储、白名单、编码加密、数据记录、计时；`JobsPlatformLabByPub` 承接原生硬件、媒体、Runtime／IMP回滚及引擎桥接。
 - Flutter3.50.0／Dart3.14.0基线；主工程545测试与公共菜单5测试（共550）通过。全仓分析无error／warning，保留SDK弃用info；旧路径3个孤立生成part副本仅只读排除，中文目录活动生成库仍检查。Web release JavaScript、Android debug APK、iOS Simulator debug和iOS真机arm64无签名构建通过；模拟器安装启动到281项首页、原生宿主打开第二引擎、插件读写、回传与销毁均已实测（2个isolate恢复为1个）。
 - 长按录制3–60秒与iOS滤镜真正写入带声成片、原生宿主打开第二FlutterEngine传参／回传、方法IMP替换与回滚、蓝牙／AR／传感器／录音／RTMP／PDF／PiP／Widget／动态图标／多窗口为实际实现。Unity只对iphoneos嵌入原生arm64 Framework和匹配Data。真实BLE外设、AR真机与推流服务的设备条件不以单测或编译冒充跑通；Web为JavaScript，不宣称旧依赖支持Wasm。

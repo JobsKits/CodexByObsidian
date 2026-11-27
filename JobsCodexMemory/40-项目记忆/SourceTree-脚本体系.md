@@ -2,10 +2,10 @@
 type: project-memory
 status: active
 scope: sourcetree-scripts
-runtime: /Users/jobs/SourceTree.command
-backup: /Users/jobs/Documents/Github/JobsGenesis/SourceTree.command
+runtime: /Users/jobs/JobsCommand@SourceTree
+backup: /Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree
 created: 2026-07-15
-updated: 2026-11-18
+updated: 2026-11-19
 tags:
   - codex-memory
   - project
@@ -52,15 +52,15 @@ tags:
 
 > SourceTree 脚本、同名 README 和脚本行为文档的双位置维护边界。
 
-2026-10-23 用户确认平台划分：两根中的原动作包均迁入 `MacOS/`，Windows 对应实现放 `WindowsOS/`。本文历史路径在没有平台层时的记录保留；后续实际寻址在根与包名之间加 `MacOS/`。带 ASCII 冒号的 Flutter 运行包已改为全角 `：`；菜单按新路径迁移并保留用户标题。详见 [[JobsGenesis-脚本双端目录]]。
+2026-10-23 用户确认平台划分；2026-11-19 确认命名收口：两根中的原动作包位于 `SourceTree@MacOS/`，Windows 对应实现位于 `SourceTree@WindowsOS/`。本文历史路径记录保留其当时事实，但后续实际寻址使用新目录。带 ASCII 冒号的 Flutter 运行包已改为全角 `：`；菜单按新路径迁移并保留用户标题。详见 [[JobsGenesis-脚本双端目录]]。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、必须同步的位置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- 运行目录：`/Users/jobs/SourceTree.command`。
-- 备灾目录：`/Users/jobs/Documents/Github/JobsGenesis/SourceTree.command`。
-- 来源：用户于 2026-10-09 再次明确确认并要求记住；状态：已确认；适用范围：整个 `SourceTree.command` 运行目录。每次修改运行态，必须在同一任务中按相同相对路径同步到备份态，覆盖改动的脚本、`README.md` 和脚本行为文档；方向为运行态 → 备份态。
+- 运行目录：`/Users/jobs/JobsCommand@SourceTree`。
+- 备灾目录：`/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree`。
+- 来源：用户于 2026-10-09 再次明确确认并要求记住；状态：已确认；适用范围：整个 `JobsCommand@SourceTree` 运行目录。每次修改运行态，必须在同一任务中按相同相对路径同步到备份态，覆盖改动的脚本、`README.md` 和脚本行为文档；方向为运行态 → 备份态。
 - 来源：用户于 2026-10-16 明确要求保留唯一仓库副本并淘汰旧库，要求记住；状态：已确认；适用范围：`JobsGenesis` 内的 SourceTree 仓库位置与父子仓关系；创建 / 更新：2026-10-16。
-- `JobsGenesis` 内唯一保留的仓库副本为 `/Users/jobs/Documents/Github/JobsGenesis/SourceTree.command`；淘汰 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/🌲SourceTree.sh`，今后不得从备份或安装清单重新建立旧库。运行目录 `/Users/jobs/SourceTree.command` 继续保留，运行态 → 备灾态双位置同步规则继续有效。
+- `JobsGenesis` 内唯一保留的仓库副本为 `/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree`；淘汰 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/🌲SourceTree.sh`，今后不得从备份或安装清单重新建立旧库。运行目录 `/Users/jobs/JobsCommand@SourceTree` 继续保留，运行态 → 备灾态双位置同步规则继续有效。
 - 删除旧库必须同时移除直属父 [**Git**](https://git-scm.com/) 仓库的 `.gitmodules` 条目、索引中的 gitlink、本地 submodule 注册及旧 Git 元数据关联；不能只删除工作目录。
 - 两个本地仓库副本共用 `SourceTree.sh` 远端；保留 [**GitHub**](https://github.com/) / [**Gitee**](https://gitee.com/) 远端仓库及现有 URL。淘汰旧本地副本不代表授权删除远端仓库。
 
@@ -110,7 +110,7 @@ tags:
 ## <span id="jobs-toc-heading-8" data-jobs-toc="v2">七、逐层空白提交推送的递归范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-09-30 明确确认；适用于 `【MacOS@SourceTree】🚀逐层空白提交并Push.command`。
-- 从 `JobsGenesis` 等大仓运行时，必须先递归处理其管理的子仓，例如 `SourceTree.command`；子仓完成 commit + push 后，父仓再提交并推送更新后的 gitlink。仅向上查找父仓不满足需求。
+- 从 `JobsGenesis` 等大仓运行时，必须先递归处理其管理的子仓，例如 `JobsCommand@SourceTree`；子仓完成 commit + push 后，父仓再提交并推送更新后的 gitlink。仅向上查找父仓不满足需求。
 - 从小仓运行时，处理该子树后继续向上处理父仓，不扩展上层兄弟仓。无改动不创建空提交，仍可推送已有提交；任一失败停止后续队列。
 - 来源：用户于 2026-09-30 确认落盘游离态自动恢复流程。仅对游离仓舍弃独有提交、未提交改动及非忽略的未跟踪文件；先明确目标分支并成功 fetch，再恢复远端最新版本，正常分支内容保留。忽略文件、未跟踪嵌套 Git 仓库及已有正常分支独有提交不自动删除。
 - 已替代（`superseded`，2026-10-03）：`clean.command` 清理必须输入 YES 的旧确认方式。现按回车继续，按 Ctrl+C 取消；Sourcetree 按已声明策略无交互执行。
@@ -129,7 +129,7 @@ tags:
 ## 八、<span id="single-local-branch">单本地分支同步双平台</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 来源：用户于 2026-10-16 在逐层空白提交推送脚本任务中明确要求写入 Git 相关 Skills；状态：已确认；创建 / 更新：2026-10-16。
-- 适用范围：`SourceTree.command` 运行态和备灾态中的 `【MacOS@SourceTree】🚀逐层空白提交并Push.command`，以及它递归处理的父仓、子仓。用户常用“大 Git 套小 Git”管理；每仓一份代码、一个本地工作分支，同步 GitHub / Gitee 各自的主分支。
+- 适用范围：`JobsCommand@SourceTree` 运行态和备灾态中的 `【MacOS@SourceTree】🚀逐层空白提交并Push.command`，以及它递归处理的父仓、子仓。用户常用“大 Git 套小 Git”管理；每仓一份代码、一个本地工作分支，同步 GitHub / Gitee 各自的主分支。
 - 维护和运行该脚本均不得额外建立本地分支，也不得把辅助分支推到远端；两端主分支名称可以不同，复用已有本地工作分支并显式映射同一最终 HEAD。游离态只恢复明确的已有本地分支，缺失或目标不明确时先停止。已有额外分支不自动删除。
 - 此决策替代第七节旧的本地 `gitee` 跟踪分支要求；远端 `gitee` 别名和默认目标分支约定保留。OC 新工程的独立快照例外继续走专用流程，不扩展到通用脚本。
 - 来源：用户于 2026-10-16 要求修正账户工具仓库远端分支并防止逐层动作重建旧分支；状态：已确认；创建 / 更新：2026-10-16。固定码云策略支持从各仓本地配置读取非空 `remote.gitee.jobsPushBranch` 覆盖目标分支；全局同名配置不生效，不继承到父仓或子仓。未配置或空值继续用原默认映射，非法分支名或读取异常明确报错并停止，OC 独立快照门禁保持有效。
@@ -138,7 +138,7 @@ tags:
 
 ## 九、<span id="resume-push">批量推送中断后的用户选择</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- 来源：用户于 2026-10-16 明确要求；状态：已确认；创建 / 更新：2026-10-16；适用范围：`SourceTree.command` 中的逐层空白提交并推送脚本及其批量父子仓队列。
+- 来源：用户于 2026-10-16 明确要求；状态：已确认；创建 / 更新：2026-10-16；适用范围：`JobsCommand@SourceTree` 中的逐层空白提交并推送脚本及其批量父子仓队列。
 - 批量任务中某仓失败并需要人工介入后，再次运行必须由用户选择“从失败处继续”或“从头执行”，不能默认每次重复全部已完成仓库。
 - 已完整推送并核验的仓库逐仓保存检查点；续跑前复查本地分支、HEAD、有效 Git 配置和工作区，变化时从最早变化仓重做。失败仓即使已推完部分线路，也按完整仓库流程重试；保留已完成子仓信息以供父仓 gitlink 收口。
 - 检查点放在起始仓库实际 Git 管理目录内，按完整队列及连续已完成前缀记录，原子替换，不把状态文件作为 Shell 代码执行；队列变化或状态损坏时不能猜测跳过。成功结束清除检查点和旧日志迁移候选。
@@ -148,7 +148,7 @@ tags:
 
 - 来源：用户于 2026-10-18 报告新电脑运行安装器失败，并说明使用非管理员访客账户、目前访问权限开放；状态：账户背景为用户确认，复制错误为本地隔离复现；适用范围：`【MacOS】安装SourceTree自定义菜单.command`；创建 / 更新：2026-10-18。
 - 安装器使用当前用户可写目录与用户级菜单配置，不依赖管理员身份，不使用 `sudo`。远端新电脑的实际权限错误仍按原始诊断区分，不能只凭通用校验失败消息判断账户权限。
-- 备灾库是父仓子模块，真实 Git 目录位于 `JobsGenesis/.git/modules/SourceTree.command`；其 `core.worktree=../../../SourceTree.command` 复制到独立 `.git` 后可能失效。旧版 `git -C 暂存目录 config --local --unset` 会先进入失效路径并失败，原脚本还会忽略这次失败；使用 `git config --file` 直接清除暂存 `config` 与已有 `config.worktree` 的全部 `core.worktree`，仅允许无键退出码 5，随后核对实际工作树根目录、HEAD 和只读状态。
+- 备灾库是父仓子模块，真实 Git 目录位于 `JobsGenesis/.git/modules/JobsCommand@SourceTree`；其 `core.worktree=../../../JobsCommand@SourceTree` 复制到独立 `.git` 后可能失效。旧版 `git -C 暂存目录 config --local --unset` 会先进入失效路径并失败，原脚本还会忽略这次失败；使用 `git config --file` 直接清除暂存 `config` 与已有 `config.worktree` 的全部 `core.worktree`，仅允许无键退出码 5，随后核对实际工作树根目录、HEAD 和只读状态。
 - 安装器属于终端交互入口，不作为 Sourcetree 自定义动作挂载；维护它不新增菜单项。本地运行态与备灾态的脚本 / README 同步，隔离验证覆盖发送、最终目录改名、替换备份及失败保留目标和清理暂存；未操作真实菜单、提交或推送。新电脑须取得更新后的同名脚本才生效。
 - 来源：用户于 2026-10-29 提供真实安装失败日志；状态：故障复现与修复 verified；创建 / 更新：2026-10-29。源 Git 目录含 `fsmonitor--daemon.ipc` Unix socket 时，`ditto` 会报 `Operation not supported on socket`；安装器的工作树与 Git 元数据复制统一采用系统 tar 流，按实际类型跳过 socket，同名普通文件、权限、链接、扩展属性继续保留。两端管道失败均传播，普通文件读取 / 提取失败仍停止，旧目标只在复制和 Git 校验成功后备份替换。不得删除源 socket、停止源监控器或修改源配置来规避；校验暂存副本时仅对当前 Git 命令使用 `-c core.fsmonitor=false`，不持久化。
 - 同日验证：独立 `.git/` 与外置 gitdir、真实临时 socket、普通文件同名、特殊字符与属性、源配置 / 索引保持、成功备份和失败保护共 5 组 59 项断言通过。另用用户实际源库及真实 Git socket 在私有临时目录完成完整复制，独立 Git 根目录、HEAD 和只读状态正常；源 socket inode、配置、索引及当前菜单哈希未变。修改的 6 个文件在运行 / 备灾两处一致，两份 `zsh -n` 通过；没有整体替换真实运行库，用户可重新运行原安装入口。
@@ -176,7 +176,7 @@ tags:
 - 源仓：`/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@Gits`。入口为 `【MacOS】🌐双击配置Git动态代理.command/【MacOS】🌐双击配置Git动态代理.command`，完整内嵌 Git 网络代码，单独携走主文件即可安装，不依赖已有 JobsMacEnv 或原仓路径。
 - 双击阅读自述后回车安装，`C` 检查、`R` 恢复；CLI 支持 `--install`、`--check`、`--restore`。运行代码部署到当前用户 Application Support 下 `JobsGitNetworkStrategy/runtime/bin/git`，仅在用户 `.zshrc` 末尾挂载受控 PATH 块，并配置已安装 Sourcetree 的 `gitCustomPath` / `gitWhichOne`；不改 `.gitconfig`、系统代理、VPN 或项目远端。
 - 默认系统代理可用时优先、关闭或不可达时探测直连；地址与端口动态读取，Git 业务最多执行一次，HTTP(S) 范围及 SSH / PAC / 多目标边界见包内 README。Sourcetree 在途任务不被结束，已运行应用保存工作后自行重启加载选择。
-- 私有快照精确保存文件与偏好的存在状态、值和类型，恢复保留用户后加的无关 Shell 正文；同值异型、失去执行权限或后续受控项冲突明确报错。同版本重复安装不叠加配置，升级可恢复上一版，恢复可重复调用。该入口是独立本机配置安装器，不是 Sourcetree 自定义动作，不新增菜单登记或修改 `SourceTree.command` 双副本。
+- 私有快照精确保存文件与偏好的存在状态、值和类型，恢复保留用户后加的无关 Shell 正文；同值异型、失去执行权限或后续受控项冲突明确报错。同版本重复安装不叠加配置，升级可恢复上一版，恢复可重复调用。该入口是独立本机配置安装器，不是 Sourcetree 自定义动作，不新增菜单登记或修改 `JobsCommand@SourceTree` 双副本。
 
 ## 十三、<span id="flutter-ohos-packaging">Flutter 鸿蒙独立打包入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -192,7 +192,7 @@ tags:
 
 ## 十五、<span id="remote-copy-open">双端远程地址复制与打开</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- 来源：用户于 2026-10-28 明确要求；状态：需求 confirmed；创建 / 更新：2026-10-28。适用范围：`/Users/jobs/SourceTree.command` 与 `/Users/jobs/Documents/Github/JobsGenesis/SourceTree.command` 中的 macOS / Windows Sourcetree 动作。
+- 来源：用户于 2026-10-28 明确要求；状态：需求 confirmed；创建 / 更新：2026-10-28。适用范围：`/Users/jobs/JobsCommand@SourceTree` 与 `/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree` 中的 macOS / Windows Sourcetree 动作。
 - `🌐获取远程仓库地址` 与 `🌍打开远程仓库地址` 使用同一套候选逻辑：枚举全部 remote 的所有生效 fetch / push URL，按完整 URL 去重，不再默认取 origin 首地址；唯一地址直接执行，多地址交给独立终端使用 fzf 单选。取消、无匹配和失败不复制 / 打开；Sourcetree 后台不能交互。
 - 获取动作复制原始 Git 地址；打开动作转成 HTTP(S) 网页地址，SSH / Git 非默认端口不能猜网页映射，要求明确 HTTP(S) 地址。依赖按需沿上游检查、确认安装 / 修复、刷新会话并复检，失败停止。原 MacOS 菜单和日志脱敏策略已由下述完整显示决策替代（`superseded`，2026-11-05）。
 - 继续执行双位置、安装模板与当前用户菜单同步，保留用户标题；Windows 对应实现及动作安装清单必须同时覆盖。macOS 当前用户菜单已安全重载并看到两个入口；Windows 原生菜单与 WinGet 实际安装另验，不把 macOS PowerShell 隔离测试写成 Windows 实机通过。
@@ -211,6 +211,7 @@ tags:
 
 ## 十七、<span id="action-menu-groups">自定义菜单分类与打包命名</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+- <span id="source-tree-cocoapods-paired">CocoaPods 安装与更新各有两个入口</span>。2026-11-24 用户依据本机 Sourcetree 截图明确要求两种 Update 入口与 Install 对齐，状态 confirmed。适用仓库 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsCommand@SourceTree` 及运行副本。四项按 `🫘Pod_Install@终端`、`🫘Pod_Install@Sourcetree`、`🫘Pod_Update@终端`、`🫘Pod_Update@Sourcetree` 连续排列，模板、安装器和现行菜单同步。Sourcetree 版单击后只更新动作参数指定项目，在应用动作窗口输出。已核对本机菜单和当时版本的隔离执行。用户同日进一步确认 Update 终端版展示自述后直接回车继续，原全大写 `YES` 要求已由 [[10-用户画像/长期偏好#script-confirmation-case|普通脚本回车确认]] 替代（superseded）。
 - 来源：用户于 2026-10-29 提供真实菜单截图并明确要求归类；状态：分类和鸿蒙命名 confirmed，配置与隔离合并 verified；适用范围：本机 macOS Sourcetree 自定义操作及安装模板；创建 / 更新：2026-10-29。
 - 打开类集中，Git 类集中，Flutter Android / iOS / 鸿蒙打包相邻；现行顺序为“打开 → Git 与地址 → 修复 → Flutter 维护 → CocoaPods → 打包 → 工具”。同日用户追加要求两项获取地址放一起，`🌐获取远程仓库地址` 后紧接 `📒获取目标绝对地址`；Git Commit、Git Fetch、Flutter 中文路径三项修复连续排列；体检标题使用 `🏥Flutter项目体检`，末尾不带 `.`。鸿蒙标题须体现同时生成 HAP 与 APP，使用 `📦打包生成HAP+APP文件（Flutter.ohos）`；物理脚本文件名和路径不变。
 - 安装器按稳定脚本路径排序，不能只整理模板而继续沿用当前用户旧顺序。保留标题正文、已有 emoji、快捷键、窗口和额外字段；精确旧鸿蒙默认标题自动迁移，自取标题正文保留。用户同日明确每个标题必须以 emoji 开头，Android Studio 两项补 `🤖`、Trae 两项补 `🧠`、VSCode 两项补 `💻`；其它缺图标动作补 `🔧`。使用 Unicode emoji 属性和键帽序列识别，不能将普通数字当图标或重复添加。额外动作按原相对顺序置底，不新增分类占位动作。
@@ -221,7 +222,7 @@ tags:
 ## 十八、<span id="universal-push-repair">当前仓库的通用 Push 修复入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 来源：用户于 2026-11-05 要求将无法 Push 的情况归纳到 SourceTree 脚本，覆盖可能情况并提供通解，明确授权用新脚本解决当前 OC 老工程 GitHub main 非快进并实战验收；状态：需求 confirmed／下列范围 scoped-verified；创建／更新：2026-11-05。
-- 双端新增独立“📥修复Git无法Push”动作，MacOS 入口为 `MacOS/【MacOS@SourceTree】📥修复Git无法Push.command/`，WindowsOS 为同名 `.cmd` 包及 `JobsGitPushRepair` 模块。只处理当前仓库、已有工作分支和选定线路，不调用会暂存并递归父子仓的逐层 Push 全流程。Sourcetree 转独立终端形成计划并确认，明确参数可自动化；只诊断不 fetch／merge／push。
+- 双端新增独立“📥修复Git无法Push”动作，macOS 入口为 `SourceTree@MacOS/【MacOS@SourceTree】📥修复Git无法Push.command/`，Windows 入口为 `SourceTree@WindowsOS/` 下的同名 `.cmd` 包及 `JobsGitPushRepair` 模块。只处理当前仓库、已有工作分支和选定线路，不调用会暂存并递归父子仓的逐层 Push 全流程。Sourcetree 转独立终端形成计划并确认，明确参数可自动化；只诊断不 fetch／merge／push。
 - 通用处理是预检、精确获取真实推送端、快进或保留双方历史合并、普通推送与服务端 OID 核验。保护脏工作区、隐藏索引标志、未完成操作、锁、ignored 文件与路径祖先；新增路径按共同祖先计算，避免本地文件迁入同名目录时误报。并发更新有限重试，推送应答丢失先核验。成功后仅明确同端点 fetch 映射下 CAS 刷新跟踪引用，不改上游。OC main／byPods 与 Gitee 快照例外继续遵守原职责。
 - 覆盖鉴权、网络、权限、保护规则、敏感内容、大文件／LFS／配额、hook、对象／存储、签名、冲突与未知故障分流；服务端限制和冲突语义不承诺自动解除。不强推、不重写历史、不自动暂存／stash／删锁、不关闭信任验证或绕过 hook、不改全局代理。未知项保留脱敏错误与非零结果，按证据扩展。
 - MacOS 32 项真入口隔离回归及 fzf／PTY 返回、无匹配返回、默认取消和 Tab 选择通过；WindowsOS 70 项模块隔离回归及 HTTP 上下文检查通过，Windows 原生菜单未实机验收。菜单安装器 9 项／120 断言通过，真实 MacOS 菜单已重启核对，动作总数现为 33、主入口 36，替代第十七节此前 32／35 的数量基线；原分类与保留用户标题规则不变。
@@ -239,9 +240,12 @@ tags:
 
 ## 二十、<span id="terminal-style-template">终端临时配色与现行范本</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- 来源：用户于 2026-11-15 要求修复打开远程仓库地址及全域同源保护，并明确固化可复用范本；状态：需求 confirmed／限定验证 scoped-verified；适用范围：`/Users/jobs/Documents/GitHub/JobsGenesis` 及 `/Users/jobs/SourceTree.command`。标准实现归现行 `jobs-macos-shell`，生产脚本内嵌完整保护，不能运行时依赖 Skill 路径。
+- 来源：用户于 2026-11-15 要求修复打开远程仓库地址及全域同源保护，并明确固化可复用范本；状态：需求 confirmed／限定验证 scoped-verified；适用范围：`/Users/jobs/Documents/GitHub/JobsGenesis` 及 `/Users/jobs/JobsCommand@SourceTree`。标准实现归现行 `jobs-macos-shell`，生产脚本内嵌完整保护，不能运行时依赖 Skill 路径。
 - 设置核验与退出阶段有界识别帧外回车／方向键；核验失败后重新查询当前19项颜色，只撤回匹配本轮目标的项，恢复成功用纯文本继续，业务只执行一次并保留真实退出码。当前等于原色不重复写回，后续改色保留；查询持续失败保留人工恢复入口与具体阶段／颜色项原因。原用户旧恢复脚本未执行，不能把隔离会话通过当作原TTY重跑通过。
 - 本轮484份同源源码、326个command及3份生成Shell静态检查通过，41份SourceTree运行guard与仓库逐字节一致；87项配色回归、35项远程地址隔离业务回归通过。原生Terminal独立会话相同按键输入对照中，新版退出0、无警告，恢复后19色额外读回一致。未改动作路径、Git配置、用户原终端或其它已安装环境副本；未提交推送。
 - 用户明确的范本维护方式：新写／修改脚本直接复用现行范本；先修生产并验证，再在同一任务更新范本及回归。Skill只保留最终可用实现、使用方式、必要边界和验证要求，不记录困难、问题列表、排障经过或历次升级历史；只维护现行Skills工作树，不复制到备份态。
+
+
+- <span id="sourcetree-flutter-dependency-upgrade-20261124">Sourcetree 升级 Flutter 项目依赖</span>（2026-11-24，需求 confirmed／本机菜单 scoped-verified）：仓库级动作在获取 SDK 或打开 Terminal 前检查 `$REPO` 根级普通 `pubspec.yaml` 的 `dependencies.flutter.sdk: flutter`。普通 Git、纯 Dart 或仅子目录含 Flutter 时直接结束。通过后交给独立 Terminal，沿用 Finder 的依赖升级引擎和分组日志。2026-11-24 用户确认 Sourcetree 项目依赖升级采用普通确认，等待输入的整段提示红色加粗，直接回车执行，其它输入或 EOF 取消。原 `YES` 交互已替代。运行库和备灾库同步，macOS 重载后真实点击两条路径通过；截图工程未执行升级。2026-11-24 用实际工程复现并修复 Java 模块被通用路径函数导向错误目录，启动器固定相对资源路径，并随包携带 Java 项目识别器。端到端预检须覆盖带 `.java-version` 的工程和真实 TTY 取消。同日真实升级日志表明 Xcode 工作区需要显式 Scheme；升级入口先选择可确定的共享 Scheme，再调整 `Package.resolved`。真实 Xcode 本地包升级与失败恢复已隔离验证。源码和验证见 OS@Extension 的 Flutter 依赖升级资产盘点。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➔点我回到首页</a>

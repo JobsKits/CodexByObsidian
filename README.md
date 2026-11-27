@@ -1,4 +1,4 @@
-# <span id="前言">📒CodexByObsidian</span>
+# <span id="前言">【MacOS】📒CodexByObsidian</span>
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
@@ -22,7 +22,7 @@
 ## 一、<span id="repository-layout">目录结构</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ```text
-📒CodexByObsidian/
+【MacOS】📒CodexByObsidian/
 ├── README.md
 ├── 同步Obsidian记忆.command
 ├── JobsCodexMemory/                        # 永久记忆 Vault，内容独立维护

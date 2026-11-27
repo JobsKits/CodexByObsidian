@@ -5,7 +5,7 @@ scope: cross-platform-environment-management
 repository: /Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS
 source: 2026-11-16 用户要求将 REA 加入新系统默认环境，并为新系统配置与 JobsMacEnvVarConfigs 增加可多选的安装／卸载面板及终端卸载入口
 created: 2026-11-16
-updated: 2026-11-18
+updated: 2026-11-26
 tags:
   - codex-memory
   - project
@@ -30,6 +30,12 @@ tags:
 - [六、八平台图形管理入口](#platform-gui-managers)
 - [七、八平台安装卸载统一目录](#paired-platform-uninstall)
 - [八、新系统配置源码与成品按功能收拢](#cohesive-bootstrap-layout-20261118)
+- [九、终端视频转换显示进度](#video-conversion-progress-20261120)
+- [十、终端环境安装面板目录](#environment-panel-layout-20261123)
+- [十一、macOS 环境配置播放器](#macos-player-iina-20261123)
+- [十二、JobsSoftware 文件拆分与合并 GUI](#jobssoftware-file-parts-gui-20261124)
+- [十三、终端下载中断清理](#download-cancel-cleanup-20261125)
+- [十四、终端内网穿透的编号与生命周期](#tunnel-terminal-lifetime-20261126)
 
 </details>
 <!-- jobs-toc:end -->
@@ -44,8 +50,8 @@ tags:
 
 - 用户确认（2026-11-16）：仅本轮 macOS 范围。REA 纳入新系统环境；新系统配置和 JobsMacEnvVarConfigs 分别提供安装／卸载面板，允许多选自定义组件，并补终端反安装脚本。原有终端安装方式保留，不用 GUI 替换。
 - 当前实现（source-verified）：原新系统安装入口前九阶段不变，REA 为第十阶段；仅安装官方 `rea-agents` 包，客户端 MCP／Skill 注册和分析引擎按需另外配置。环境子仓原根安装器及快捷入口继续独立使用；面板实施未替换它们，并行的 OCR 任务后来增量扩展根安装器命令登记，不能再把当前根安装器称为实施前字节不变。
-- 两个独立 App：父仓根 `【MacOS】🧰新系统配置管理.app`、环境子仓根 `【MacOS】🌍环境配置管理.app`。两仓各自保有完整 `安装面板/` 源码／翻译／构建入口，不依赖父仓或编译机路径运行。
-- 终端反安装：父仓 `【MacOS】↩️卸载新系统配置.command/`、环境子仓 `【MacOS】卸载终端环境.command/`。受管实施后端均使用完整同名包 `【MacOS】环境管理后端.command/`，父仓后端位于原新系统安装包内。
+- 2026-11-16 初版有两个独立 App，分别位于父仓根 `【MacOS】🧰新系统配置管理.app`、环境子仓根 `【MacOS】🌍环境配置管理.app`。两仓各自保有完整的源码、翻译与构建入口。初版位置已替代（superseded），现行目录见 [[#cohesive-bootstrap-layout-20261118|新系统配置]] 与 [[#environment-panel-layout-20261123|终端环境安装面板]]。
+- 2026-11-16 初版终端反安装包为父仓根 `【MacOS】↩️卸载新系统配置.command/` 和环境子仓根 `【MacOS】卸载终端环境.command/`。两仓受管后端均使用完整同名包 `【MacOS】环境管理后端.command/`，父仓后端随原新系统安装包维护。初版卸载包位置已替代（superseded），现行目录见 [[#paired-platform-uninstall|八平台安装卸载]] 与 [[#environment-panel-layout-20261123|终端环境安装面板]]。
 
 ## 二、<span id="lifecycle-contract">源码行为与维护合同</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -100,5 +106,36 @@ tags:
 - 当前目录已按上述布局生效（2026-11-18，scoped-verified）；Xcode工程、资源准备和打包入口按新位置引用。现有发行App与历史ZIP保留原字节，不能据此推断已刷新为当前后端资源；当前构建、源／成品差异及验证边界集中到 `JobsConfigOS/项目相关报告/新系统配置卸载入口资产盘点.md#panel-paths`。
 - 来源补充：2026-11-18 用户明确由本任务一起完成面板路径修正；状态 confirmed。按现有新布局收口构建／打包／Xcode与说明，14组归档夹具通过，当前App的179份资源、签名、源码摘要和只读自检通过；未修改GUI或重建App。无需等待其它任务，亦不把当前资源核验当作今日重新构建。
 - 前面各节关于仓根 `安装面板/`、仓根 `交付产物/` 的位置描述为历史位置（superseded）；其中的旧验证事实保留，不代表迁移后的路径已验。实际迁移需一并修正相对寻址、Xcode输入、构建／打包器和文档引用，并核对Swift源码与既有成品原字节保全；不以整理执行真实安装／卸载或系统配置变更。
+
+## 九、<span id="video-conversion-progress-20261120">终端视频转换显示进度</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 来源：用户于 2026-11-20 要求 `mp4 本地视频路径` 这类视频转换在耗时较长时显示实时进度。状态 confirmed，创建／更新 2026-11-20。适用仓库为 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs`，保留 `mp4` 短命令和共用转换入口。源码、本机终端副本及 App 随包状态见该仓环境安装管理资产盘点。
+
+## 十、<span id="environment-panel-layout-20261123">终端环境安装面板目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 用户于 2026-11-23 明确要求集中管理安装面板文件，适用仓库为 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs`（confirmed，创建／更新于 2026-11-23）。
+- `安装面板/` 统一存放面板源码、翻译、构建入口、`【MacOS】🌍环境配置管理.app`、`【MacOS】环境管理后端.command/` 与 `【MacOS】卸载终端环境.command/`。`【MacOS】install.command/` 与 `scripts/` 继续作为仓库根的终端安装与命令入口。
+- 路径变更需同步构建、资源打包与卸载入口的相对寻址，并更新项目说明及 `项目相关报告/环境安装管理资产盘点.md`。发行 App 使用包内资源。源码、成品及运行验收以资产盘点为准。
+
+## 十一、<span id="macos-player-iina-20261123">macOS 环境配置播放器</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 用户于 2026-11-23 确认将 JobsGenesis 内的 macOS 环境配置播放器由 VLC 换为 [**IINA**](https://iina.io/download/)，单独安装使用 `brew install iina`。范围包括新系统配置、终端环境安装与更新、Finder 桌面更新源码及软件下载入口（confirmed，创建／更新于 2026-11-23）。
+- 用户于 2026-11-24 确认本机 macOS 常见本地视频的默认打开 App 使用 IINA（confirmed）。本机已核验 MP4、MKV、MOV 等格式的系统文件关联，MP4 测试文件由 IINA 实际打开。
+
+## 十二、<span id="jobssoftware-file-parts-gui-20261124">JobsSoftware 文件拆分与合并 GUI</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 来源：用户于 2026-11-24 要求将 JobsSoftware 的两个文件分卷脚本收进同一个功能目录，同时保留可独立运行的两个 `.command`。状态 confirmed，创建／更新 2026-11-24；适用仓库为 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】⏬JobsSoftware`。
+- 聚合 App 顶部切换「文件拆分／文件合并」，路径可手输、选择或拖入，下方提供「开始」和日志。拆分执行期间可以切到合并并启动合并。源码、交付成品和验证状态见该仓 `项目相关报告/文件拆分合并资产盘点.md`。
+
+## 十三、<span id="download-cancel-cleanup-20261125">终端下载中断清理</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 来源为 2026-11-25 用户明确要求下载中止后删除未完成文件，并在自述写明停止方式。状态 confirmed，创建及更新于 2026-11-25，适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的终端 `download`。
+- 下载中按 `Ctrl+C`，清理本轮未完成的媒体及分片，保留已有文件和同轮已完成项目。`auto` 收到取消后结束，普通失败可按现有配置兜底。脚本、自述与本机和 App 随包验证见该仓 `项目相关报告/环境安装管理资产盘点.md`。
+
+## 十四、<span id="tunnel-terminal-lifetime-20261126">终端内网穿透的编号与生命周期</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 用户于 2026-11-26 确认。适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的 `list → 内网穿透`，状态 confirmed，创建及更新于 2026-11-26。
+- 临时公网映射优先用可输入的短数字编号。在账号允许的域名下，编号可用作实际子域名。
+- 关闭运行终端时提供结束共享或保留后台的选择。后台共享可从新的终端结束，关机或重启后需手动重新开启。当前实现及验证见该仓 `项目相关报告/环境安装管理资产盘点.md`。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

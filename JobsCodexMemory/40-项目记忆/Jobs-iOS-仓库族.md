@@ -11,7 +11,7 @@ repositories:
   - /Users/jobs/Desktop/JobsLanguageLearning
   - /Users/jobs/Desktop/JobsMosaicLab
 created: 2026-07-15
-updated: 2026-11-18
+updated: 2026-11-27
 tags:
   - codex-memory
   - project
@@ -103,6 +103,11 @@ tags:
 - [七十一、四原生工程的真实 Core Data Demo](#native-coredata-demos)
 - [七十二、五端首页浮钟与世界时钟骨架](#world-clock-skeleton-20261116)
 - [七十三、首页返回、侧栏与开屏浮钟](#native-home-behavior-20261116)
+- [七十四、四类基础工程的应用间跳转、首页图标与 Widget 命名](#demo-app-jump-and-widgets-20261123)
+- [七十五、SwiftUI 首页、侧滑菜单与独立搜索](#swiftui-home-drawer-search-20261124)
+- [原生 Demo 分组与交互合同](#ios-demo-interaction-20261124)
+- [Demo 联调工具随工程独立交付](#ios-demo-tools-portable-20261124)
+- [iOS WebSocket 双向通信 Demo 的固定地址](#ios-websocket-fixed-endpoint-20261125)
 
 </details>
 <!-- jobs-toc:end -->
@@ -124,6 +129,8 @@ tags:
 
 - OC 新项目由老项目升级而来，把主工程中的部分能力拆分为本地 Pods，大多数能在老项目主工程中找到来源或对应功能。
 - 从 OC 新项目平移能力到老项目时，不照搬本地 Pod 形态，不新增 Pod 依赖；应把源码、资源、Demo 入口和工程引用平移到老项目主工程既有目录与 target。
+
+- <span id="oc-widget-shared-store-20261120">OC 新旧工程的 Widget 共享存储</span>：用户于 2026-11-20 对照 Swift UIKit 的 `JobsWidgetShared/JobsWidgetSharedStore.swift`，明确要求 OC 新旧两侧具备对应的 Objective-C 实现。状态 confirmed，创建及更新 2026-11-20，仓库见第一节。宿主与扩展使用同一份 Foundation 存储实现，沿用现有 `group.com.JobsOCBaseConfigDemo` 与 OC 持久化键，WidgetKit 时间线和 SwiftUI 视图保留系统接口。当前集成及验证以各工程的资产盘点为准。
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、格式化约束 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -152,6 +159,8 @@ tags:
 - OC 全局导航默认 UI 只能对 `navigationController.viewControllers` 中的真实入栈成员生效；不能仅凭子控制器继承得到的 `navigationController` 属性判定。否则会给开屏覆盖层错误创建 GK 导航栏，产生本不存在的返回键和标题。
 - `JobsOCSplashPresenter` 不能直接对 `UINavigationController` 调用 `addChildViewController:`，该容器会把子控制器纳入 `viewControllers`。传入系统容器时必须递归取当前可见内容控制器作为开屏父控制器，同时保留对原容器与内容页手势的暂停和恢复。
 - 来源：用户于 2026-07-20 和 2026-07-21 结合 Swift 侧表现及 `UIButtonConfiguration` 管线再次明确确认。OC 新、老工程的右上角跳过 / 倒计时按钮不能先显示矩形再圆角化；按钮创建时先按默认 `36pt` 高度应用 `18pt` 圆角，布局完成后再按真实高度的一半校准。`UIButton` 的背景色与圆角必须调用方言自建封装的按钮专用 API：OC 使用 `jobsResetBtnBgCor` / `jobsResetBtnCornerRadiusValue`，在 iOS 16+ 写入 `UIButtonConfiguration.background`、旧系统回退传统管线；Swift 使用 `UIButton.byConfiguration(...)` 及 `UIBackgroundConfiguration` 的背景 / 圆角 DSL，或等价的更高层 Jobs 统一封装。不能仅使用通用 `UIView.byCornerRadius` / `UIView.byBgColor` 或直接修改 `button.layer`。
+
+- <span id="oc-exclusive-splash-and-list-entry-20261124">新旧 OC 全屏开屏、首页列表与搜索框</span>。来源为用户 2026-11-24 明确反馈，状态 confirmed，创建／更新 2026-11-24。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo` 与 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`。开屏覆盖当前 Scene 的完整画面，跳过或倒计时结束后才显示首页。用户于 2026-11-27 明确要求首页在覆盖层后提前准备，开屏结束直接移除覆盖层，避免首页二次安装产生黑屏。首页默认参考 Swift UIKit 直接打开 Demo 列表，原有设置可切换的 TabBar 仅在进入主页后显示，底栏随生效主题配色。白天独占搜索的输入底色和边框应与页底清楚区分。实现与实测查两工程资产盘点。
 
 ## <span id="jobs-toc-heading-9" data-jobs-toc="v2">八、OC AppDoor 页面边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -278,6 +287,7 @@ tags:
 
 - 来源：用户于 2026-07-24 明确要求。Swift 项目、OC 新项目和 OC 老项目从 Demo 根列表进入的每个导航 / 模态子页面，以及按约定命名的独立 Demo 页面，导航栏最右侧必须提供统一的全局主题切换按钮；按钮切换全部已连接 Scene 的 Window，不得只修改当前控制器或单个 Window。
 - Swift 由 `JobsByUIKit` 的 `jobsSetupGKNav(...)` / `jobsEnsureNavigationDefaults()` 统一注入，识别 `RootListVC` 导航流及运行时类名以 `DemoVC` 结尾的页面；OC 新项目由 `JobsBaseUI` 公共分类注入，OC 老项目同步维护主工程对应分类，识别 `ViewController_1` 导航流及类名包含 `Demo` 的页面。三端都复用各自主列表已有的持久化主题状态，并保留页面已有右侧业务按钮。
+- 2026-11-24 确认设置页例外。独立设置页遵循[[30-工作流决策/工作流决策#settings-page-controls-20261124|设置页导航与主题行]]，公共导航跳过右侧快捷入口注入。
 - 专门演示系统导航栏的 `JobsNavigationDemoVC` 仍使用系统导航栏，但主题入口必须写入 `navigationItem`；其余 Demo 子页使用 Jobs/GK 导航栏。
 - 各 Demo 不再重复声明月亮 / 太阳主题按钮或局部 `overrideUserInterfaceStyle` 切换。页面原有右侧业务动作继续保留，但图标必须与刷新、打乱、增删、翻页、播放等真实语义对应，避免和主题入口混淆。
 - 三端项目 README、OC 本地 Pod README 与导航栏 [**Xcode**](https://developer.apple.com/xcode) CodeSnippets 必须传播自动注入规则，不再复制“取第一个 Window 并局部改主题”的旧示例。
@@ -582,7 +592,7 @@ tags:
 - 来源：用户于 2026-10-16 明确要求；状态：confirmed；适用范围：所有 Jobs 自维护、使用 CocoaPods 的工程与安装 / 更新入口（2026-10-17 扩大范围）；创建：2026-10-16，更新：2026-10-18。公共 Specs 源必须根据当前网络测试结果选择，不能只固定优先级或仅测试无关网站。该能力独立封装，和其它安装脚本统一放在各工程 `ScriptsByPods/`，不散落至业务目录；三处实现与说明同步维护。
 - 独立包为 `ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/`，同包保存 zsh 主脚本、Ruby 适配器、README 与隔离验证。Podfile 在声明 `source` 前同步调用；不是 `pre_install` / `post_install`，也不混入异步强制离线的报告与索引任务。每次真实 `pod install` / `pod update` 测试两源的同一锁定 podspec，Git 额外测试仓库协议，再根据有效响应与耗时选择；查询命令不联网。
 - 公共源关联只在当前 CocoaPods 锁对象中适配，保留版本、校验与私源；磁盘锁文件由正常安装成功后写出，严格部署校验不绕过。网络探测不代表完整克隆或依赖下载已经成功；双源失败明确回用可用缓存源或 CDN 默认值，不自动删锁、删 Pods、升级依赖或递归重试安装。
-- 2026-10-17 用户明确要求将 Swift 的真实网络选源能力移植到 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/🌍JobsMacEnvVarConfigs/scripts/update.command/update.command`；状态：confirmed（迁移范围）、verified（实现与隔离验证）。工具本体按活跃 `pod` 归属选择 Homebrew / 当前 Gem，公共 Specs 另行实测选源并只刷新选中的官方本地别名；双源失败保留缓存并报告未刷新，自动模式无 Git 缓存且 CDN 可用时选 CDN，不冷克隆巨大 Specs。46 项隔离回归通过，本机命令副本已备份同步，未真实升级。换机日志中的 AMPopTip GitHub 源码连接失败与 Specs 选源属于不同下载层，不能通过换索引、删锁或升级 CocoaPods 声称已修复源码链路；当时远端受限网络实际安装尚待验，2026-10-18 的单次换机验收见本节末条。
+- 2026-10-17 用户明确要求将 Swift 的真实网络选源能力移植到 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs/scripts/update.command/update.command`；状态：confirmed（迁移范围）、verified（实现与隔离验证）。工具本体按活跃 `pod` 归属选择 Homebrew / 当前 Gem，公共 Specs 另行实测选源并只刷新选中的官方本地别名；双源失败保留缓存并报告未刷新，自动模式无 Git 缓存且 CDN 可用时选 CDN，不冷克隆巨大 Specs。46 项隔离回归通过，本机命令副本已备份同步，未真实升级。换机日志中的 AMPopTip GitHub 源码连接失败与 Specs 选源属于不同下载层，不能通过换索引、删锁或升级 CocoaPods 声称已修复源码链路；当时远端受限网络实际安装尚待验，2026-10-18 的单次换机验收见本节末条。
 - 同日用户明确第二项还须升级 Swift 安装实现，不能只停留在网络诊断；状态：confirmed（Swift 修复范围）、verified（本地实现与隔离验证）。Swift 独立新增 `ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/`，Podfile 在 Specs 选择前实测当前链路与已启用系统代理，代理只作用于本次进程并退出恢复；源码层只对白名单 AMPopTip 4.12.0 已审发布请求在 Git 网络失败后回退官方 codeload 精确 commit，保留原 spec/source/锁参数，不泛化到未知仓库或版本。CocoaPods 1.17.0 / downloader 2.1 实际 API 挂载、72 项隔离验证及本机只读 Git 链路通过；当时新电脑代理配置尚待用户回传只读诊断，未在该设备完成真实安装；该待验状态已由本节 2026-10-18 的用户确认更新。初轮仅 Swift 挂载的范围已被同日后续“凡使用 CocoaPods 均具备网络选择”的明确要求取代（superseded）；当前范围与验证见下述全工程条目。
 
 - 2026-10-17 用户授权先在本机修复再写入日常 `update -t`，并明确原生扩展问题本机验证通过即可，不扩展其它电脑测试；状态：confirmed（范围与维护方式）、verified（本机实际重建）。本机 CocoaPods 绑定 Homebrew Ruby 4.0.7，当前平台为 arm64-darwin-27；25 个已安装 Gem 版本只有旧 darwin-25 扩展。已用当前 Ruby 逐版重编译并在新进程精确激活、实际加载，`pod --version` 的 Ignoring 从 75 条降到 0 条，Ruby 与 Gem 版本不变，144 个旧平台文件和 gemspec 指纹未变，第二次缺失为 0。该告警发生在 Podfile 加载前，不能归因于网络适配脚本，也不能以改名平台目录或复制完成标记修复。独立入口为环境仓库 `scripts/repair_gem_extensions.command/`；同一实现原样内嵌 update，Ruby / RubyGems 更新前后与 CocoaPods 本体升级后按当前运行时检测，仅对缺失项完整备份后重建，构建或加载失败恢复本目标，健康项跳过；失败必须报告，不能隐藏告警冒充修复。
@@ -592,7 +602,7 @@ tags:
 - 2026-10-17 验证边界：新增九处 Podfile 的 27 组隔离回归、核心实现副本对账、锁文件与原依赖 / hook 保留检查通过；SwiftUI 完整 Podfile 只读解析、OC 两侧、二进制生成器、六个通用包装器与 update 代理继承 / 原选源 / 原生扩展集成回归通过，该轮未执行真实安装、构建或全量 update。已有代理 / 探测成功不等于完整安装成功；官方归档回退继续只覆盖已核验 AMPopTip 4.12.0 请求，不泛化到任意仓库或版本。
 - 2026-10-18 Swift 换机验收：来源为用户回传的 `report.txt`、`report 2.txt` 及随后明确确认；状态：verified（报告中的完整下载）、confirmed（用户确认完整安装）；适用目录：另一台 Mac 的 `/Users/wx996768/Documents/Gitee/JobsSwiftBaseConfigDemo`；创建 / 更新时间：2026-10-18。原终端没有代理环境变量，Git 未连接系统已启用的 `127.0.0.1:7990` 显式代理；原链路 Raw 握手被重置，两种 HTTP 协议的 Git 克隆均触及脚本 60 秒限时，其后的断包错误不能当作远端重置证据。显式使用 `http://127.0.0.1:7990` 后，Raw podspec 的 JSON / 身份校验通过，官方 codeload 归档 `8,701,761` 字节在约 `2.72` 秒完成且 tar 校验通过，同一 [**ESPullToRefresh**](https://github.com/eggswift/pull-to-refresh) `2.9.3` 浅克隆完整接收 `8.28 MiB` 并成功。用户随后确认，以一次性 `env` 代理环境执行完整 `pod install` 成功；该次原终端链路未使用 7990 显式代理的问题已验收。结论仅适用于这台电脑此次环境，不代表所有下载失败同因，也不代表全工程、全环境或后续构建均已验收；未变更全局 Git、未删除 Pods / 锁文件。
 
-- <span id="env-update-unattended">环境 update 的无人值守语义</span>：来源为用户于 2026-11-04 明确纠正“`-t` 的目的就是无人值守，全员升级”；状态：confirmed；适用标准源 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/🌍JobsMacEnvVarConfigs/scripts/update.command/update.command`，运行副本为用户 `.JobsMacEnv/Scripts/update.command/`。`-t` 自动执行全部已安装工具的维护和必要依赖修复，不能在 Python 分支悄悄退成只读或把打开网页算作升级；可恢复问题应有界自愈后复检。同日用户明确移除 JobsKits 仓库更新：普通与 `-t` 模式均不再检测、拉取或调整桌面 `JobsKits/` 中的 `JobsSoftware.MacOS`、`JobsMacEnvVarConfig`，菜单、自述及结果汇总不保留该更新项；旧的安装项全覆盖口径中仓库维护部分由此替代（superseded）。管理员授权集中在终端启动阶段并仅在本轮保活，后续非交互执行；后台必须已有系统授权，权限或网络仍不满足时如实报告未完成，不绕过系统授权。健康检查告警与升级失败分别汇总，Gem 检查与更新必须绑定同一 Ruby，不能混入系统旧 gem。该规则不授权提交、推送、删除证书或全局改代理，也不将隔离回归等同于完整真实升级验收。
+- <span id="env-update-unattended">环境 update 的无人值守语义</span>：来源为用户于 2026-11-04 明确纠正“`-t` 的目的就是无人值守，全员升级”；状态：confirmed；适用标准源 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs/scripts/update.command/update.command`，运行副本为用户 `.JobsMacEnv/Scripts/update.command/`。`-t` 自动执行全部已安装工具的维护和必要依赖修复，不能在 Python 分支悄悄退成只读或把打开网页算作升级；可恢复问题应有界自愈后复检。同日用户明确移除 JobsKits 仓库更新：普通与 `-t` 模式均不再检测、拉取或调整桌面 `JobsKits/` 中的 `JobsSoftware.MacOS`、`JobsMacEnvVarConfig`，菜单、自述及结果汇总不保留该更新项；旧的安装项全覆盖口径中仓库维护部分由此替代（superseded）。管理员授权集中在终端启动阶段并仅在本轮保活，后续非交互执行；后台必须已有系统授权，权限或网络仍不满足时如实报告未完成，不绕过系统授权。健康检查告警与升级失败分别汇总，Gem 检查与更新必须绑定同一 Ruby，不能混入系统旧 gem。该规则不授权提交、推送、删除证书或全局改代理，也不将隔离回归等同于完整真实升级验收。
   - 2026-11-06 本机排障补充（用户要求修复并真实完成升级 confirmed／限定实测 scoped-verified）：Homebrew 7 的工具选择可忽略 `HOMEBREW_GIT_PATH` 建议而优先系统 Git；`brew update` Shell 路径须同时按显式变量优先原则注入 `GIT_EXECUTABLE` 才能实际复用随包 Jobs Git 入口，不能把 curl 的 IPv4／IPv6 切换当成 Git 换路。更新锁冲突独立有界等待并补试，不删除锁或杀其它任务；本机实跑已覆盖释放后恢复。运行副本曾漏掉新版 Flutter 网络入口及依赖，部署更新时须同时核对 `_lib/` 下 `【MacOS】FlutterSDK网络入口.zsh/`、`【MacOS】FlutterSDK命令适配.sh/`、`【MacOS】FlutterSDK网络选路.zsh/`、`【MacOS】SDK获取重试.zsh/` 四目录，不能只复制主脚本。上述实现不代表所有 Homebrew Git 下载都强制经过 wrapper，也不授权持久代理变更。
   - 同日 CocoaPods 默认入口补验（用户回传再次失败日志 confirmed／限定实跑 scoped-verified）：本体与扩展健康，原日志将 `trunk` 刷新报为超过 120 秒；后续隔离回归确证两处看门狗回收时可提前误写超时标记，不能仅凭该文案断言实际耗时。已在被回收的 sleep 返回非零后立即停止计时器，正常回收与真实超时均有确定性回归及移除保护的负控制。仅 Git 包装器能联网不能证明 pod CDN 已继承代理，人工注入代理后的补跑也不能替代日常入口验证。update 专用交接策略改验真实 CDN JSON／Specs Git，自动选择已有系统代理并实际导出给后续子进程，保留显式代理、Git URL 代理与空值；共用工程网络模块原文不扩散修改。pod CDN 默认并发降至 8，显式值保留，刷新显示真实进度；自动模式在实际刷新超时或本次明确连接／传输错误时，才对另一已登记且重测可用的官方源再试一次；包含 GitHub API 连接失败返回 1，不再只识别超时 124。Git 候选另验证真实 GitHub API 的 HTTP 200 与 SHA，网络恢复只读取该次私有输出和退出状态，不能扫描全局旧日志触发。运行副本在无手工代理注入下，默认完整 CocoaPods 项和强制 CDN 的原 `trunk` 路径均已成功；原日志仍保留，健康告警不冒充升级失败。
 
@@ -643,6 +653,7 @@ tags:
 - 按各工程真实集成维护：Swift UIKit 的 Flutter / FVM、SPM 和 Unity 功能继续保留；SwiftUI 原无这些挂载，不凭目录或其它工程清单擅自新增。自动定位已知工程路径可以保留，不为恢复确认强迫重复拖入目录。
 - <span id="ios-homebrew-maintenance-network">Homebrew 维护网络</span>：来源为用户于 2026-11-03 要求规避依赖报告中 `brew update` 的 GitHub SSL 超时，并明确覆盖 OC 新旧与 Swift；状态 confirmed（范围）、verified（实现与隔离验证）；创建 / 更新：2026-11-03。OC 新旧、Swift UIKit 的依赖报告及四工程的 CodeGraph 初始化共七个实际入口内嵌独立网络函数，不依赖工程外环境库；SwiftUI 原无依赖报告，不新增该钩子。确认维护后才预检：保留显式代理（包括空值）及完整 Git URL 对应的路径代理，否则短时探测动态系统代理，失败回原链路，全失败不执行维护。只向当前命令及子进程注入，不改全局；系统复杂旁路按本次来源检查，不将短预检当作所有下载成功保证。安装器单独检查真实首请求来源，安装后重新按实际 Brew 源选路；真实业务只运行一次并保留失败码。报告分别说明 Homebrew 维护失败与已有 `dot` 仍可生成 PNG，离线保护按实际模式显示维护边界。配套 README 与网络回归随各工程独立保存；该轮未执行真实安装、全局升级或 App 构建。
 - 用户同日明确补充 SwiftUI 真机 Run 构建后须在工程根目录创建 `build/真机.ipa`。沿用本笔记第四十九节的签名和唯一产物规则，主 App 的 `Save Build IPA` 必须位于资源复制等阶段之后；这属于主 App 构建阶段，不冒充整个 Scheme 或 App 运行结束回调。隔离脚本与工程配置检查不能替代真实真机 Run 验收。
+- <span id="ios-device-build-verification-20261127">三套原生 Demo 的设备 SDK 构建验收</span>。用户提供 `Debug-iphoneos` 出错截图并要求 OC 新旧与 Swift UIKit 三套工程均能编译。按各自 `.xcworkspace` 主 App Scheme 完整构建 `iphoneos` arm64，核对 target 成员、资源复制和签名状态。说明文档放工程报告目录，防止同名 `README.md` 被同步组复制进同一个 App Bundle。验收命令用独立 DerivedData，可显式传 `JOBS_SKIP_BUILD_IPA=YES` 保护工程已有 `build/`，日常构建继续执行已有快照规则。来源与确认日期 2026-11-27，路径见第一节，实际验收见各工程资产盘点。
 
 ## 六十四、<span id="device-guard-integration">三工程设备越狱风险检测</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -719,6 +730,8 @@ tags:
 - <span id="native-settings-section-gap">2026-11-14 设置组间距减半</span>：用户明确要求设置页每个 section 之间的留白为原来一半，状态 confirmed；范围同为 OC 新旧与 Swift UIKit。行高、组内间距、首组到顶部的留白与末组底部原规则保留；OC 非首组头部原 `JobsWidth(12)` 改 `JobsWidth(6)`，首组 `JobsWidth(16)` 不变；Swift 按原同源截图量得 35pt 合成组间距，目标 17.5pt，避免头尾重复减半或压缩组标题。具体运行验收以当次证据记录为准。
 - 2026-11-14 独占搜索／设置限定验收（scoped-verified）：三 App 最终构建通过；iOS 27.2 本轮出现 CoreSimulator server died／无 screen surface，相关准备失败未算 App 失败或通过，改用独立 iPhone17Pro／iOS26.5 串行验收。OC 新旧两条独立完整搜索链均绿色，实际 Device Hub Shake、搜索中不复显、原隐藏偏好、取消还原位置／展开／手势通过；Swift 实际完整功能断言、四次 Shake 与独立短 smoke 通过，但完整 Runner 末尾诊断读取隐藏控件失败，记录保留而未改写为整条零失败。Swift 另发现返回搜索的控制器销毁调试 Toast，已在 Jobs 自有 DebugTools 增加内存临时门禁，实际验证搜索内不显示、退出后恢复；其临时专项 Runner 定位／短提示重读问题与直接 UI／原始录屏证据分开，不宣称专项全绿。三设置页 3 项测试零失败，实测 OC 新旧组间 6.432pt（原同宽缩放 12.864pt）、Swift 17.5pt；首组顶部留白保留，跨 27.2 before／26.5 after 的边界已标明。四条新搜索文案在 35 份主词库及打包完整字典逐项一致，保留十语与原 Tagalog。汇总证据为 `/Users/jobs/.codex/visualizations/2026/11/14/native-search-exclusive/review.json`，非全部语言／设备／字号或真机穷举；原核心拖动／磁吸／计时逻辑、用户持久偏好及第三方源码未改，公开临时门禁已同步就近文档和命中代码片段。
 
+- <span id="search-result-highlighting-20261124">搜索结果关键词高亮</span>。来源为用户 2026-11-24 明确要求，状态 confirmed，创建／更新 2026-11-24。适用 JobsBaseConfig 下的 OC 老工程、Swift UIKit、SwiftUI、Flutter，以及与老工程共用搜索行为的 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`。输入关键词后，结果中可见文字的每处匹配随当前生效主题着色，白天黄底白字，黑夜灰底白字。当前实现和验证查各项目资产盘点。
+
 ## 六十九、<span id="swift-pod-stability-tests">Swift Pod 随库 Stability 测试</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 来源：用户于 2026-11-14 在对照 OC 新工程后明确要求“Swift 侧也要有 testspecs，去补齐”。状态：范围 confirmed／本地模拟器实现 scoped-verified；创建／更新：2026-11-14。适用项目为 `/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo`。
@@ -758,5 +771,52 @@ tags:
 - 设置选项使用各App沙盒UserDefaults，iOS实际文件为`Library/Preferences/<bundleID>.plist`；新收缩键分别为OC两侧`com.BSports.JobsOCDemoListCollapseOnDemoReturn`、Swift `RootList.collapseOnDemoReturn`、SwiftUI `JobsSwiftUIBaseConfigDemo.collapseOnDemoReturn`。分组展开集合和浮钟坐标仍可能只在视图内存，不能泛称全部首页状态持久化；卸载App或清理模拟器会失去其沙盒。
 - Swift左菜单必须由真实导航按钮连接真实drawer owner，避免可选祖先查找无声失效，OC入口同时回归。五端时间浮钟不覆盖开屏，已有开屏的宿主在呈现前抑制、真实移除及首页可交互后恢复，不用固定延时；搜索／覆盖页及前后台沿用可见性门禁，原全屏拖动和位置保持继续有效。UIKit首页Timer按owner实例隔离，暂停／移除不能干扰其它Scene；真实多Scene画面仍须单列验证。
 - 共同首页视觉以Swift UIKit为参照：圆角卡片、组头和条目主副标题层级、留白与内部划线，OC新旧／SwiftUI／Flutter向其靠齐；保留各端既有功能和稳定ID。具体参数、代码入口、构建与实际交互以当批骨架盘点为准，不把同源模型或历史截图算作全部设备／主题验收。
+
+## 七十四、<span id="demo-app-jump-and-widgets-20261123">四类基础工程的应用间跳转、首页图标与 Widget 命名</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- 来源为用户 2026-11-23 的需求确认。范围覆盖 OC 新旧、Swift UIKit、SwiftUI 和 Flutter 的 iOS 工程，仓库位置见第一节及元数据。
+- OC 新旧对外表现为同一类 App，共用 `jobsocdemo://launch`。Swift UIKit、SwiftUI、Flutter 分别登记 `jobsswiftdemo://launch`、`jobsswiftuidemo://launch`、`jobsflutterdemo://launch`。四类 Demo 列表按产品类型提供其余 App 的入口。同一设备同时装有两个 OC 版本时，由 iOS 决定该 Scheme 的接收者。
+- 原生工程在「功能实验室」标题前显示本 App 的图标。SwiftUI 分组标识向 Swift UIKit 的「实用UI@Sys」及数量、展开状态对齐。SwiftUI 源码根目录和 `ScriptsByPods` 在 Xcode 根导航使用蓝色文件系统同步文件夹。
+- Widget 区分 Swift UIKit 与 SwiftUI。UIKit 使用 `JobsSwiftWidgetExtension`、`JobsSwiftWidgetShared`，保留既有 Widget 身份和共享持久化。SwiftUI 使用 `JobsSwiftUIWidgetExtension`、`JobsSwiftUIWidgetShared`。实现与验收范围见各工程资产盘点。
+
+## 七十五、<span id="swiftui-home-drawer-search-20261124">SwiftUI 首页、侧滑菜单与独立搜索</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- 来源：用户 2026-11-24 确认，适用第一节的 SwiftUI 基础工程。参考 Swift UIKit 首页视觉，居中显示主、副标题，分组标题与展开内容同宽并共用卡片。
+- 主入口集中在 Demo 列表。组件速览在列表内独立成组，设置、关于和最近使用从左侧菜单进入，搜索由首页进入独立页面。
+- SwiftUI 侧滑菜单和搜索各由项目自管本地 Pod 承载。侧滑组件参照 Swift UIKit 的配置与手势，项目页面和 Demo 数据由宿主负责。当前实现与实测范围见 SwiftUI 工程的 App 骨架功能盘点。
+
+## <span id="ios-demo-interaction-20261124">原生 Demo 分组与交互合同</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- <span id="oc-demo-list-top-spacing-20261127">OC 同类 Demo 列表首屏对齐</span>。用户于 2026-11-27 确认，适用 OC 新旧项目，状态 confirmed。以「正计时/倒计时」为基准复用无标题分组列表的布局：内容锚到实际导航栏底边，顶部只留一层统一间距。修改时扫描同类页面并核对随机数测试及打马赛克首行位置。带真实分区标题、搜索栏或专门布局的内容按实际结构验收。
+
+- 用户于 2026-11-24 明确确认，适用仓库 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 与 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`。启用 Excel 冻结时，冻结区与滚动区始终共享边界；拖动到边缘仍保持整张表由相邻矩形构成。
+- 公共导航主题菜单使用图标加短标题，返回项跟随 App 语言。首页抽屉顶部显示 App 图标和 `yyyy.MM.dd HH:mm:ss` 格式的安装时间，菜单图标使用蓝色。Rust OCR 仅识别进行中允许取消。
+- 用户于 2026-11-24 明确要求 OC 新旧工程从功能实验室首页「数据库」分组直达各示例，取代原独立列表。四项入口及内部分组以 [[#ios-database-demo-groups-20261126|2026-11-26 确认的规则]]为准。图片转字符串 Demo 的导航主标题为「图片 <==> 字符串」，副标题为「加盐」，各算法详情按钮的主标题为「点击按钮」、副标题描述实际操作。字符串压缩与解压各有一页，通过 Jobs 封装的 JXCategoryView 标签切换，保留各自的滚动容器、输入、输出和操作按钮。
+
+- 首页区组序号以当前可见顺序实时生成，拖动落定后刷新，持久化只保存区组标识与顺序。OC 新旧使用蓝色圆圈包围蓝色阿拉伯数字，Swift UIKit 于 2026-11-26 确认对齐这套编号样式。功能实验室标题使用锥形瓶。首页右上菜单每行有图标，访问子页时使用同样紧凑的菜单布局。猿题库网络 Demo 用九种 HTTP 方法列表进入独立页面，各请求通过命名方法封装，并展示真实接力和并发，加载状态复用 Jobs 封装。
+
+- 用户于 2026-11-24 补充确认，侧栏用户信息首组与导航栏之间保留间距，仅复制、刷新或展示的采集结果行不显示向右的导航箭头。Core Data 的存储说明放在同页可阅读文本中。首页组标题遇窄屏或较大系统字号时随内容换行，数量保持单行。用户于 2026-11-25 进一步确认，组头行高须按实际内容和宽度容纳换行后的标题与状态副标题，并保留卡片底部留白。验收同时核对折叠与展开状态，覆盖窄屏和辅助字号。 同日确认数据库组内 Core Data 入口图标与相邻条目保持同等体量，手势解锁的选中滑块要在日间清楚可辨。
+
+- 用户于 2026-11-25 确认，短下拉列表 Demo 的面板高度贴合三项内容，内容区不滚动。JX 专项示例在首页分区内逐行直达。站内信详情用当前消息的标题，Masonry 长标题用共用 GK 导航扩展复用 UILabel 滚动引擎并保留完整文案。
+
+- 2026-11-25 的逐项复核补齐了原生实现。SwiftUI 首页支持从组头拖动整组，落定时重算序号，按稳定分组标识保存顺序。OC 新旧与 Swift UIKit 的压缩示例用带 `JobsZlib1:` 标记的 DEFLATE 与 Base64，读取时兼容曾生成的归档。
+
+- 2026-11-25 补齐两项已确认的原生 Demo 差异。Swift UIKit 和 SwiftUI 的数据库目录均接入真实 FMDB 与 Realm。UIKit 中 FMDB 通过独立动态框架绑定系统 SQLite，宿主内 WCDB 绑定随附 SQLCipher。重新生成 CocoaPods 时保持两侧符号隔离。三套 UIKit 的 YTK CONNECT Demo 以仅绑定本机回环且目标固定的临时代理建立公网回显隧道，接力沿用实际回显，公网传输由系统 TLS 验证。
+
+- <span id="ios-database-demo-groups-20261126">UIKit 数据库 Demo 分组与 WCDB 回显</span>。用户于 2026-11-26 明确确认，适用 Swift UIKit 及 OC 新旧项目，状态 confirmed。功能实验室首页「数据库」组展开后直接显示各示例，原生组只放 Core Data，第三方组按 FMDB、Realm、WCDB 排列。FMDB／Realm 的记录数量使用 App 生效主题。WCDB 导航主标题为「WCDB」，副标题为「腾讯微信二开：SQLite+SQLCipher」的当期语言，内容区沿用全局语言，打印台无外框且明暗主题同时更新背景与文字，成功插入时立即回显该条实际记录。点击数据库路径复制完整路径，并显示当前语言的复制成功提示。插入与查询按钮左右等宽排列，清空按钮在下排横跨两列，三个按钮的文字及背景跟随 App 主题。验证状态见各项目资产盘点。
+
+- <span id="ios-demo-menu-and-theme-20261126">原生 Demo 首页菜单与 Swift UIKit 外观</span>。用户于 2026-11-26 明确确认。OC 新旧、Swift UIKit、SwiftUI 的首页右上角菜单在文字前显示图标，按压末行时反馈延伸到卡片底边。Swift UIKit 设置页导航栏至首行的距离减半，主题行分割线同组一致。Swift UIKit 原生页面遵循 App 生效主题，含二级导航按钮和列表内容区。数字标签在停止后显示「继续」并从停留值续播，三角菜单出发位置与按钮文案一致，直播留言发送文案保持单行。各项目源码和实测范围见资产盘点。
+
+- <span id="ios-demo-ui-regression-20261126">搜索历史、导航与计时 Demo</span>。用户于 2026-11-26 明确确认，状态 confirmed，适用本节的 OC 新旧、Swift UIKit、SwiftUI 工程。搜索历史的单条删除固定在行右侧，红色垃圾桶排在文案前。首页左缘右滑打开抽屉，Demo 子页侧滑交给返回导航。仪表盘数值位于表针中心下方，约束动画逐项封装。PDF 空态点击后由原区域展示文档，外链示例提供 Apple 快捷入口和 URL 输入。正计时暂停后可从原值继续。验证码倒计时 Demo 支持页内临时编辑前后文案及整数起止秒，默认 7 到 0，进行中不可重复触发。源码、应用构建及运行验证分别记入项目盘点。
+
+## <span id="ios-demo-tools-portable-20261124">Demo 联调工具随工程独立交付</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 来源：用户于 2026-11-24 在 WebSocket 联调中明确要求把工具放进具体工程，支持换机使用，并在缺 Dart 时先询问是否安装。状态 confirmed，创建与更新 2026-11-24。适用仓库为第一节中的 OC 新旧与 Swift UIKit。
+- 各工程自己的 `tools/` 随独立克隆交付启动入口、实现与说明。启动器按自身位置定位同包文件，父仓 README 提供导航。复用现有可用 Dart，缺失时先询问，确认后才安装并复检。通用路径规则沿用 [[10-用户画像/长期偏好#portable-project-paths|脚本路径可迁移]]。具体实现及验证以各工程资产盘点为准。
+- 用户于 2026-11-24 补充确认 WebSocket 联调须绑定运行终端。关闭终端即结束本轮服务，启动确认后由 macOS 上的新实例接管同端口归属可核实的本工具旧实例，待释放后从原端口启动。遇无法核验的占用时报告冲突。沿用 [[30-工作流决策/软件项目开发与交付规范#temporary-terminal-lifetime|终端生命周期与同项目再次启动]]。
+
+## <span id="ios-websocket-fixed-endpoint-20261125">iOS WebSocket 双向通信 Demo 的固定地址</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 用户于 2026-11-25 明确要求现有 iOS WebSocket 双向通信 Demo 在页面显示固定联调地址 `ws://192.168.1.15:8765`。状态 confirmed，适用 OC 新旧、Swift UIKit 和 Flutter iOS 的对应 Demo。页面以只读方式呈现并使用该地址，联调说明与源码同步。状态、消息和操作日志使用 App 生效主题。具体构建与真机验证以各仓资产盘点为准。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➔点我回到首页</a>
