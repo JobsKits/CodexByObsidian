@@ -297,9 +297,11 @@ JobsIM交付取向：来源为用户2026-11-18在JobsIM聊天明确要求；状�
 
 - 2026-11-27 用户追加确认，`confirmed`。始终先呈现获权的本机会话及聊天历史，临时断网与明确撤权分开；群邀请确认、用户名发现和两类码分别用各自权限。恢复材料页不重复填写 App 密码。消息页「未读」筛选数字按会话计数，标为未读时显示，标为已读后移除该会话的计数，零隐藏。个人中心头像轮播只展示真实当前头像及历史，无头像数据时才用占位。详见[现行需求 3.3.6](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-offline-profile-settings-20261127>)和[现行需求 3.3.7](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-contacts-avatar-tabs-20261127>)。
 
-- 2026-11-27 用户追加确认，`confirmed`。个人中心子页返回固定用「个人中心」，底栏仍可显示账户名。本人档案用 UITableView，多邮箱和电话同组直接填写，电话复用 Swift Demo 的旗帜和区号选择，表单取消及发送验证码入口移除。此前基础版的已验证联系方式交互被该规则取代，认证绑定仍沿原规则。本人头像从当前账号获权本机快照优先展示，历史头像选择用 Jobs Swift 通知刷新全局。聊天底栏按语音切换、输入、Emoji、加号排列，长按采样、松手结束，面板在切换器悬停保留。详见[现行需求 3.3.9](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-chat-composer-panels-20261127>)及[现行需求 3.3.10](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-profile-messages-polish-20261127>)。
+- 2026-11-27 用户追加确认，`confirmed`。个人中心子页返回固定用「个人中心」，底栏仍可显示账户名。本人档案用 UITableView，多邮箱和电话同组直接填写，电话复用 Swift Demo 的旗帜和区号选择，表单保留取消及保存，并允许删除私有填写值，发送验证码仅属于原认证流程。本人头像从当前账号获权本机快照优先展示，历史头像选择用 Jobs Swift 通知刷新全局。聊天底栏按语音切换、输入、Emoji、加号排列，长按采样、松手结束，面板在切换器悬停保留。详见[现行需求 3.3.9](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-chat-composer-panels-20261127>)及[现行需求 3.3.10](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-profile-messages-polish-20261127>)。
 
 - <span id="jobsim-voice-demos-20261127">JobsIM 与 iOS 语音组件同源验收</span>。用户于 2026-11-27 确认，`confirmed`。语音条在顶部直接循环切换倍速，波形可拖动定位。OC 新旧、Swift UIKit 和 SwiftUI Demo 均保留示例并补麦克风录音、回放及左滑删除临时录音。OC 新工程、Swift UIKit、SwiftUI 保持本地 Pod；OC 老工程的对应组件独立编入主工程。JobsIM 同步基础版，优先复用 Swift UIKit Pod。各工作区编译和原生交互按能力分别记录。[现行需求 3.3.11](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-voice-seek-demos-20261127>)
+
+- <span id="jobsim-profile-tabs-hidden-20261127">JobsIM 档案分组与会话隐藏</span>。2026-11-27 用户确认，`confirmed`。本人档案首组常开，之后各组点按标题展开收起。地址可手填或经授权填本次位置，扫码图标放在我的二维码右上角。隐藏会话先给出明确确认和恢复说明，归档保持消息全部列表首行。联系人及消息的 Lottie 以原静态图为停帧。[现行需求 3.3.12](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-profile-tabs-hidden-20261127>)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>
 
