@@ -6,12 +6,17 @@ repositories:
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftUIBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo
+  - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsRNBaseConfigDemo
+  - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsUniAppBaseConfigDemo
+  - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsAndroidJavaBaseConfigDemo
+  - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo
+  - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsHarmonyOSBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo
   - /Users/jobs/Desktop/JobsLanguageLearning
   - /Users/jobs/Desktop/JobsMosaicLab
 created: 2026-07-15
-updated: 2026-11-27
+updated: 2026-11-29
 tags:
   - codex-memory
   - project
@@ -108,6 +113,10 @@ tags:
 - [原生 Demo 分组与交互合同](#ios-demo-interaction-20261124)
 - [Demo 联调工具随工程独立交付](#ios-demo-tools-portable-20261124)
 - [iOS WebSocket 双向通信 Demo 的固定地址](#ios-websocket-fixed-endpoint-20261125)
+- [React Native、Vue 3／uni-app Demo 与 Swift UIKit 平行](#rn-demo-swift-parity-postinstall-20261127)
+  - [原生 JavaScript 与 Vue 3 Web Demo](#web-js-vue-demo-20261128)
+- [Android Java、Kotlin 与原生 HarmonyOS Demo](#native-android-java-kotlin-harmonyos-20261128)
+- [大前端 Demo 双基准与本地私有公共包](#frontend-demo-dual-baseline-20261129)
 
 </details>
 <!-- jobs-toc:end -->
@@ -735,7 +744,8 @@ tags:
 ## 六十九、<span id="swift-pod-stability-tests">Swift Pod 随库 Stability 测试</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 来源：用户于 2026-11-14 在对照 OC 新工程后明确要求“Swift 侧也要有 testspecs，去补齐”。状态：范围 confirmed／本地模拟器实现 scoped-verified；创建／更新：2026-11-14。适用项目为 `/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo`。
-- 当前基线：64 个源码 Pod 各自声明 `test_spec 'Stability'`，提供 128 项真实 XCTest；`Podfile.deps` 以 `:testspecs => ['Stability']` 选择根测试规格。`JobsNetworking` 和 `JobsSwiftRefresher` 的测试选项放在根 Pod 声明，原有功能子规格独立保留，不能把选项直接附在子规格上，否则解析为不存在的 `子规格/Stability`。没有运行时模块的 `JobsAppIconRibbon` 保留既有构建工具验证；主工程宿主测试与命令行回归保留。
+- 2026-11-14 基线：64 个源码 Pod 各自声明 `test_spec 'Stability'`，提供 128 项真实 XCTest；`Podfile.deps` 以 `:testspecs => ['Stability']` 选择根测试规格。`JobsNetworking` 和 `JobsSwiftRefresher` 的测试选项放在根 Pod 声明，原有功能子规格独立保留，不能把选项直接附在子规格上，否则解析为不存在的 `子规格/Stability`。没有运行时模块的 `JobsAppIconRibbon` 保留既有构建工具验证；主工程宿主测试与命令行回归保留。
+- 2026-11-29 用户再次要求新加的同类本地 Pod 随库补齐 `Stability` 规格、用例及 `Podfile.deps` 选项（confirmed，范围为 Swift UIKit）。本轮生成并核对 69 个测试 target。进阶消息、头像历史、照片来源、语音播放和联系人索引的新增 19 项在 iOS 27.2 模拟器全部通过。SwiftUI 对同源码的进阶消息、照片来源及联系人索引同步 10 项并独立实跑通过。JobsIM 共享引用按现有声明重新解析并同步 podspec 校验值。条件集成的 `JobsRustOCR` 继续使用随 Rust 核心交付的测试入口。
 - 测试源码选择 `Tests/**/*Tests.swift`，避开既有 DeviceGuard `Tests/main.swift` 命令行入口；测试规格覆盖自己的 `exclude_files`，生产根／子规格继续排除 Tests。测试使用 Debug、iOS 15.6、hostless XCTest，不改变生产 Pod 最低版本；内部状态及调试组件的 `@testable`／Debug 边界不能写成 Release 已验收。测试导入的其它 Jobs 模块在测试规格中显式声明依赖。
 - Flutter 的本地 Pod 是占位声明，框架由主 App 的工具链阶段嵌入；独立测试不能据链接成功就假定运行时框架存在。`JobsSwiftTools`、`JobsSwiftAppTools`、`JobsBy3rdTools`、`JobsLocalNotification` 的测试规格仅为模拟器把 Flutter helper 动态提供的 `FRAMEWORK_SEARCH_PATHS` 继承进 `LD_RUNPATH_SEARCH_PATHS`；不硬编码用户目录、不改生产配置或生成的 Flutter Pod。须有当前机器健康的 SDK 缓存；此配置不证明测试产物可搬运或真机引擎打包／签名通过。
 - 入口为 `ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb`，同包 README 说明全量／定向／`--audit-only`；读取真实 target UUID，在独立输出目录生成临时 workspace／Scheme，分开构建和运行。官方 `.xcresult` 摘要与测试树须逐 Pod 非零通过、零失败／跳过／预期失败且源码指纹一致；仅安装审计、子集通过或源码变化期间的旧结果都不能充当最终全量验收。进程组超时与有界输出排空仅结束本次命令，不误杀其它构建。
@@ -795,6 +805,17 @@ tags:
 
 - 首页区组序号以当前可见顺序实时生成，拖动落定后刷新，持久化只保存区组标识与顺序。OC 新旧使用蓝色圆圈包围蓝色阿拉伯数字，Swift UIKit 于 2026-11-26 确认对齐这套编号样式。功能实验室标题使用锥形瓶。首页右上菜单每行有图标，访问子页时使用同样紧凑的菜单布局。猿题库网络 Demo 用九种 HTTP 方法列表进入独立页面，各请求通过命名方法封装，并展示真实接力和并发，加载状态复用 Jobs 封装。
 
+- <span id="demo-search-preserves-home-20261129">首页搜索沿用分组序号与 Cell</span>。来源为用户 2026-11-29 Swift UIKit 实机巡检，状态 confirmed，适用 JobsBaseConfig 仓库族与 OC 新工程。筛选时同一个分组沿用当时首页序号，例如「编辑个人资料」单项命中仍属于第 14 组。结果 Cell 沿用首页的图标、标题与真实副标题。控制器类名可以参与检索，普通行只有标题时，命中行也只显示标题。搜索高亮按既有约定。
+
+- <span id="demo-history-and-crash-list-20261129">搜索历史和崩溃日志入口</span>。来源为用户 2026-11-29 巡检，状态 confirmed，适用 JobsBaseConfig 仓库族已有对应入口。搜索历史行删除只显示图标并保留读屏名称，清空先确认，左「清空」右「取消」。侧边抽屉里的崩溃日志按实际记录逐次列出，点行进入该次详情。
+
+
+- <span id="demo-message-editable-list-20261129">两种站内信与可编辑列表</span>。来源为用户 2026-11-29 巡检，状态 confirmed，适用 JobsBaseConfig 的各端 Demo。「消息」列出「一般站内信消息」与「进阶系统消息页面」，普通页保留原列表并收紧顶部，进阶用模态显示。UIKit 框架可分别配置 UITableViewCell 与 UICollectionViewCell，Swift Demo 工具栏隐藏布局切换。普通与进阶站内信复用独立的左滑和长按组件，两个能力分别可开关。左滑默认删除只显示垃圾桶并保留读屏名，允许覆盖整组操作，过多时横向滚动。长按提供删除与置顶／取消置顶。编辑多选用方框和绿色勾。删除面板左侧红底白字「删除」，右侧「取消」，两项都关闭面板。侧栏崩溃日志以连续列表展示三条预置测试记录和真实日志两个逻辑组，关闭长按并保留左滑。各组删空即隐藏，全部删空时隐藏工具栏，只显示一处通用空态。应用默认占位副标题适配昼夜主题，头像轮播停用无业务用途的全局空态。
+
+- <span id="demo-linkage-appearance-20261129">首页联动两页的外观约定</span>。来源为用户 2026-11-29 实机巡检，状态 confirmed。「首页联动」第二条入口只显示标题。两个目的页保留现有联动框架及操作，按明暗主题区分文字、背景及选中状态，长文案通过换行、自适应高度或滚动完整呈现。语音消息与倍速播放的内容区从实际 GKNavigationBar 底边开始。
+
+- <span id="demo-avatar-color-and-refresh-20261129">联系人取色、导航副标题与刷新布局</span>。来源为用户 2026-11-29 巡检，状态 confirmed，适用 JobsBaseConfig 和 JobsIM 的对应联系人入口。按完整用户名为联系人圆头像分配稳定背景，已有真实头像继续显示。基础工程修复后同步 JobsIM。长导航标题用副标题承载，按钮语法糖的序号显示为圈数字。刷新示例合并重复闭包入口，内容顺序为说明、可折叠的动画选择、独立的横向及竖向演示，同一个动画选项应用到所有方向。真实相册选择的视频返回后应显示在轮播中。
+
 - 用户于 2026-11-24 补充确认，侧栏用户信息首组与导航栏之间保留间距，仅复制、刷新或展示的采集结果行不显示向右的导航箭头。Core Data 的存储说明放在同页可阅读文本中。首页组标题遇窄屏或较大系统字号时随内容换行，数量保持单行。用户于 2026-11-25 进一步确认，组头行高须按实际内容和宽度容纳换行后的标题与状态副标题，并保留卡片底部留白。验收同时核对折叠与展开状态，覆盖窄屏和辅助字号。 同日确认数据库组内 Core Data 入口图标与相邻条目保持同等体量，手势解锁的选中滑块要在日间清楚可辨。
 
 - 用户于 2026-11-25 确认，短下拉列表 Demo 的面板高度贴合三项内容，内容区不滚动。JX 专项示例在首页分区内逐行直达。站内信详情用当前消息的标题，Masonry 长标题用共用 GK 导航扩展复用 UILabel 滚动引擎并保留完整文案。
@@ -803,7 +824,7 @@ tags:
 
 - 2026-11-25 补齐两项已确认的原生 Demo 差异。Swift UIKit 和 SwiftUI 的数据库目录均接入真实 FMDB 与 Realm。UIKit 中 FMDB 通过独立动态框架绑定系统 SQLite，宿主内 WCDB 绑定随附 SQLCipher。重新生成 CocoaPods 时保持两侧符号隔离。三套 UIKit 的 YTK CONNECT Demo 以仅绑定本机回环且目标固定的临时代理建立公网回显隧道，接力沿用实际回显，公网传输由系统 TLS 验证。
 
-- <span id="ios-database-demo-groups-20261126">UIKit 数据库 Demo 分组与 WCDB 回显</span>。用户于 2026-11-26 明确确认，适用 Swift UIKit 及 OC 新旧项目，状态 confirmed。功能实验室首页「数据库」组展开后直接显示各示例，原生组只放 Core Data，第三方组按 FMDB、Realm、WCDB 排列。FMDB／Realm 的记录数量使用 App 生效主题。WCDB 导航主标题为「WCDB」，副标题为「腾讯微信二开：SQLite+SQLCipher」的当期语言，内容区沿用全局语言，打印台无外框且明暗主题同时更新背景与文字，成功插入时立即回显该条实际记录。点击数据库路径复制完整路径，并显示当前语言的复制成功提示。插入与查询按钮左右等宽排列，清空按钮在下排横跨两列，三个按钮的文字及背景跟随 App 主题。验证状态见各项目资产盘点。
+- <span id="ios-database-demo-groups-20261126">UIKit 数据库 Demo 分组与 WCDB 回显</span>。用户于 2026-11-26 明确确认，适用 Swift UIKit 及 OC 新旧项目，状态 confirmed。功能实验室首页「数据库」组展开后直接显示各示例，原生组只放 Core Data，第三方组按 FMDB、Realm、WCDB 排列。2026-11-27 用户确认 ObjectBox 同归首页「数据库」组，适用 OC 新旧和 Swift UIKit，入口位于第三方组 WCDB 后。FMDB／Realm 的记录数量使用 App 生效主题。WCDB 导航主标题为「WCDB」，副标题为「腾讯微信二开：SQLite+SQLCipher」的当期语言，内容区沿用全局语言，打印台无外框且明暗主题同时更新背景与文字，成功插入时立即回显该条实际记录。点击数据库路径复制完整路径，并显示当前语言的复制成功提示。插入与查询按钮左右等宽排列，清空按钮在下排横跨两列，三个按钮的文字及背景跟随 App 主题。验证状态见各项目资产盘点。
 
 - <span id="ios-demo-menu-and-theme-20261126">原生 Demo 首页菜单与 Swift UIKit 外观</span>。用户于 2026-11-26 明确确认。OC 新旧、Swift UIKit、SwiftUI 的首页右上角菜单在文字前显示图标，按压末行时反馈延伸到卡片底边。Swift UIKit 设置页导航栏至首行的距离减半，主题行分割线同组一致。Swift UIKit 原生页面遵循 App 生效主题，含二级导航按钮和列表内容区。数字标签在停止后显示「继续」并从停留值续播，三角菜单出发位置与按钮文案一致，直播留言发送文案保持单行。各项目源码和实测范围见资产盘点。
 
@@ -818,5 +839,29 @@ tags:
 ## <span id="ios-websocket-fixed-endpoint-20261125">iOS WebSocket 双向通信 Demo 的固定地址</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 用户于 2026-11-25 明确要求现有 iOS WebSocket 双向通信 Demo 在页面显示固定联调地址 `ws://192.168.1.15:8765`。状态 confirmed，适用 OC 新旧、Swift UIKit 和 Flutter iOS 的对应 Demo。页面以只读方式呈现并使用该地址，联调说明与源码同步。状态、消息和操作日志使用 App 生效主题。具体构建与真机验证以各仓资产盘点为准。
+
+## <span id="rn-demo-swift-parity-postinstall-20261127">React Native、Vue 3／uni-app Demo 与 Swift UIKit 平行</span>
+
+- 来源为用户于 2026-11-27 明确要求补齐 React Native Demo 和 `scripts.postinstall`，并于 2026-11-28 要求核对 GitHub workflow、执行编译回归、按同一要求补 Vue 3／uni-app Demo。状态 confirmed，创建于 2026-11-27，更新于 2026-11-28。适用 JobsBaseConfig 父仓内的 RN 和 uni-app 工程。
+- UI、Demo 功能与交互以 Jobs Swift UIKit 当前源码和 App 骨架资产盘点为对照。共用能力由各工程内 npm workspaces 私有包管理，禁止发布。根 `package.json` 的 `scripts.postinstall` 在安装后核验本地包解析路径、入口和资源。
+- 父仓为各项目维护 GitHub Actions。RN 回归覆盖 iOS 与 Android 原生构建，uni-app 回归覆盖 H5、微信小程序及原生 App 离线资源编译。资产盘点和逐路由对照记录已接入功能、平台差异和验证状态，区分本机构建、平台运行及托管运行证据。
+
+### <span id="web-js-vue-demo-20261128">原生 JavaScript 与 Vue 3 Web Demo</span>
+
+- 用户于 2026-11-28 在各语言独立 Demo 的任务中明确补充「JS/vue3 的Demo」，适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig`，需求状态 confirmed，创建及更新日期 2026-11-28。
+- 工程形态为 `JobsBaseConfig@JobsJavaScriptBaseConfigDemo` 和 `JobsBaseConfig@JobsVue3BaseConfigDemo`。各自维护 npm workspaces、私有本地包与 `scripts.postinstall`，父仓 workflow 分别构建。沿用 Swift UIKit 资产目录，浏览器交互和功能差异以各工程当前逐路由盘点为准。
+
+## <span id="native-android-java-kotlin-harmonyos-20261128">Android Java、Kotlin 与原生 HarmonyOS Demo</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 用户于 2026-11-28 明确要求原生 Android 分 Java、Kotlin 两个完全独立的项目，原生 HarmonyOS 同样每种应用开发语言各有一套独立 Demo，对应 ArkTS 和仓颉。状态 confirmed，创建及更新 2026-11-28，适用仓库见本笔记属性。
+- 两个 Android 工程各有应用包名、Gradle Wrapper、源码、本地模块及资源。HarmonyOS 的 ArkTS 与仓颉各有独立 Stage 工程、包名、源码、资源及本地包。ArkTS 使用本地 HAR，仓颉使用工程内 CJPM 包。两个鸿蒙工程均保留 OHPM `hooks.postInstall`。
+- 四个 Demo 沿用 Swift UIKit 资产清单和可复用能力本地管理口径。实际功能、编译、模拟器或真机验证和待适配范围分别以各工程资产盘点为准。
+- 用户于 2026-11-28 要求两个原生 Android Demo 使用最新 SDK，并反馈 Android Studio 内置 JDK 25 与旧 Gradle Wrapper 的导入冲突。用户随后确认各 Demo 用 Android SDK Manager 固定当前最新正式 SDK。每个工程的 `gradle/android-sdk-packages.txt` 同时供 SDK Manager、Gradle 和 CI 使用，独立管理平台与 Build Tools。分别核验 Studio 自带 JVM、工程模型和 APK。环境脚本的最高正式 SDK 规则见 [[40-项目记忆/JobsConfigOS-环境安装管理#android-sdk-highest-stable-20261128|Android SDK 升级]]。
+
+## <span id="frontend-demo-dual-baseline-20261129">大前端 Demo 双基准与本地私有公共包</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 来源为用户于 2026-11-29 在 JobsBaseConfig 巡检中明确给出的长期目标。状态 confirmed，创建及更新日期 2026-11-29。适用于 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的前端 Demo 工程族及同级的 OC 新工程 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`。
+- 其他前端语言与技术的 Demo 按 OC 新工程和 Swift UIKit 两套现行基准对齐，并保持各自独立的 Demo 汇总工程。沿用前述各语言工程入口和逐项资产核验。既有 Swift 目录快照是可用对照，后续同时覆盖 OC 新工程的实际行为及当前增量。
+- 可复用功能在各语言或前端技术的原生依赖生态内提取，由本地私有源码管理。继续沿用 CocoaPods、Flutter pub、npm workspaces、Gradle 和 HarmonyOS 的本地依赖方式。日常维护保持源码私有及发布关闭，包结构保留未来可分发的条件。将来需要对外发布时单独授权。公开 Git 仓中的源码可见性和包 registry 的发布开关分别管控。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➔点我回到首页</a>

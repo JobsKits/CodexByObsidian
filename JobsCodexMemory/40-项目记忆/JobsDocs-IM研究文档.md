@@ -4,7 +4,7 @@ status: confirmed
 scope: JobsDocs IM 技术研究与自建产品需求
 source: 用户于 2026-09-25 确认完整 iOS IM 研究范围，2026-10-07 确认自建 IM 方向、三阶段/主营内核、低门槛部署与 AI 主力，2026-10-08 明确独立从零新建、本人 Swift 模板与 iOS SQLite 引擎，并委托 Codex 完成工程选型与验证、强调后端正式灾备、多端同步竞品对标和架构图交付；2026-10-09要求按审计意见整改原文、回归并同步README
 created: 2026-09-25
-updated: 2026-11-27
+updated: 2026-11-28
 tags:
   - ios
   - im
@@ -268,6 +268,14 @@ JobsIM交付取向：来源为用户2026-11-18在JobsIM聊天明确要求；状�
 - 统一导航／状态栏／返回更多／标准cell背景与选中态的三主题语义，模板迟到默认浅色不能覆盖。全局空列表同一个竖排UIButton：前景图在上、主标题／副标题在下，点击重载，iOS复用JobsEmptyAuto。
 - 需求正文直接更新最终合同，相关资产盘点、架构、数据库及验收同步；当前十二条源码与实际验证统一查项目根 `项目相关报告/测试/前端/iOS/20261118-UI整改/README.md`。历史签名App及旧原生用例不追认本轮新UI。
 
+- <span id="jobsim-avatar-index-parity-20261128">头像轮播和联系人索引五工程保持一致</span>。用户 2026-11-28 明确确认。头像组件显示首次视频的实际下载进度，完成后默认静音播放并提供喇叭；联系人索引略放大当前字母。同步到 OC 新、Swift、SwiftUI 的本地 Pod，Flutter 的 pub，以及四套 Demo。OC 旧工程的源码和 Demo 直接进主 target。JobsIM 当前要求见 3.3.24 和 3.3.25，设备验收记录以各工程资产盘点为准。
+
+- <span id="jobs-contact-index-layout-avatar-20261129">联系人索引导航布局与头像点击</span>。用户于 2026-11-29 实机巡检确认，适用 JobsBaseConfig 仓库族、OC 新工程与 JobsIM。列表起点锚到实际导航栏底边，右侧字母索引在列表可用高度内紧凑居中，首尾完整。圆形头像取名字的首个完整字符，覆盖汉字、字母、数字与组合 Emoji，点按显示 Tips 并提供接入回调。现有 Demo 同轮修正后回补 JobsIM。[现行需求 3.3.20](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-me-tab-and-contact-index-20261128>)
+
+- <span id="avatar-carousel-source-sheet-20261129">下拉头像为轮播图与照片来源面板</span>。来源为用户 2026-11-29 实机巡检，状态 confirmed，适用 JobsBaseConfig 各现有同类 Demo 与共用依赖消费方。导航栏下显示头像，移除编辑和收起行。点头像显示从屏底滑出的相册、照相和取消面板，前两项带图标并同组，取消独立红底白字。仅需要这三项的入口复用独立依赖，头像轮播依赖该组件，OC 老工程编入主 target。轮播兼容图片和视频，视频默认静音，右上喇叭切换声音，中央旋转指示实际缓冲。OC 用 ZFPlayer，Swift UIKit 用 BMPlayer，其他端按技术栈选用成熟现有播放器。
+
+- <span id="jobsim-mobile-build-regression-20261128">移动端改动用实际工程构建验收</span>。来源为用户 2026-11-28 报告 Xcode 缺少 `IMAvatarDownload` 并明确要求连同其他移动端一起编译。状态 `confirmed`，适用 `/Users/jobs/Documents/GitHub/JobsProds/JobsIM` 及本轮关联组件工程。CocoaPods 本地 Pod 源文件清单与 lockfile 分开生成，锁文件一致仍可能漏挂新增文件。增删或移动本地 Pod 源文件后，刷新实际开发工作区、检查 target 成员并重新构建。各端具体产物和签名范围记在 JobsIM 的移动端资产盘点。
+
 ## 二十二、<span id="jobsim-legacy-reliability-doc-first-20261124">旧 IM 弱网收发蒸馏与文档先行</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 来源与状态：用户于 2026-11-24 要求深度学习旧 `IM` 的弱网和消息收发处理，先打磨现行 JobsIM 需求各文档，再按需求落代码。本项目约束为 `confirmed`，适用 `/Users/jobs/Documents/GitHub/JobsProds/JobsIM`，参考旧工程 `/Users/jobs/Documents/GitHub/IM`，创建／更新 2026-11-24。
@@ -299,9 +307,37 @@ JobsIM交付取向：来源为用户2026-11-18在JobsIM聊天明确要求；状�
 
 - 2026-11-27 用户追加确认，`confirmed`。个人中心子页返回固定用「个人中心」，底栏仍可显示账户名。本人档案用 UITableView，多邮箱和电话同组直接填写，电话复用 Swift Demo 的旗帜和区号选择，表单保留取消及保存，并允许删除私有填写值，发送验证码仅属于原认证流程。本人头像从当前账号获权本机快照优先展示，历史头像选择用 Jobs Swift 通知刷新全局。聊天底栏按语音切换、输入、Emoji、加号排列，长按采样、松手结束，面板在切换器悬停保留。详见[现行需求 3.3.9](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-chat-composer-panels-20261127>)及[现行需求 3.3.10](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-profile-messages-polish-20261127>)。
 
-- <span id="jobsim-voice-demos-20261127">JobsIM 与 iOS 语音组件同源验收</span>。用户于 2026-11-27 确认，`confirmed`。语音条在顶部直接循环切换倍速，波形可拖动定位。OC 新旧、Swift UIKit 和 SwiftUI Demo 均保留示例并补麦克风录音、回放及左滑删除临时录音。OC 新工程、Swift UIKit、SwiftUI 保持本地 Pod；OC 老工程的对应组件独立编入主工程。JobsIM 同步基础版，优先复用 Swift UIKit Pod。各工作区编译和原生交互按能力分别记录。[现行需求 3.3.11](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-voice-seek-demos-20261127>)
+- <span id="ios-login-dropdown-and-empty-theme-20261129">登录历史下拉与添加朋友空态</span>。来源为用户 2026-11-29 iOS 实机反馈，状态 confirmed。JobsIM 登录历史使用用户名框锚定下拉，复用 Swift UIKit Demo 组件，安装和已验证实例边界各自隔离。添加朋友空态的图标和主标题在 App 的有效黑夜主题用白色。
 
+- <span id="ios-forward-local-timeline-20261129">iOS 转发记录、聊天方向与重新定位</span>。来源为用户 2026-11-29 JobsIM 录屏及实机巡检，状态 confirmed。长按菜单使用「多选」。逐条／合并放在底部弹层的同一组两行，取消单独成行，多选时聊天工具栏保持可见。聊天记录按发件身份排列，主动方靠右，被动方靠左，语音在本页以波形条播放。详情标题使用「和某某的聊天记录」，右拖下移，反向拖动可恢复。转发意图及送达结果本地持久化，读取优先使用同账号及同版本已验证的数据，仍执行同步和失效清理。本人资料每次开始定位立即清掉旧输入。实现与验证查 [资产盘点](<../../../../JobsProds/JobsIM/项目相关报告/资产盘点/README.md#ios-forward-local-timeline-20261129>)。
+
+- <span id="jobsim-voice-demos-20261127">JobsIM 与 iOS 语音组件同源验收</span>。用户于 2026-11-27 确认，`confirmed`。语音条在顶部直接循环切换倍速，波形可拖动定位。OC 新旧、Swift UIKit 和 SwiftUI Demo 均保留示例并补麦克风录音、回放及左滑删除临时录音。OC 新工程、Swift UIKit、SwiftUI 保持本地 Pod；OC 老工程的对应组件独立编入主工程。JobsIM 同步基础版，优先复用 Swift UIKit Pod。JobsIM 长按录音在屏幕中央显示波形与计时，继续按着向上离开说话键立即取消，滑回或松手也不保存和发送。消息发送时间只显示时分，随消息内容排版。各工作区编译和原生交互按能力分别记录。[现行需求 3.3.11](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-voice-seek-demos-20261127>)
+
+- <span id="jobsim-ios-search-composer-settings-20261128">JobsIM iOS 二级搜索、聊天和设置反馈</span>。来源为 2026-11-28 用户确认，状态 `confirmed`。基础版联系人、消息首页用短按钮进入复用 JobsSwiftSearcher 的二级搜索，保留模糊匹配、高亮和获权范围。输入有有效文字时，聊天右侧用独立发送取代表情和加号，成功进入发送队列给短音，实际开始录音给一次触感。设置分组箭头靠尾，连接失败在消息标题下点按重试。本条更新前一日首页内输入和聊天发送末端布局。[现行需求 3.3.15](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-search-composer-settings-20261128>)。
+
+- <span id="jobsim-ios-auth-settings-qr-20261128">JobsIM iOS 登录设置、诊断与个人二维码</span>。2026-11-28 用户明确确认，状态 `confirmed`。字号弹层确认按钮靠尾且带底色。登录前的服务器入口标出部署脚本动态注入，沿用连接验证。崩溃日志由独立模态入口承接，空态使用 Tips，批量删除只在编辑态显示。两种个人码账号就绪后提前生成并本地保存，维持独立用途及五分钟有效期。页面显示实时倒计时和本人头像，点码复制链接。[现行需求 3.3.16](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-auth-settings-qr-20261128>)。
+
+- <span id="jobsim-mobile-profile-chat-polish-20261129">JobsIM 移动端导航、个人二维码与聊天交互</span>。2026-11-29 用户明确确认，状态 `confirmed`，适用 `/Users/jobs/Documents/GitHub/JobsProds/JobsIM`。iOS 次级页沿用本人 Swift 工程的 push／pop 封装，快速连点只进入一级。个人二维码短按复制当前链接，长按保存图片到系统相册，中心为当前头像和用户名。表情面板关闭即归位，有最近记录时每次先显示最近项。消息双勾只由已获权的真实对方回执驱动。完整行为见[现行需求 3.3.26](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#mobile-profile-chat-polish-20261129>)。
+
+- <span id="jobsim-ios-qr-contact-request-20261128">JobsIM iOS 双码、诊断详情和好友申请附件</span>。2026-11-28 用户反馈，状态 `confirmed`。联系人码默认展开且不显示倒计时，现有短期授权仍适用；收文件码显示真实剩余时间，到期由服务端重新签发。扫码相机可从底部选择相册图。原长按复制条款于 2026-11-29 被[[#jobsim-mobile-profile-chat-polish-20261129|短按复制、长按存相册]]取代。崩溃日志标题动作横排，详情有独立标题和导出图标。添加朋友的返回固定写「返回」，好友申请用三列媒体预览和拖拽删除。[现行需求 3.3.17](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-qr-contact-request-20261128>)。
+
+- <span id="jobsim-ios-auth-profile-contact-index-20261128">JobsIM iOS 认证、联系人、撤回和个人中心</span>。2026-11-28 用户明确确认，状态 `confirmed`。改 JobsIM 时先把确认内容写进需求再改源码。服务器入口改为「后端地址由部署脚本自动注入」，两类导入从本机 JobsIM 目录进入。可折叠分组标题统一字号，打开时才高亮。单条崩溃日志删除需确认，删空隐藏关闭图标。首次登录后立即拉取资料。撤回时限五分钟，长按显示余量，超时保留置灰入口。个人名片摘要和详情仅显示有值且获权的数据。个人中心 Tab 选中显示「我」，离开恢复头像和名称。联系人索引气泡用透明底，Swift UIKit／SwiftUI／Objective-C 新工程本地 Pod，Objective-C 老工程直接入主 target。[现行需求 3.3.18–20](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#mobile-auth-section-states-20261128>)。
+
+- <span id="jobsim-ios-auth-import-history-feedback-20261128">JobsIM iOS 双文件导入与认证反馈</span>。来源为 2026-11-28 用户明确要求，状态 `confirmed`。服务器连接图标进入「导入」，部署地址与 CA 各占一条只读路径，首选 JobsIM 内的部署子目录，返回时用当前选择。成功用户名按已验证的服务器实例保留，模糊匹配并高亮；密码经用户选择才存在 Keychain，取消仅清除密码。认证错误在对应输入框上提示、描红和轻微摇晃。注册三框通过校验且密码一致才可提交，切换认证页使用触感和短音。[现行需求 3.3.21](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-auth-import-history-feedback-20261128>)。
+
+- <span id="jobsim-avatar-auth-reusable-platforms-20261128">JobsIM 头像轮播与认证组件跨端复用</span>。2026-11-28 用户确认，状态 `confirmed`。头像下拉限制最大高度，成功展开触感和短声各一次。数据有任何视频即停自动翻页，增删重算，当前视频静音起播。相机和相册入口带图标。将头像与认证门在 Objective-C 新旧、Swift UIKit／SwiftUI、Flutter、React Native、Android Java／Kotlin、HarmonyOS 的 Demo 中复用。Objective-C 旧工程依旧集成源码，新工程与其他消费方用对应本地包。认证协议、登录成功历史和凭据由宿主负责。[现行需求 3.3.23](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#avatar-auth-reusable-demos-20261128>)。
+
+- <span id="jobsim-mobile-visual-refinement-20261127">JobsIM 基础版移动端视觉细化</span>。来源为 2026-11-27 用户确认，状态 `confirmed`，适用三套原生移动端。移动端视觉维护以现有品牌、系统字体、语言回退和字号设置为基线，调整字体层次、间距和控件样式。现有功能和页面交互沿用各端逻辑，已明确提出的缺陷单独按基础版要求修正。[现行视觉要求](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#mobile-visual-refinement-20261127>)。
+- 本轮 iOS 单独确认的行为包括语音会话摘要、转场期间隐藏底栏、1 分钟头像视频、档案表单、用户名及有权阅读正文的模糊查询。以[基础版 3.3.13](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-previews-search-profile-20261127>)为当前合同。
 - <span id="jobsim-profile-tabs-hidden-20261127">JobsIM 档案分组与会话隐藏</span>。2026-11-27 用户确认，`confirmed`。本人档案首组常开，之后各组点按标题展开收起。地址可手填或经授权填本次位置，扫码图标放在我的二维码右上角。隐藏会话先给出明确确认和恢复说明，归档保持消息全部列表首行。联系人及消息的 Lottie 以原静态图为停帧。[现行需求 3.3.12](<../../../../../JobsProds/JobsIM/需求/IM需求明细表.md/IM需求明细表.md#ios-profile-tabs-hidden-20261127>)
+
+- <span id="jobsim-profile-focus-avatar-accounts-20261129">档案失焦保存、头像上传与账号切换</span>。用户 2026-11-29 确认，适用 JobsIM。签名失去焦点即保存，头像视频在用户名边显示中空环和上行动效，传输结束收起。视频后台准备与上传期间，定位和昵称编辑照常使用，按服务端确认更新。头像经服务端确认后按实例及账号在本机保存，本人联系人头像优先读取。右滑切换列表账号行先确认红底白字删除，仅移除本机条目；可用账号直接接续，切换中不闪登录页。另确认保存的联系人码图片应能在同实例切换账号后经相册识别；不同用途须分别处理有效期。现行需求见 3.3.27。
+
+- <span id="jobsim-splash-and-debug-reset-20261129">JobsIM 基础版开屏与调试归零</span>。用户 2026-11-29 确认，适用 `/Users/jobs/Documents/GitHub/JobsProds/JobsIM`。iOS 使用 Jobs Swift 开屏模块，用户确认的橙色朝阳与蓝色山脊默认图始终随包。后台可配置替换图，只有完整拉取并验证后才使用。iOS 调试设置的归零须先确认服务端清理，再清理当前实例本机登录后数据并退回登录页。现行需求见 2.11.8、3.3.28。
+
+- <span id="jobsim-ios-chat-media-report-20261130">JobsIM iOS 聊天媒体与举报证据</span>。2026-11-30 用户确认，适用 `/Users/jobs/Documents/GitHub/JobsProds/JobsIM`。聊天底部称「相册」，选取视频、静态图及 GIF 后在消息内直接展示，媒体下方省略文件名。举报原因放进控件占位，紧接三列方形证据格，支持拖到底部红区删除及底部圆点翻页预览。举报标题带警灯，提交前用警察图标和二次确认。详见基础版 3.3.29。
+
+- <span id="jobsim-basic-presence-20261129">基础版好友在线状态</span>。2026-11-29 用户确认，适用 JobsIM。单聊副标题及联系人圆头像右下角只区分在线、离线。在线用明绿，离线用暗灰并调暗头像。已接受且未拉黑的好友可读，群聊及陌生人不展示。状态由实例当前认证设备的前台租约得出，不读取历史活动时间。现行条款为需求 9.2.4，交付状态以项目资产盘点为准。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>
 

@@ -5,7 +5,7 @@ scope: JobsGenesis-platform-scripts
 repository: /Users/jobs/Documents/Github/JobsGenesis
 source: 2026-10-23 用户明确要求五个脚本仓按平台划分；2026-11-19 确认目录命名收口
 created: 2026-10-23
-updated: 2026-11-19
+updated: 2026-11-29
 tags:
   - codex-memory
   - project
@@ -63,7 +63,7 @@ tags:
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、SourceTree 与记录器边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- SourceTree 运行副本根仍为 `/Users/jobs/JobsCommand@SourceTree`，动作目标迁至其 `SourceTree@MacOS/包名/脚本名`；备灾根仍在本仓同名子仓。双副本同步和菜单备份规则继续适用，详见 [[SourceTree-脚本体系]]。
+- 2026-11-29 用户将 SourceTree 的 MacOS 默认运行库改为 `/Users/jobs/SourceTree.command`，动作目标为其 `SourceTree@MacOS/包名/脚本名`。原家目录 `JobsCommand@SourceTree` 是迁移前位置。本仓的备灾子仓继续使用 `JobsCommand@SourceTree`。详见 [[SourceTree-脚本体系#sourcetree-runtime-actions-20261129|SourceTree 运行库与菜单关联]]。
 - Windows SourceTree 提供当前用户 `customactions.xml` 安装/精确恢复入口，菜单动作转交独立终端确认，危险操作精确输入 `YES`。
 - Windows 键盘记录器必须可见、手动开始/停止、会话归属清楚；入口或终端结束后停止监听，不允许关闭后继续写入或重建输出目录。原已确认约束见 [[JobsKeyboardRecorder-运行边界]]。
 

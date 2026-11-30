@@ -5,7 +5,7 @@ scope: cross-platform-environment-management
 repository: /Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS
 source: 2026-11-16 用户要求将 REA 加入新系统默认环境，并为新系统配置与 JobsMacEnvVarConfigs 增加可多选的安装／卸载面板及终端卸载入口
 created: 2026-11-16
-updated: 2026-11-26
+updated: 2026-11-29
 tags:
   - codex-memory
   - project
@@ -55,6 +55,8 @@ tags:
 
 ## 二、<span id="lifecycle-contract">源码行为与维护合同</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+- <span id="paired-update-20261129">Finder 与终端 update 同轮维护</span>。用户于 2026-11-29 明确要求，状态 confirmed，适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension/【MacOS】JobsEnvironmentUpdater` 的 Finder 更新和本仓 `scripts/【MacOS】update.command` 的终端入口。任一侧改动同轮对账和同步共同行为，独立维护入口所需的宿主与寻址。终端中升级成功的完成行绿色加粗，文件日志保留纯文本。执行规则归 `jobs-macos-shell/系统右键菜单双端与独立安装规范.md#environment-update-exception`。
+- <span id="android-sdk-highest-stable-20261128">Android SDK 升级选最高正式平台</span>。用户于 2026-11-28 标注正式 SDK 37.2 并明确要求将平台升级到最高级别，状态 confirmed，创建及更新 2026-11-28。适用 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的 `scripts/【MacOS】update.command`。环境升级从稳定目录按数字比较主、次版本，安装当前最高正式平台；多个 SDK 版本由 Android SDK 管理器并存，各 App 通过 Gradle 分别固定其编译 SDK。
 - 面板默认空选；搜索／多选、计划预览、安装和卸载确认；整批 ID 交给后端处理依赖顺序，不能逐 ID 启动造成公共依赖预检误拒。目录协议为四列 TSV，执行事件与目录分开。
 - 收据记录归属、安装后指纹和原件；卸载恢复本工具实际变更。旧安装缺凭据、对象被用户修改、未知引用或共享依赖仍存时保留并返回未完成，不把目录存在或旧收据存在当作工具健康。
 - 命令安装按需补公共支持；卸载发生部分失败时按真实加载关系保留仍被引用的基础模块。旧安装器不参加新事务锁，避免同时运行，发布前继续做指纹复检。

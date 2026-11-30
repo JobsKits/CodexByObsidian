@@ -6,7 +6,7 @@ repository: /Users/jobs/Documents/GitHub/JobsProds
 source: 用户2026-11-17明确要求维护产品工程总览、修改任何内容必须同步README及工程改名
 confirmation: confirmed
 created: 2026-11-17
-updated: 2026-11-25
+updated: 2026-11-29
 tags:
   - codex-memory
   - project
@@ -26,6 +26,7 @@ tags:
 - [一、任何修改必须同步根总览](#root-readme-sync)
 - [二、当前产品与命名](#projects)
 - [三、基础工程共享依赖同任务同步](#shared-dependencies-sync)
+- [四、数据库归零入口与部署流程共用方法](#database-reset-lifecycle)
 
 </details>
 <!-- jobs-toc:end -->
@@ -53,5 +54,10 @@ tags:
 
 - 用户于 2026-11-25 明确要求，OC 版或 Swift 版 `JobsByPods`、Flutter 基础工程 `JobsByPubs` 发生变更时，同一任务同步 JobsProds 中所有实际使用这些依赖的地方。常用调试工程为 iOS OC 新旧、Swift UIKit、SwiftUI 与 Flutter。状态为 confirmed，创建及更新日期均为 2026-11-25。
 - 具体的依赖定位、同步与验证遵循现行 `jobs-objective-c-pods/项目路径与同步映射.md#jobsprods-shared-dependencies`，由 OC、Swift、Podspec 和 Flutter 专项 Skill 进入。产品内容发生变更时继续执行本页的[根总览同步](#root-readme-sync)。
+
+## 四、<span id="database-reset-lifecycle">数据库归零入口与部署流程共用方法</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 来源：用户于 2026-11-29 明确确认，适用于 JobsIM、啄木鸟维修平台、学术服务平台的已有部署系统。状态 confirmed，创建和更新均为 2026-11-29。
+- 独立「数据库数据归零」入口继续提供。部署、反部署与独立入口调用同一方法，归零方式由 `fzf` 方向键选择，直接归零保留独立危险确认。部署在实际部署前询问，回车跳过，任意字符加回车进入归零。反部署回车进入归零，任意字符加回车跳过并保留原数据库数据。归零完成或跳过后继续既定主流程。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

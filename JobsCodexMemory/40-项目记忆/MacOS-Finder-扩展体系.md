@@ -4,7 +4,7 @@ status: active
 scope: macos-finder-extensions
 repository: /Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension
 created: 2026-09-13
-updated: 2026-11-25
+updated: 2026-11-29
 tags:
   - codex-memory
   - project
@@ -72,6 +72,18 @@ tags:
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
 > 记录 `MacOS@Extension` 中 Finder 右键功能的工程粒度、安装选择和文档表达约束。
+
+- <span id="android-gradle-refresh-feedback-20261128">Android 右键依赖刷新回车确认与终端反馈</span>（2026-11-28 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。无自动升级任务和依赖锁时，直接回车按当前版本声明刷新，任意非空输入加回车、EOF 或 Ctrl+C 取消。macOS 与 WindowsOS 同步提供开始、等待用时、完成或失败说明，保留 Gradle 原始错误及退出码。两端验证和实际安装状态查项目 `项目相关报告/大前端右键工具资产盘点.md`。
+
+- <span id="frontend-mobile-device-choice-20261128">大前端右键运行先选设备类型</span>（2026-11-28 用户确认，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。RN 在 macOS 先选 iOS 或 Android，随后选真机或模拟器。原生 Android 和鸿蒙按各自平台直接分流，Windows 的 RN 走 Android。模拟器列表包含现有未启动实例，末项为「新建模拟器…」，并将本轮选择交给实际运行命令。相关提示与菜单选项使用中文。实现与验收范围见项目资产盘点。
+
+- <span id="context-menu-terminal-leaf-title-20261128">右键终端自述显示所点菜单名</span>（2026-11-28 用户明确修订，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。由自定义右键转交终端时，自述首行显示点选动作的可见菜单名，支持样式时使用红色粗体。按菜单当前语言与图标原样展示。验收范围见项目资产盘点。
+
+- <span id="run-device-refresh-20261128">运行设备详情始终可刷新</span>（2026-11-28 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub` 下自有的交互式运行设备选择脚本）。真机和模拟器详情列表在没有设备及已有设备时均提供「刷新设备」。每次重新发现设备并留在同一选择层。原有「新建模拟器…」放最后。工程规范见 `jobs-macos-shell#run-device-list-refresh`。
+
+- <span id="context-menu-terminal-script-title-20261128">右键终端自述显示实际脚本名</span>（2026-11-28 用户明确要求，已被 [[#context-menu-terminal-leaf-title-20261128|所点菜单名规则]] 替代，superseded，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。自定义右键动作转交终端执行业务脚本时，自述开头醒目显示实际脚本文件名和扩展名。支持样式的终端使用红色粗体，重定向等纯文本场景保留文件名。转交使用临时脚本时，显示它实际承载的业务脚本名。实现、分发和验证边界见项目资产盘点。
+
+- <span id="frontend-context-tools-20261128">双端大前端工程右键工具</span>（2026-11-28 用户明确要求，需求 confirmed。适用 `/Users/jobs/Documents/Github/JobsGenesis/OS@Extension`）。按 Flutter 右键工具的组织方式，为 RN、Android、鸿蒙、Web 和 uni-app 提供各自一级子菜单，仅在右键单个对应工程目录时出现。涵盖环境和依赖准备、运行、打包、依赖提取／导入／升级、自动化与清理。MacOS 和 WindowsOS 都纳入维护，RN 的本地 iOS 路线由 MacOS 承担。后端工具另行安排。同日用户用安装／卸载面板截图明确分组粒度。RN、Android、鸿蒙、Web、uni-app 在管理面板各为一个一级组，组下直接列出运行、环境、打包、依赖、自动化、体检和清理等实际可勾选子项。选择、状态、安装、卸载和右键显示均按具体子项。当前实现和已验范围统一见项目 `项目相关报告/大前端右键工具资产盘点.md`。
 
 - <span id="context-menu-shortcut-target-20261124">双端右键解析替身与快捷方式</span>（用户于 2026-11-24 明确要求，需求 confirmed。适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。对 macOS Finder 替身及 Windows 文件系统快捷方式使用 Jobs 自定义菜单时，按背后的真实文件或文件夹筛选和执行动作。实现覆盖、部署与验证见项目 `项目相关报告/右键真实目标资产盘点.md`。
 
@@ -458,7 +470,7 @@ tags:
 
 ## 二十二、<span id="hidden-files-toggle">桌面与文件夹空白处切换隐藏文件显示</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- <span id="selected-item-visibility">所选文件／文件夹隐藏属性</span>（来源：用户2026-11-18明确要求；需求 confirmed；适用本仓双端）：在既有全局隐藏文件显示菜单之外，增加直接设置所选文件／文件夹隐藏状态的独立能力。双端工程目录 `JobsFileVisibility`、功能标识 `file-visibility`；提供明确的隐藏／显示动作，支持多选，只改变所选对象自身隐藏位，不递归、不改名，不改全局显示偏好。MacOS 点开头名称仍遵守系统规则，不为显示而自动改名；恢复前先通过既有显示隐藏文件入口让目标可选。源码、成品、安装与各端验证以 `OS@Extension/项目相关报告/文件隐藏显示资产盘点.md` 为准，不能把一端隔离验证视为双端原生菜单验收。
+- <span id="selected-item-visibility">所选文件／文件夹隐藏属性</span>（来源：用户2026-11-18明确要求；需求 confirmed；适用本仓双端）：在既有全局隐藏文件显示菜单之外，增加直接设置所选文件／文件夹隐藏状态的独立能力。双端工程目录 `JobsFileVisibility`、功能标识 `file-visibility`；提供明确的隐藏／显示动作，支持多选，只改变所选对象自身隐藏位，不递归、不改名，不改全局显示偏好。用户于 2026-11-29 明确要求针对右键瞄准的文件或文件夹按隐藏属性只显示反向动作，已隐藏显示「显示所选项目」，可见显示「隐藏所选项目」。MacOS 点开头名称仍遵守系统规则，不为显示而自动改名；恢复前先通过既有显示隐藏文件入口让目标可选。源码、成品、安装与各端验证以 `OS@Extension/项目相关报告/右键真实目标资产盘点.md#file-visibility-menu` 为准，不能把一端隔离验证视为双端原生菜单验收。
 
 - 来源：用户于 2026-10-23 指定 `JobsCommand@Flutter/Flutter@MacOS/小工具/【MacOS】⚙️双击显示隐藏文件.command`，要求把功能放入右键菜单，并明确作用范围为系统桌面、任意文件夹空白处；状态：产品需求已确认，源码与隔离验证完成；创建 / 更新：2026-10-23。适用仓库 `/Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension`，原双击脚本保留显示隐藏文件行为。
 - 独立普通源码目录 `JobsHiddenFilesToggler`，功能标识 `hidden-files-toggle`，菜单“显示 / 隐藏文件”，接总安装 / 卸载及原生选择器，并保留裸露的独立安装 / 卸载入口；不新增内部 Git。只在 Finder container 回调显示，桌面 nil target 允许，选中项、工具栏和侧边栏菜单不显示。
@@ -551,6 +563,16 @@ tags:
 
 ## 三十、<span id="unified-feature-manager">双端安装与卸载合为管理入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+- <span id="manager-selection-controls-20261128">macOS 总面板选择控件与右侧状态</span>（来源：用户于 2026-11-28 提交截图并明确说明，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension` 的总面板）。分组标题整行位于卡片底色之外、功能项上方，复选框、组名、「已选」计数和拖动手柄同排。复选框控制本组，滚动置顶时沿用同一控件。底部用一个「全选」复选框控制全部功能，关闭入口沿用系统窗框与应用菜单。部分选中时显示短横线，再按下会全选，执行期间原有锁定规则继续生效。逐项状态区移至卡片右侧，文字右对齐，图标和活动指示器共用固定位置。旧版总面板的分组／全局两按钮及状态文字左对齐约定 superseded。行为和验证见项目 `项目相关报告/大前端右键工具资产盘点.md#macos-manager-selection-controls`。
+
+  - <span id="manager-feature-search-group-header-20261129">总管理面板搜索与分组标题</span>（来源：用户于 2026-11-29 提交 Finder 安装面板截图并明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension` 总管理面板）。右上角输入文字并按功能标题包含匹配，命中项列在搜索框下方，在原功能标题中用黄色底标出命中文字。用户同日补充要求加宽搜索框，并根据 Finder 面板截图要求拉开搜索框与结果列表的垂直距离。下拉列表锚定在搜索框下方并留出可见间距，两者保持等宽和左右边缘对齐。每组标题用较大字号、蓝色底和对应图标，组头蓝底左右外缘与下方功能卡片对齐。点击蓝底标题区域等同于点击本组复选框，选中和取消本组时都播放组图标动画。「Flutter 工具」组名省去「· 子菜单功能」。拖动手柄最右一列点沿下方圆形状态标记的右缘对齐。各端实现与验证见 `项目相关报告/管理面板日志资产盘点.md#panel-feature-search`。
+
+    用户同日明确六组动效。文件与通用工具选中时打开文件夹、取消时合上，模拟器工具选中时显示器变白、取消时变黑。Flutter 蝴蝶与鸿蒙小鸟在两种切换时均扇动翅膀，RN 图标旋转，Web 地球绕自身轴线自转。实现与验证见 `项目相关报告/管理面板日志资产盘点.md#panel-group-icon-motions`。
+
+- <span id="manager-feature-icons-20261128">macOS 总面板每个功能名称前都有图标</span>（来源：用户于 2026-11-28 对照 Flutter 升级项截图明确要求，confirmed；适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。安装／更新和卸载总面板的每个可勾选动作都沿用现有的彩色图标风格，按动作选图标并在名称前显示。现有图标在切换语言后也保留，每行显示一个图标。源码和验证见项目 `项目相关报告/大前端右键工具资产盘点.md`。
+
+- <span id="manager-balanced-columns-20261128">macOS 总面板默认两列高度均衡</span>（来源：用户于 2026-11-28 根据滚动截图明确要求，confirmed；适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。默认按整组卡片高度分配菜单，滚到底时两边仍有内容。用户于 2026-11-29 再次根据安装面板截图明确要求把 uni-app 整组放到左列。此条更新下文旧版 macOS 的默认列分配，保留手动拖动排序和窄屏单列约定。默认布局、版本迁移和原生验证见项目 `项目相关报告/大前端右键工具资产盘点.md`。
+
 - <span id="manager-draggable-cards">管理面板卡片拖动与紧凑操作区</span>（2026-11-11，用户截图及明确要求 confirmed；适用 `OS@Extension` 双端总面板及随包面板）：每个功能分组作为整体支持手动拖动排序和跨列移动，默认右列仅放 Flutter，其余分组在左列；替代按分组数平均切列的默认布局。布局保存为当前用户偏好，拖动保留功能勾选、正在执行的任务、状态和日志，不改变功能 ID 或执行顺序；窄屏临时单列显示不覆盖保存的列分配。红色“清除构建产物”按钮在安装／更新和卸载模式均位于底部主操作按钮右侧，原有清理可用条件与作用范围保留。安装位置及安装成功后清理两个复选框紧邻排列；主题与语言下拉入口缩短，当前文字居中，完整十语言及跟随系统继续保留。
 
   - 实施与限定验收（同日，scoped-verified）：Mac 使用分组稳定 ID 保存双列布局，标题抓手启动原生拖动并显示插入线／边缘滚动；等宽卡片保证跨列后状态对齐，空列重开仍可拖回。原生拖放目标回调夹具、活动 worker 状态、持久偏好、十语与800×600碰撞检查、选择与清理／停止回归通过；简中／德文黑夜及藏文白天实际绘图预览已核对，45份源码一致，镜像／共享词库7448断言通过。Windows 标准源及35镜像一致，10703项偏好／布局、131项选择与116项执行断言及PS语法通过；布局按可见分组范围隔离保存，真实JSON保存重读已验。额外架构检查仍被此前Flutter包内13份Action与旧10份断言不符阻断，本轮未改包结构。两端完整鼠标拖动、Windows原生绘制未验。Mac联合App及缓存完整备份在 `~/.codex/backups/finder-draggable-layout-20261111-20261111-57110-1ds76xf/`，安装资源、管理缓存与源码工作缓存已更新，原生App严格深度验签通过；未执行真实扩展安装／卸载。
@@ -562,6 +584,8 @@ tags:
 - <span id="manager-full-row-baseline-20261116">功能整行选择与面板基准沉淀</span>（来源：用户2026-11-16截图及明确要求；状态 confirmed；适用OS@Extension双端总面板与随包面板）：功能行的复选框、标题、图标、普通状态区和行内空白均为同一勾选入口，一次完整点击只切换一次；保留原生Tab／Space／无障碍，失败日志链接及独立按钮优先，拖动／滚动／离行／忙碌不误选，不能把整组背景当一项。当前面板全部需求与差异收口 `项目相关报告/安装卸载管理面板需求资产盘点.md`，今后安装／卸载GUI按[[工作流决策#installer-panel-baseline|统一基准]]执行；主规范为现行 `jobs-gui/references/shell/安装卸载管理面板基准.md`，不复制另一套。
 
 - <span id="manager-background-residency-20261116">双端管理面板关闭与后台驻留</span>（来源：用户2026-11-16截图要求及随后再次澄清；需求 confirmed；适用 `JobsGenesis/OS@Extension` 双端总面板与随包管理面板）：只有没有任务进行时，关闭才弹框选择退到后台或完全退出；安装、卸载及面板构建清理未结束时不询问，直接隐藏到macOS系统状态栏／Windows系统托盘，不能中断任务、关闭输出管道或停止进度日志。状态栏／托盘必须能恢复原窗口和当前选择、进度、日志；完成后继续驻留供查看，忙碌时完整退出受保护且执行退出动作时再核验状态。驻留仅当前会话，不新增自启动；原只返回选择结果的内部兼容调用保留其stdout返回合同，避免调用脚本永久等待。普通关闭不再表示停止后续管理任务，旧管理面板相关关闭描述在此范围superseded；明确“停止安装”仍沿现有单元事务边界。源码、资产、各端验证与运行态同步归 `OS@Extension/项目相关报告/管理面板后台驻留资产盘点.md`，运行中旧进程不热替换、不为部署终止用户任务。
+
+  - <span id="manager-close-sheet-style-20261128">macOS 总面板空闲关闭确认</span>（来源：用户于 2026-11-28 通过截图明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension` 的总面板）。标题居中，说明使用较小灰色字，简体中文为「退到系统状态栏？还是完全退出安装／卸载面板？」。「退到后台」「完全退出」「取消」三颗按钮的可见宽度、高度和圆角一致。「完全退出」红底白字，默认退到后台，取消或 Esc 保留窗口。关闭入口按[[#manager-selection-controls-20261128|总面板新布局]]处理。业务驻留语义沿用本条目。
 
   - Dock 图标增补（来源：用户2026-11-17截图明确要求“运行中退到后台，需要在任务栏上有图标”；需求 confirmed／限定验证 scoped-verified；适用本项目 MacOS 总面板与随包面板）：完整管理模式启动及前后台只显示实际面板的一个 Dock（程序坞）图标；公开启动壳声明 `LSUIElement=true` 后台启动，沿用状态栏入口；点击重开恢复同一窗口、任务和日志，完成后仍驻留。纯选择器保持旧返回合同，不新增设置或自启动。Windows 既有任务栏区域托盘入口继续保留，未机械新增任务栏按钮。49 份源码及安装源已同步，真实 AppKit 策略与重开委托已验；物理 Dock 点击未验、旧进程不热替换，最终证据以后台驻留资产表为准。
   - <span id="dock-launchservices-handoff-20261118">双图标启动身份修复</span>（用户2026-11-18截图反馈，confirmed／scoped-verified）：仅LSUIElement=true不足以避免旧exec链的Dock残留。真实临时LaunchServices实验确认同PIDexec仍继承启动壳Bundle／XPC身份；完整GUI改open -n独立native进程，普通启动壳结束。联合私有快照仅在本会话导出JOBS_FINDER_GUI_WAIT=1，用open -n -W等面板结束才清理；open等待状态不冒充native／业务退出码，非GUI仍exec保留stdout及真实退出码。15helpers、36bootstrap、36监督脚本同步；GUI10测164断言、联合7测89断言、Backend定向3测615断言、87Shell语法通过。用户原88项安装任务正常成功，未中止任务或旧面板；之后原面板自行退出。联合App仅两启动资源及两外签名记录变化，原589项中585项不变、既有元数据和14业务模块／登记保全。备份finder-manager-dock-handoff-20261118-a51d04c9；真实入口CUA超时，物理Dock目视仍未验。此次以独立PID及原PID退出补足旧NSWorkspace regular数量检查的盲区；不重启Finder／Dock、不承诺全局单例。

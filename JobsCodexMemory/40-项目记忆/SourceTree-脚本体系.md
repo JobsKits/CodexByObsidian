@@ -2,10 +2,10 @@
 type: project-memory
 status: active
 scope: sourcetree-scripts
-runtime: /Users/jobs/JobsCommand@SourceTree
+runtime: /Users/jobs/SourceTree.command
 backup: /Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree
 created: 2026-07-15
-updated: 2026-11-19
+updated: 2026-11-29
 tags:
   - codex-memory
   - project
@@ -56,16 +56,18 @@ tags:
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、必须同步的位置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- 运行目录：`/Users/jobs/JobsCommand@SourceTree`。
+- MacOS 默认运行库根为 `/Users/jobs/SourceTree.command`。
 - 备灾目录：`/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree`。
-- 来源：用户于 2026-10-09 再次明确确认并要求记住；状态：已确认；适用范围：整个 `JobsCommand@SourceTree` 运行目录。每次修改运行态，必须在同一任务中按相同相对路径同步到备份态，覆盖改动的脚本、`README.md` 和脚本行为文档；方向为运行态 → 备份态。
+- <span id="sourcetree-runtime-actions-20261129">SourceTree 菜单只用安装器释放的 MacOS 运行库</span>。用户于 2026-11-29 确认默认发布到 `~/SourceTree.command`，动作挂载到其 `SourceTree@MacOS`。安装器只在运行库通过校验后更新当前用户 `actions.plist`，迁移时保留用户自定义字段。目标选择显示完整默认路径，已有目标的回车保留与全大写 `YES` 备份替换合为一条提示。菜单迁移保护和验证归 `jobs-macos-shell/Sourcetree脚本路径与挂载规则.md`。
+- 来源：用户于 2026-10-09 再次确认双位置维护，2026-11-29 更新 MacOS 默认位置，状态 confirmed。运行侧改动同轮同步到备灾库相同相对路径，覆盖脚本、`README.md` 和脚本行为文档。原家目录 `~/JobsCommand@SourceTree` 运行路径已被替代，保留旧数据和可回退依据。
 - 来源：用户于 2026-10-16 明确要求保留唯一仓库副本并淘汰旧库，要求记住；状态：已确认；适用范围：`JobsGenesis` 内的 SourceTree 仓库位置与父子仓关系；创建 / 更新：2026-10-16。
-- `JobsGenesis` 内唯一保留的仓库副本为 `/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree`；淘汰 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/🌲SourceTree.sh`，今后不得从备份或安装清单重新建立旧库。运行目录 `/Users/jobs/JobsCommand@SourceTree` 继续保留，运行态 → 备灾态双位置同步规则继续有效。
+- `JobsGenesis` 内唯一保留的仓库副本为 `/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree`；淘汰 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/🌲SourceTree.sh`，今后不得从备份或安装清单重新建立旧库。家目录的 MacOS 运行库按上述现行路径维护。
 - 删除旧库必须同时移除直属父 [**Git**](https://git-scm.com/) 仓库的 `.gitmodules` 条目、索引中的 gitlink、本地 submodule 注册及旧 Git 元数据关联；不能只删除工作目录。
 - 两个本地仓库副本共用 `SourceTree.sh` 远端；保留 [**GitHub**](https://github.com/) / [**Gitee**](https://gitee.com/) 远端仓库及现有 URL。淘汰旧本地副本不代表授权删除远端仓库。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、验证基线 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+- 2026-11-29 本机 MacOS 运行库迁移已核对。备份迁移前的 `actions.plist` 后，36 个动作的实际可执行目标迁入 `~/SourceTree.command/SourceTree@MacOS`。归档重新解档核对，标题、参数、窗口、快捷键和顺序保留。旧运行库目录保留。
 - <span id="windows11-native-20261115">2026-11-15 Windows 11 ARM64 初轮快照</span>：用户要求验证 WindowsOS 后，在 Windows PowerShell 5.1 Desktop／STA 原生运行 7 套；2 通过（Extractor 14 项、FlutterRunner 12 项）、HarmonyBuild 1 套部分验证（41 项、2 项链接场景缺权限）、Safety 1 套失败（实际 29 个动作、断言仍写 28）、3 套因缺 Git 启动前阻塞。Safety 后续 CMD 检查尚未执行；真实菜单、Git 行为和完整桌面业务未验。初轮未改源码或菜单；总 76 套固定证据见 [[MacOS-Finder-扩展体系#windows11-native-20261115]]。
 - 初轮后修复（2026-11-15，限定验证 scoped-verified）：Safety 改为逐项校验 `actions.json`、实施 ID 与唯一同名 CMD，兼容终端保护后的原退出码；运行与备灾各 331 断言及 9 组清单变异验证通过，保留原保护差异。首次原生补跑又暴露 WinPS 5.1 的 JSON 数组被 `@(... | ConvertFrom-Json)` 多包一层；已改为先接收解析结果。后续 `followup-3` 的 Windows 原生 Safety 已通过，含真实 CMD 夹具，仍不代表真实 SourceTree 客户端菜单已安装或点击验收。CMD 为终端守护的启动／收尾保留 15 秒有界窗口。共享 SDK 路由已原生通过，见 [[MacOS-Finder-扩展体系#windows-sdk-route-fix-20261115]]；原失败证据继续保留，实际安装验收边界见 [[MacOS-Finder-扩展体系#windows-acceptance-boundary-20261115]]。
 - 用 `cmp` 或内容哈希核验两份对应文件完全一致。
@@ -198,6 +200,8 @@ tags:
 - 继续执行双位置、安装模板与当前用户菜单同步，保留用户标题；Windows 对应实现及动作安装清单必须同时覆盖。macOS 当前用户菜单已安全重载并看到两个入口；Windows 原生菜单与 WinGet 实际安装另验，不把 macOS PowerShell 隔离测试写成 Windows 实机通过。
 - 来源：用户于 2026-11-05 提供打开动作的真实失败日志；状态：根因复现及修复 scoped-verified。zsh 默认 `FUNCTION_ARGZERO` 会把函数内 `$0` 改为函数名，文本启动时 `%x` 又可能只剩 `zsh`；两个 MacOS 入口在文件作用域同时记录源文件和调用路径，用原始入口名查找真实副本。无法定位直接失败，转交 Terminal 前再校验文件，避免虚构 `仓库/resolve_script_path`，同时保证打开 / 复制模式正确。两入口、README 和原有测试按运行态 → 备灾态同步，35 组隔离回归、双位置语法与内容核对通过；当前菜单与两份模板一致，参数 `$REPO`、目标存在且可执行。此次未改菜单或重启正在使用的 Sourcetree，真实点击及浏览器后续仍由原入口执行；没有修改业务仓、提交或推送。
 - 来源：用户于 2026-11-05 在实际成功打开后明确要求“不需要脱敏，完全显示”；状态：confirmed；适用范围：MacOS 的获取 / 打开远程地址两个动作。fzf 候选、终端与本地日志完整显示原始远程 URL，不再遮盖 SSH 用户名、用户信息、查询参数或片段；该项目决策替代这两个入口原有的显示脱敏规则。网页目标仍按现有克隆地址转换规则生成，剪贴板保留原值；不把此要求推广成其它脚本或系统日志的全局规则。
+
+- <span id="remote-open-keyboard-cancel-20261127">macOS 打开远程仓库地址的退出方式</span>。用户于 2026-11-27 确认，`🌍打开远程仓库地址` 的 fzf 列表只列实际远程地址，移除「× 取消本轮」操作行。回车确认地址，`Esc` 可退出。适用于 macOS 当前菜单及其运行和备灾副本，状态 confirmed。
 
 ## 十六、<span id="remote-alias-push">远端改名与逐层推送</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
