@@ -16,7 +16,7 @@ repositories:
   - /Users/jobs/Desktop/JobsLanguageLearning
   - /Users/jobs/Desktop/JobsMosaicLab
 created: 2026-07-15
-updated: 2026-11-29
+updated: 2026-12-01
 tags:
   - codex-memory
   - project
@@ -117,6 +117,7 @@ tags:
   - [原生 JavaScript 与 Vue 3 Web Demo](#web-js-vue-demo-20261128)
 - [Android Java、Kotlin 与原生 HarmonyOS Demo](#native-android-java-kotlin-harmonyos-20261128)
 - [大前端 Demo 双基准与本地私有公共包](#frontend-demo-dual-baseline-20261129)
+- [JobsBaseConfig 父仓项目目录按平台链接](#jobsbaseconfig-platform-readme-20261201)
 
 </details>
 <!-- jobs-toc:end -->
@@ -845,11 +846,18 @@ tags:
 - 来源为用户于 2026-11-27 明确要求补齐 React Native Demo 和 `scripts.postinstall`，并于 2026-11-28 要求核对 GitHub workflow、执行编译回归、按同一要求补 Vue 3／uni-app Demo。状态 confirmed，创建于 2026-11-27，更新于 2026-11-28。适用 JobsBaseConfig 父仓内的 RN 和 uni-app 工程。
 - UI、Demo 功能与交互以 Jobs Swift UIKit 当前源码和 App 骨架资产盘点为对照。共用能力由各工程内 npm workspaces 私有包管理，禁止发布。根 `package.json` 的 `scripts.postinstall` 在安装后核验本地包解析路径、入口和资源。
 - 父仓为各项目维护 GitHub Actions。RN 回归覆盖 iOS 与 Android 原生构建，uni-app 回归覆盖 H5、微信小程序及原生 App 离线资源编译。资产盘点和逐路由对照记录已接入功能、平台差异和验证状态，区分本机构建、平台运行及托管运行证据。
+- 2026-12-01 用户明确要求 uni-app 的 UI 尺度以已运行的 Swift UIKit 工程为基准，首页目录和具体 Demo 都纳入对照（confirmed，仅适用 uni-app 工程）。核对同一逻辑宽度下的导航、字号、控件及间距，以模拟器实际页面、Swift 源码和 H5 渲染为证据。当前调整及验证范围见 uni-app 工程的 `项目相关报告/uni-app App 骨架资产盘点.md`。
+- 同日用户补充，uni-app 的 UI 验收要从正常入口实际点进各目的页并操作，侧滑菜单与子页都纳入验收（confirmed）。数据库组按 uni-app 的 H5、App 和小程序可用能力维护专属演示。旧 iOS 数据库入口仅保留链接和数据兼容。数据库能力与已验平台见 uni-app 路由对照和资产盘点。
 
 ### <span id="web-js-vue-demo-20261128">原生 JavaScript 与 Vue 3 Web Demo</span>
 
 - 用户于 2026-11-28 在各语言独立 Demo 的任务中明确补充「JS/vue3 的Demo」，适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig`，需求状态 confirmed，创建及更新日期 2026-11-28。
-- 工程形态为 `JobsBaseConfig@JobsJavaScriptBaseConfigDemo` 和 `JobsBaseConfig@JobsVue3BaseConfigDemo`。各自维护 npm workspaces、私有本地包与 `scripts.postinstall`，父仓 workflow 分别构建。沿用 Swift UIKit 资产目录，浏览器交互和功能差异以各工程当前逐路由盘点为准。
+- 工程形态为 `JobsBaseConfig@JobsJavaScriptBaseConfigDemo` 和 `JobsBaseConfig@JobsVue3BaseConfigDemo`。各自维护 npm workspaces、私有本地包与 `scripts.postinstall`，父仓 workflow 分别构建。以 Swift UIKit 资产目录为对照，浏览器交互和功能差异以各工程当前逐路由盘点为准。
+- 2026-11-30 用户结合首页与数据库截图明确了原生 JavaScript Demo 的长期定位，状态 confirmed，适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsJavaScriptBaseConfigDemo`。首页导航与分组参考正在运行的 Swift UIKit Demo。用户明确要求点目录抽屉外的遮罩即可收起菜单，该次点按由遮罩接收。实验展示移动设备上的 JavaScript 能力和 JavaScript 与两端原生 SDK 的互调，数据库按 Web API 实现。仅在 Swift/iOS 原生存在或未实现的能力移出 JS 运行目录，保留源项目逐项对照与适用的旧链接。网页 iframe 通信与真实 iOS／Android 宿主桥接分别验收。
+- 同日用户指出 JS 首页缺少 Swift UIKit 的三个悬浮控件，确认 JS 首页对齐蓝色浮钟、紫色首尾跳转按钮和橙色旋转计时。按 Swift 的实际行为处理短按、长按、拖动和吸边；开屏、抽屉、搜索和离开首页暂时隐藏。浮钟默认开启，显隐由设置保存。世界时钟属于 App 外壳，沿用 [[#world-clock-skeleton-20261116|世界时钟交互基线]]，不纳入 Demo 目录。验收以 JS 工程资产盘点为准。
+- 2026-12-01 用户结合运行中的 Swift UIKit 设置页确认 JS Demo 的三项界面基线，状态 confirmed，适用上述原生 JavaScript 工程。JS 首页 Cell 使用按功能区分的图标。左侧抽屉包含用户信息、日志、最近使用、设置和关于，移除全量目录和目录分组。点关于后收起抽屉并显示短提示。独立设置页按 Swift 的分组与设置项对齐。浏览器日志能力和本轮具体交互以 JS 工程资产盘点为准。
+- 2026-11-30 用户以 Vue 3 数据库截图明确确认 Web 端以 JavaScript 和浏览器能力为实现边界。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsVue3BaseConfigDemo`，状态 confirmed，创建及更新日期 2026-11-30。Swift UIKit 用于对照导航、界面及可移植交互。运行目录按当前 Web 技术和真实行为命名，数据库使用 Web API，旧 Web 数据和兼容链接可迁移。原生宿主、未接入和浏览器受限功能在逐路由资产盘点注明。
+- 2026-11-30 用户明确要求两个工程从右键「从终端运行项目」启动时，服务就绪后自动打开本轮实际 URL。需求 confirmed，创建及更新日期 2026-11-30，适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsJavaScriptBaseConfigDemo` 和 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsVue3BaseConfigDemo`。双端菜单调用项目 `dev` 脚本，由 Vite `--open` 使用实际端口打开页面，终端保持服务运行。已安装 macOS 运行脚本与本机 PowerShell 隔离回归均核对端口切换、浏览器回调次数和 HTTP 响应，系统菜单实点状态见各工程资产盘点。
 
 ## <span id="native-android-java-kotlin-harmonyos-20261128">Android Java、Kotlin 与原生 HarmonyOS Demo</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -863,5 +871,10 @@ tags:
 - 来源为用户于 2026-11-29 在 JobsBaseConfig 巡检中明确给出的长期目标。状态 confirmed，创建及更新日期 2026-11-29。适用于 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的前端 Demo 工程族及同级的 OC 新工程 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`。
 - 其他前端语言与技术的 Demo 按 OC 新工程和 Swift UIKit 两套现行基准对齐，并保持各自独立的 Demo 汇总工程。沿用前述各语言工程入口和逐项资产核验。既有 Swift 目录快照是可用对照，后续同时覆盖 OC 新工程的实际行为及当前增量。
 - 可复用功能在各语言或前端技术的原生依赖生态内提取，由本地私有源码管理。继续沿用 CocoaPods、Flutter pub、npm workspaces、Gradle 和 HarmonyOS 的本地依赖方式。日常维护保持源码私有及发布关闭，包结构保留未来可分发的条件。将来需要对外发布时单独授权。公开 Git 仓中的源码可见性和包 registry 的发布开关分别管控。
+
+## <span id="jobsbaseconfig-platform-readme-20261201">JobsBaseConfig 父仓项目目录按平台链接</span>
+
+- 用户于 2026-12-01 明确要求维护 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 根 README 的直属子仓清单，显示名称取本地目录 `@` 后的项目名，链接使用 GitHub 或 Gitee 的实际仓库地址。状态 confirmed，创建及更新日期 2026-12-01。维护时核对父仓登记和实际子仓远端。Gitee 的 OC 仓库默认分支为 `byPods`，本父仓目录链接到 `main`。
+- 当前实现由父仓 README 内的两列地址提供映射。本地 `main` 采用 GitHub 主链接，父仓专用 Gitee 发布入口用 Git 过滤器生成对应提交，沿用一个本地开发分支。独立测试仓验证首次发布、重复运行、后续快进和远端独立改动保护。两平台父仓及 12 个子仓的 `main` 已由只读查询核对，真实远端尚未发布。操作见父仓 `.jobs-readme-links/README.md`。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➔点我回到首页</a>

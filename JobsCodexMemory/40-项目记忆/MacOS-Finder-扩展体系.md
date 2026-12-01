@@ -4,7 +4,7 @@ status: active
 scope: macos-finder-extensions
 repository: /Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension
 created: 2026-09-13
-updated: 2026-11-29
+updated: 2026-12-01
 tags:
   - codex-memory
   - project
@@ -73,11 +73,21 @@ tags:
 
 > 记录 `MacOS@Extension` 中 Finder 右键功能的工程粒度、安装选择和文档表达约束。
 
+- <span id="uniapp-run-h5-browser-20261201">uni-app 右键运行 H5 自动打开浏览器</span>（2026-12-01 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。「从终端运行项目」启动 H5 后，等待开发服务就绪，由默认浏览器打开实际地址。端口冲突时使用本次监听地址，终端保留前台开发服务。双端实现与验证状态见 `项目相关报告/大前端右键工具资产盘点.md`。
+
+- <span id="browser-run-terminal-notice-20261201">浏览器开发服务的终端温馨提示</span>（2026-12-01 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。JavaScript、Vue 3 和 uni-app H5 从自定义右键菜单启动时，在终端启动开发服务前说明浏览器依赖此窗口内的服务、可最小化、关窗会停止、可用 `Ctrl+C` 主动结束。双端对应行为及验证见 `项目相关报告/大前端右键工具资产盘点.md`。
+
 - <span id="android-gradle-refresh-feedback-20261128">Android 右键依赖刷新回车确认与终端反馈</span>（2026-11-28 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。无自动升级任务和依赖锁时，直接回车按当前版本声明刷新，任意非空输入加回车、EOF 或 Ctrl+C 取消。macOS 与 WindowsOS 同步提供开始、等待用时、完成或失败说明，保留 Gradle 原始错误及退出码。两端验证和实际安装状态查项目 `项目相关报告/大前端右键工具资产盘点.md`。
 
 - <span id="frontend-mobile-device-choice-20261128">大前端右键运行先选设备类型</span>（2026-11-28 用户确认，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。RN 在 macOS 先选 iOS 或 Android，随后选真机或模拟器。原生 Android 和鸿蒙按各自平台直接分流，Windows 的 RN 走 Android。模拟器列表包含现有未启动实例，末项为「新建模拟器…」，并将本轮选择交给实际运行命令。相关提示与菜单选项使用中文。实现与验收范围见项目资产盘点。
 
 - <span id="context-menu-terminal-leaf-title-20261128">右键终端自述显示所点菜单名</span>（2026-11-28 用户明确修订，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。由自定义右键转交终端时，自述首行显示点选动作的可见菜单名，支持样式时使用红色粗体。按菜单当前语言与图标原样展示。验收范围见项目资产盘点。
+
+- <span id="terminal-run-project-heading-20261130">从终端运行时先标明项目</span>（2026-11-30 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension` 的双端项目运行入口）。终端自述开头醒目显示本次实际运行的项目，所有项目类型与独立、聚合入口同步。单个 Dart Demo 的项目名称来自所属工程。
+
+- <span id="run-ios-simulator-confirmation-20261130">从运行菜单新建 iOS 模拟器的确认</span>（2026-11-30 用户明确要求，confirmed，适用 macOS RN、Flutter 等右键终端运行入口）。新建流程的 fzf 列表去掉「取消本轮」，按 `Esc` 或 `Ctrl+C` 取消。最终创建确认前在 fzf 上方以绿色显示已选机型和系统。实现与验证见项目资产盘点。
+
+- <span id="native-ios-project-tools-20261130">原生 iOS 工程右键开发工具</span>（来源：用户于 2026-11-30 在当前任务明确要求，confirmed，创建／更新：2026-11-30，范围：`/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension`）。Swift、Objective-C、SwiftUI 的原生 iOS 工程目录提供 MacOS 专属菜单，含 Pod 安装、更新、当前项目构建产物清理、创建模拟器、终端运行及打包。运行时选择真机或模拟器，模拟器可复用或新建。打包默认选真机，无可用真机时走模拟器，须经健康体检的 fzf 明确选定具体设备。产物目录可手输或拖入，回车默认系统桌面。此条更新[原 iOS 菜单范围](#ios-tools-and-installer-groups)，实现及验证状态查项目 `项目相关报告/iOS开发辅助工具资产盘点.md`。
 
 - <span id="run-device-refresh-20261128">运行设备详情始终可刷新</span>（2026-11-28 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub` 下自有的交互式运行设备选择脚本）。真机和模拟器详情列表在没有设备及已有设备时均提供「刷新设备」。每次重新发现设备并留在同一选择层。原有「新建模拟器…」放最后。工程规范见 `jobs-macos-shell#run-device-list-refresh`。
 
@@ -109,11 +119,14 @@ tags:
 
 - <span id="ordered-menu-principal-relay-20261118">固定顺序菜单必须由principal接收动作</span>（来源用户2026-11-18反馈点击磁盘clean无效；修复 scoped-verified）：SDK要求principal提供所有菜单action，原四模块仅在辅助协调器实现selector，导致菜单可见但动作进不了业务。四包现显式传principal为target并由其转发tag快照；192项协调器断言与四真实principal19动作／1例16断言通过，四包双架构构建通过。已备份后定向更新本机四扩展，15登记31次／60秒稳定，357文件仅14个程序／签名变化，343项及宿主业务指令保全；临时构建登记撤销，不重启Finder／Dock，不运行真实clean。实际Finder点按因cgWindowNotFound未验，不能沿用原直接call helper的测试推断。回执见OS@Extension项目根 `项目相关报告/磁盘空间信息资产盘点.md`，备份 `finder-ordered-action-relay-20261118.MOkM6j`。
 
+- <span id="send-to-desktop-alias-20261201">发送到系统桌面快捷方式</span>（2026-12-01，用户明确要求，confirmed；适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。在 macOS Finder 的「发送到」组为当前目标制作原生 Finder 替身，替身保存到当前用户的系统桌面，保留原项目。此动作属于 `JobsSendTo`，平台范围限定为 macOS。
+
 - <span id="send-to-mounted-device-20261118">MacOS发送到已挂载设备</span>（用户2026-11-18明确要求，需求 confirmed／实现 scoped-verified）：文件／文件夹右键增加“发送到”，将所选项目复制到外接U盘、移动硬盘或时间胶囊等已挂载目的卷，源保留。Windows已有系统功能按用户例外跳过。独立工程 `JobsSendTo`／`send-to` 已具备后台卷快照、principal菜单派发、十语和三主题，首次发送先由系统挂载设备，已建立任务的中断重连与重复操作提示见[[#send-to-network-directory-reconnect-20261118|网络目录与重连合同]]；后续暂停与恢复合同见下一项。普通复制阶段的Core70／Transport146及双架构／签名、网络Data卷只读UI为此前限定基线，不能用旧计数代表新续传路径。此前交付时未安装，续传任务中已只读观察到安装容器内的JobsSendTo扩展，本轮新成品与实际安装分开记账。真实外部／网络设备写入、exFAT／FAT行为仍待目标验收。具体源码／成品／验证以 `OS@Extension/项目相关报告/发送到设备资产盘点.md` 为准，不把模板副本或临时APFS夹具外推为真设备验收。
 
 - <span id="send-to-crash-resume-20261118">发送到须支持死机自动重启后续传</span>（用户2026-11-18刚遇到死机自动重启后明确要求，需求 confirmed／实现 scoped-verified）：继续维护同一 `JobsSendTo`，本机Application Support保存持久任务，目标卷保存本任务私有暂存；4MiB块校验及目录逐项记账，数据同步后才记检查点。默认暂停／关窗／退出／失败保留断点，重启后重新挂载原卷并手动打开App，在未完成任务中显式继续；不添加开机自启、不自动接管同名新设备。继续须核对稳定卷证明、源基线、块数据与nonce，坏尾块可回退；源改变、清单损坏或归属不明则保留并阻塞。明确放弃只清已证明归属的未发表数据，源及已发表副本保留，完成／放弃仅留小收据与原锁inode。原取消即清理未完成暂存合同 superseded；旧版无journal的中断复制不能自动领养并承诺恢复。生产路径36断言、独立进程22场景122断言（其中21次SIGKILL后新进程恢复）、恢复界面31及Transport211断言通过；SIGKILL保留内核缓存，不能当作真实整机重启、设备断电或NAS介质持久性验收。最终构建与部署以本功能资产盘点为准，未重启用户机器或向真实外盘／NAS写测试数据。
 
 - <span id="update-desktop-menu">update 桌面入口与终端低打扰统一</span>（来源：用户2026-11-17先要求接入桌面菜单，确认“已经出现”后明确要求去掉 `update -t` 的 `-t`，终端直接 `update` 与右键同效果，尽可能减少打扰、最多密码；需求 confirmed；适用 `OS@Extension/MacOS@Extension/JobsEnvironmentUpdater`、`JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 与已安装终端副本；创建／更新：2026-11-17）：两独立实现默认自动维护全部适用更新项，自述只展示、不等待开场／逐项／收尾回车；移除 `-t`、`--trust`、`--unattended`，仅保留帮助参数。启动阶段可能一次系统密码授权并本轮保活，后续 `sudo -n`；已知确认定点处理，普通子命令关闭标准输入并限定本进程非交互环境，需要额外账号、路径或权限时记录未完成而不重复询问，收尾汇总后非零退出，需要重试再直接运行 `update`。不自动打开下载页；不保存密码、不改 sudoers、不盲目给任意未知提示输入 yes。此前菜单“回车执行／非空含空格跳过”、终端保留交互及 `-t` 仍询问收尾重试的约定均 superseded，只保留其既有验证作为旧基线。终端实际 wrapper 透传至 `.JobsMacEnv/Scripts/update.command/update.command`，和维护源存在既有业务及样式差异，按函数局部补丁维护，不整份覆盖。`JobsEnvironmentUpdater`／`environment-update` 仍是独立安装单元，随包完整 update 和 `_lib`，不依赖 alias 或跨仓路径；桌面显示曾经仅凭登记推断，已被截图推翻，随后根观察＋精确桌面过滤及用户确认才验证出现。当前源码／成品／安装同步、隔离测试与签名证据以 `OS@Extension/项目相关报告/update桌面菜单资产盘点.md` 为准；不把隔离无输入测试或登记稳定声称为真实升级、密码或第三方安装器交互已验。
+  - 2026-12-01 用户确认的交互补充见 [[40-项目记忆/JobsConfigOS-环境安装管理#update-pub-cache-opt-in-20261201|Pub 缓存默认保留]]，两侧按同一规则选择修复，直接回车继续更新。
 
 - <span id="disk-space-registration-loss-20261116">磁盘空间单项安装后登记延迟撤销</span>（来源：用户2026-11-16反馈单项安装后桌面菜单缺失；诊断与定向恢复 scoped-verified；适用 `OS@Extension/MacOS@Extension`）：安装文件／签名正常，实际PlugInKit却无目标登记；安装日志曾确认启用并报告成功，系统日志显示约44秒后LaunchServices整理旧App节点时异步撤销当前插件，Finder随即退出目标扩展。登记库残留事务`previous.app`旧节点，但没有证据区分旧副本与构建路径清理谁首先触发整理，不能把某一路径写成唯一已证实起因。已仅恢复精确安装目标登记，66.57秒／34次连续观察稳定，另12项登记逐字保全、目标进程重启；CUA无法读取Finder窗口，实际菜单目视待验。安装编排须在提交、清理及最终刷新之后核验精确路径稳定，短暂出现一次启用不能当最终成功；2026-11-17源码修复及本机原位资源同步完成：旧副本删除前精确注销，提交／清理／刷新后共享稳定核验，取消原码停止；平台33项242断言、独立14项366断言、两库后验专项各20项26断言通过。发布后59次／60.659秒精确路径稳定，无补登记写入，App／宿主目录节点、其它12项与原元数据保全；平台运行态保留519行既有终端保护缺省差异，其余9项资源全文同源。备份为`~/.codex/backups/disk-space-registration-health-20261116-235816-10x7u4ah/receipt-final.json`，细节查资产盘点；不冒充人工菜单验收。不得通过全局重置登记库、重装全部菜单或改容量查询来掩盖此问题。
 
@@ -123,6 +136,7 @@ tags:
 - <span id="disk-space-system-available-20261116">磁盘菜单与系统可用空间口径对齐</span>（来源：用户2026-11-16再次提供“关于本机”37.11GB、菜单36.19GB截图并要求一致；需求 confirmed，限定验证 scoped-verified；适用 `OS@Extension/MacOS@Extension/JobsDiskSpaceInfo`；创建／更新：2026-11-16）：前轮只计原始 `f_bavail` 的口径已 superseded。现在同次 Foundation 查询取 `volumeTotalCapacity` 与 `volumeAvailableCapacityForImportantUsage`，包含系统预计可清除的缓存；每轮新建URL，缺值／异常／负数显示不可用，不回退原始空闲或旧值。镜像先排除、APFS去重、Data完整样本优先继续有效；不写死截图差额，不要求不同刷新时点逐字相同。源码回归、双架构构建与同Finder原样entitlements的真实签名沙盒3轮通过；本机定向更新与最终菜单验收按本轮资产表记录。清理业务及Windows接口未改，不将本次Mac接口核验外推为Windows或同屏UI验收。
 
 - <span id="clean-failure-retry">clean 失败后回车继续重试</span>（来源：用户2026-11-16在 clean 命令任务中明确要求；状态 confirmed；适用原终端及双端右键清理；创建／更新：2026-11-16）：常规清理未完成时，终端与日志文件都须给出具体失败原因及路径，不能只给日志位置；列出失败步骤／项目并询问；回车继续，非空输入停止，EOF／取消不当继续。重试保留本轮日志，成功步骤出队；保留既有路径、身份、备份与权限保护，不把重试理解为自动提权。用户同日补充：Xcode 最终准确范围不再手输 YES，回车确认执行，任意非空字符加回车仅取消本次 Xcode 清理并进入常规阶段；Xcode 普通失败也不能阻断常规清理，最终保留未完成状态，EOF／Ctrl+C 仍中止整体。此前 Xcode 最终 YES／非空结束整体语义仅在此阶段 superseded，常规阶段既有独立门禁保留；Windows 对应开发组行为联动，平台差异仍明确。不把前置开发失败加入常规重试，具体源码、已安装入口差异及当前验证查磁盘空间信息资产盘点，不把需求确认写成真实清理验收。
+  - 2026-11-30 用户反馈回车后的重试结果误导。已确认项目复检后受保护保留时，最终仍计未完成。只把仍符合原确认范围的失败项列为可重试，重新处理变化项目须再次选择和确认。原终端和双端右键源码及隔离回归已对齐。本机安装状态和验证见 JobsGenesis 根目录的 `项目相关报告/磁盘空间信息资产盘点.md`。
 - <span id="clean-enter-and-select-all-20261118">clean常规回车确认与缓存全选</span>（来源用户2026-11-18明确要求，confirmed）：两Mac常规阶段仅空回车执行，任意非空／EOF取消，替代此前右键YES差异；缓存列表首行全选、次行跳过，默认焦点仍跳过。全选展开本轮完整冻结候选，搜索不缩小范围，仍逐项预检并最终范围确认；空选／取消／失败不隐式全选，开发依赖、源码、只读、链接、异盘及检查不全保护不变。Windows按适用能力补同类选择，保留既有最终危险确认。三处独立源码、内置自述／README和原环境配置分发App文本已同步；用户同日确认后两终端脚本／README及已安装菜单资源已备份更新，终端三文件原inode／权限／扩展属性保全、bin无末尾LF保留，语法与右键只读帮助通过。终端回执clean-enter-all-runtime-20261118-20261118-16462-1bsmcct；真实用户清理未执行，实际Finder点击另验。
 
 - <span id="disk-space-clean-symmetry">磁盘描述点击清理与 clean 对称维护</span>（来源：用户于 2026-11-15 在同一聊天后续明确要求；状态 confirmed；适用仓库 `JobsGenesis/OS@Extension` 及 `JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs`；创建／更新：2026-11-15）：容量汇总及百分比两位小数保留，点击进入独立终端清理。原终端 `scripts/【MacOS】clean.command/【MacOS】clean.command`、macOS 菜单的 `JobsDiskSpaceInfo/Scripts/【MacOS】清理磁盘空间.command/【MacOS】清理磁盘空间.command` 与 Windows 菜单 `JobsDiskSpaceInfo/Scripts/Clean.ps1/Clean.ps1` 各自携带完整实现，运行不相互引用。以后 clean 增删功能或调整范围、默认、保护与失败处理，同任务核对三处并同步双端右键代码、说明、资产对照表和受影响回归，不能再割裂。Cleaner for Xcode 六组开发清理先于旧 clean；先问回车继续／任意输入加回车跳过，继续后才扫描，每组 fzf 第一行及默认焦点为清理本组全部，其下支持单选／多选真实子项，最终范围确认才执行。Windows 无对应 Apple 能力时明确差异，取消或未选不被后续通用清理绕过。主规则已收口现行 `jobs-macos-shell/系统右键菜单双端与独立安装规范.md#clean-menu-symmetry`；功能及限定验证记录在 `OS@Extension/项目相关报告/磁盘空间信息资产盘点.md`，不把源码验证等同于真实清理或已安装菜单验收。

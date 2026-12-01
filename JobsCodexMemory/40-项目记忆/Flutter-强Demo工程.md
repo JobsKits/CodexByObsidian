@@ -5,7 +5,7 @@ scope: flutter-demo-hub
 repository: /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo
 source: 用户于 2026-11-14、2026-11-15、2026-11-16 明确提出的工程长期建设及首页骨架要求
 created: 2026-11-14
-updated: 2026-11-24
+updated: 2026-11-30
 tags:
   - codex-memory
   - project
@@ -97,5 +97,11 @@ tags:
 - 报告主入口为项目 `项目相关报告/四库功能与UI蒸馏盘点.md`，另三份来源盘点保留完整来源、已覆盖／实际采用／候选取舍、默认值、持久化、生命周期和验证。保留 FVM 动态stable策略；本轮实际 Flutter3.50.0／Dart3.14.0，依赖只增加本仓几何包，不批量升级旧业务依赖。
 - 真正可观测的播放器就绪／进度／显式缓冲与首帧／掉帧须分开；按源隔离检查点、独立viewId和有限超时回退已实现。麦位与礼物为可操作UI／状态演示，不代表真实RTC／IM接入；真实解码、设备、服务与浏览器交互不能由Widget替身或构建成功推断。当前专项与最终全量结果以本轮资产盘点为准，旧281入口的历史多平台结果不自动覆盖新源码。
 - 本批限定验证：主工程＋基础公共包＋新几何包完整673项通过，1项显式截图测试默认跳过（另已显式生成并查看真实字体图）；全工程analyze为0 error／0 warning、保留835条兼容与风格info。真实截图检出并修正霓虹主滑轨零宽，已补窄宽实际拖动回归；最终Web JavaScript release（217.0秒，含该修正与旧分组顺序保留）及随后iOS Simulator debug无签名构建（Xcode50.1秒）通过，未安装／启动；Web未开启Wasm。浏览器自动化两次超时，未记真实浏览器操作；原生视频解码、其它平台当前源码和真机结果不能从上述构建推断。
+
+## 五、<span id="flutter-swift-catalog-platform-20261130">Flutter 目录以 Swift UIKit 为基准，原生能力按端实现</span>
+
+- 来源为用户 2026-11-30 附 Flutter 与 Swift iOS 模拟器对照图后的明确要求。状态 confirmed，创建及更新日期 2026-11-30，适用本 Flutter 强 Demo 工程。
+- 首页分组顺序及同类功能按当前 Swift UIKit 目录整理。既有可运行 Demo 归入对应原生组并保留稳定路由 ID、收藏／最近使用和独立调试入口。剩余 Flutter 自有 Demo 收在独立分组。原先三类首页分组记录保留为历史。
+- iOS、Android 与鸿蒙按实际运行平台展示真实可用的对应能力。数据库分组展示该端可用的原生数据库。原生互调演示由 Flutter 主动调用 Swift、Android Kotlin／Java 或鸿蒙 ArkTS 并展示原生返回值。各端构建、运行和能力缺口以工程资产盘点的验证状态为准。
 
 <a id="🔚" href="#前言">返回首页</a>

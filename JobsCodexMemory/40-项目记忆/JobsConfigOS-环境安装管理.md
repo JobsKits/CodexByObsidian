@@ -5,7 +5,7 @@ scope: cross-platform-environment-management
 repository: /Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS
 source: 2026-11-16 用户要求将 REA 加入新系统默认环境，并为新系统配置与 JobsMacEnvVarConfigs 增加可多选的安装／卸载面板及终端卸载入口
 created: 2026-11-16
-updated: 2026-11-29
+updated: 2026-12-01
 tags:
   - codex-memory
   - project
@@ -36,6 +36,7 @@ tags:
 - [十二、JobsSoftware 文件拆分与合并 GUI](#jobssoftware-file-parts-gui-20261124)
 - [十三、终端下载中断清理](#download-cancel-cleanup-20261125)
 - [十四、终端内网穿透的编号与生命周期](#tunnel-terminal-lifetime-20261126)
+- [十五、终端网页整页截图](#jshot-20261201)
 
 </details>
 <!-- jobs-toc:end -->
@@ -56,6 +57,8 @@ tags:
 ## 二、<span id="lifecycle-contract">源码行为与维护合同</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - <span id="paired-update-20261129">Finder 与终端 update 同轮维护</span>。用户于 2026-11-29 明确要求，状态 confirmed，适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension/【MacOS】JobsEnvironmentUpdater` 的 Finder 更新和本仓 `scripts/【MacOS】update.command` 的终端入口。任一侧改动同轮对账和同步共同行为，独立维护入口所需的宿主与寻址。终端中升级成功的完成行绿色加粗，文件日志保留纯文本。执行规则归 `jobs-macos-shell/系统右键菜单双端与独立安装规范.md#environment-update-exception`。
+  - <span id="update-pub-cache-feedback-20261130">Dart pub 缓存修复的下载反馈</span>。用户于 2026-11-30 要求下载期间有终端反馈，状态 confirmed。两套 `update` 在缓存修复开始时说明可能下载和解压，执行期间定时显示实际用时并转发可用的 Dart 输出。提示同步写入纯文本日志，完成或取消后停止。验证状态见 OS@Extension 右键菜单资产盘点。
+  - <span id="update-pub-cache-opt-in-20261201">Pub 缓存默认保留</span>。用户于 2026-12-01 重申两个入口结对，并为节省重复下载的带宽确认按键约定（confirmed）。直接回车保留缓存并继续更新，任意字符加回车先执行现有的 Pub 缓存修复，再更新。先前每次自动修复的行为已替代（superseded）。选择修复后沿用原下载反馈，规则归 `jobs-macos-shell/系统右键菜单双端与独立安装规范.md#environment-update-pub-cache`。
 - <span id="android-sdk-highest-stable-20261128">Android SDK 升级选最高正式平台</span>。用户于 2026-11-28 标注正式 SDK 37.2 并明确要求将平台升级到最高级别，状态 confirmed，创建及更新 2026-11-28。适用 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的 `scripts/【MacOS】update.command`。环境升级从稳定目录按数字比较主、次版本，安装当前最高正式平台；多个 SDK 版本由 Android SDK 管理器并存，各 App 通过 Gradle 分别固定其编译 SDK。
 - 面板默认空选；搜索／多选、计划预览、安装和卸载确认；整批 ID 交给后端处理依赖顺序，不能逐 ID 启动造成公共依赖预检误拒。目录协议为四列 TSV，执行事件与目录分开。
 - 收据记录归属、安装后指纹和原件；卸载恢复本工具实际变更。旧安装缺凭据、对象被用户修改、未知引用或共享依赖仍存时保留并返回未完成，不把目录存在或旧收据存在当作工具健康。
@@ -139,5 +142,11 @@ tags:
 - 用户于 2026-11-26 确认。适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的 `list → 内网穿透`，状态 confirmed，创建及更新于 2026-11-26。
 - 临时公网映射优先用可输入的短数字编号。在账号允许的域名下，编号可用作实际子域名。
 - 关闭运行终端时提供结束共享或保留后台的选择。后台共享可从新的终端结束，关机或重启后需手动重新开启。当前实现及验证见该仓 `项目相关报告/环境安装管理资产盘点.md`。
+
+## 十五、<span id="jshot-20261201">终端网页整页截图</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- 来源为 2026-12-01 用户要求，状态 confirmed，创建及更新于 2026-12-01。适用仓库为 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs`。
+- `jshot` 和 `list → 网页整页截图` 打开后询问目标网址，空输入、无效网址均继续询问。保存位置可以输入或拖入，回车使用当前用户的系统桌面。输出覆盖网页主体的完整滚动区域，保存为 PNG 长图。
+- 本机已同步命令及菜单。使用 Playwright 与本机 Chrome 验证了实际桌面、中文空格路径、重问和页底懒加载；各入口与成品状态以该仓 `项目相关报告/环境安装管理资产盘点.md` 为准。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>
