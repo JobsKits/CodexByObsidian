@@ -11,12 +11,13 @@ repositories:
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsAndroidJavaBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsHarmonyOSBaseConfigDemo
+  - /Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo
   - /Users/jobs/Desktop/JobsLanguageLearning
   - /Users/jobs/Desktop/JobsMosaicLab
 created: 2026-07-15
-updated: 2026-12-01
+updated: 2026-12-02
 tags:
   - codex-memory
   - project
@@ -116,6 +117,7 @@ tags:
 - [React Native、Vue 3／uni-app Demo 与 Swift UIKit 平行](#rn-demo-swift-parity-postinstall-20261127)
   - [原生 JavaScript 与 Vue 3 Web Demo](#web-js-vue-demo-20261128)
 - [Android Java、Kotlin 与原生 HarmonyOS Demo](#native-android-java-kotlin-harmonyos-20261128)
+  - [仓颉 Demo 构建环境补齐](#harmonyos-cangjie-sdk-20261202)
 - [大前端 Demo 双基准与本地私有公共包](#frontend-demo-dual-baseline-20261129)
 - [JobsBaseConfig 父仓项目目录按平台链接](#jobsbaseconfig-platform-readme-20261201)
 
@@ -866,6 +868,11 @@ tags:
 - 四个 Demo 沿用 Swift UIKit 资产清单和可复用能力本地管理口径。实际功能、编译、模拟器或真机验证和待适配范围分别以各工程资产盘点为准。
 - 用户于 2026-11-28 要求两个原生 Android Demo 使用最新 SDK，并反馈 Android Studio 内置 JDK 25 与旧 Gradle Wrapper 的导入冲突。用户随后确认各 Demo 用 Android SDK Manager 固定当前最新正式 SDK。每个工程的 `gradle/android-sdk-packages.txt` 同时供 SDK Manager、Gradle 和 CI 使用，独立管理平台与 Build Tools。分别核验 Studio 自带 JVM、工程模型和 APK。环境脚本的最高正式 SDK 规则见 [[40-项目记忆/JobsConfigOS-环境安装管理#android-sdk-highest-stable-20261128|Android SDK 升级]]。
 
+### <span id="harmonyos-cangjie-sdk-20261202">仓颉 Demo 构建环境补齐</span>
+
+- 来源为用户于 2026-12-02 确认的构建要求。状态 `confirmed`，创建及更新日期 2026-12-02，适用于上述原生仓颉 Demo。从 Finder 右键进入的终端运行与直接调用 `Tools/build.zsh` 共用构建前检查。脚本优先复用已配置且可用的仓颉 SDK，缺失时尝试补齐与工程匹配的 SDK 和 `@ohos/cangjie-build-support`，复检就绪后继续本次构建。下载沿用 [[30-工作流决策/工作流决策#huawei-toolchain-mirror|华为工具链固定镜像]]。
+- 2026-12-02 实机排查确认已安装的 macOS 右键入口转交工程构建脚本。SDL 镜像当日所列普通 DevEco Command Line Tools 缺少所需仓颉构建插件。真实 SDK 补齐、HAP 编译和设备运行仍待验证，后续证据以工程资产盘点为准。
+
 ## <span id="frontend-demo-dual-baseline-20261129">大前端 Demo 双基准与本地私有公共包</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 来源为用户于 2026-11-29 在 JobsBaseConfig 巡检中明确给出的长期目标。状态 confirmed，创建及更新日期 2026-11-29。适用于 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的前端 Demo 工程族及同级的 OC 新工程 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`。
@@ -873,6 +880,8 @@ tags:
 - 可复用功能在各语言或前端技术的原生依赖生态内提取，由本地私有源码管理。继续沿用 CocoaPods、Flutter pub、npm workspaces、Gradle 和 HarmonyOS 的本地依赖方式。日常维护保持源码私有及发布关闭，包结构保留未来可分发的条件。将来需要对外发布时单独授权。公开 Git 仓中的源码可见性和包 registry 的发布开关分别管控。
 
 ## <span id="jobsbaseconfig-platform-readme-20261201">JobsBaseConfig 父仓项目目录按平台链接</span>
+
+- 2026-12-01 用户进一步确认：两站的父仓 README 项目表只保留项目名和本地目录／README 两列。GitHub 页面只包含本站内容，Gitee 页面只包含本站内容，由 Git 过滤器生成。对外用 OC 的 `main`、`byPods` 分支名。新增工程按真实运行平台交付自动巡检和 WebSocket 联调，并按证据记录目标与验证范围。
 
 - 用户于 2026-12-01 明确要求维护 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 根 README 的直属子仓清单，显示名称取本地目录 `@` 后的项目名，链接使用 GitHub 或 Gitee 的实际仓库地址。状态 confirmed，创建及更新日期 2026-12-01。维护时核对父仓登记和实际子仓远端。Gitee 的 OC 仓库默认分支为 `byPods`，本父仓目录链接到 `main`。
 - 当前实现由父仓 README 内的两列地址提供映射。本地 `main` 采用 GitHub 主链接，父仓专用 Gitee 发布入口用 Git 过滤器生成对应提交，沿用一个本地开发分支。独立测试仓验证首次发布、重复运行、后续快进和远端独立改动保护。两平台父仓及 12 个子仓的 `main` 已由只读查询核对，真实远端尚未发布。操作见父仓 `.jobs-readme-links/README.md`。

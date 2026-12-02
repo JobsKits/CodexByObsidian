@@ -5,7 +5,7 @@ scope: cross-platform-environment-management
 repository: /Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS
 source: 2026-11-16 用户要求将 REA 加入新系统默认环境，并为新系统配置与 JobsMacEnvVarConfigs 增加可多选的安装／卸载面板及终端卸载入口
 created: 2026-11-16
-updated: 2026-12-01
+updated: 2026-12-02
 tags:
   - codex-memory
   - project
@@ -56,6 +56,7 @@ tags:
 
 ## 二、<span id="lifecycle-contract">源码行为与维护合同</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+- <span id="terminal-install-fzf-health-20261202">快捷安装须准备可运行的 fzf</span>。用户于 2026-12-02 在另一台 Mac 发现环境安装完成后 `list` 缺少 fzf，明确要求缺失时安装最新版、已有时升级，同时核查其它健康检查（confirmed）。适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的根目录快捷安装。fzf 定向维护和实际筛选复检属于同步前的必需步骤；Homebrew 全局更新和缺失 JDK 安装继续独立选择。已选择安装的 JDK 须复检主版本及可运行性；只读取文字清单的 `list --plain` 无须准备依赖。
 - <span id="paired-update-20261129">Finder 与终端 update 同轮维护</span>。用户于 2026-11-29 明确要求，状态 confirmed，适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension/【MacOS】JobsEnvironmentUpdater` 的 Finder 更新和本仓 `scripts/【MacOS】update.command` 的终端入口。任一侧改动同轮对账和同步共同行为，独立维护入口所需的宿主与寻址。终端中升级成功的完成行绿色加粗，文件日志保留纯文本。执行规则归 `jobs-macos-shell/系统右键菜单双端与独立安装规范.md#environment-update-exception`。
   - <span id="update-pub-cache-feedback-20261130">Dart pub 缓存修复的下载反馈</span>。用户于 2026-11-30 要求下载期间有终端反馈，状态 confirmed。两套 `update` 在缓存修复开始时说明可能下载和解压，执行期间定时显示实际用时并转发可用的 Dart 输出。提示同步写入纯文本日志，完成或取消后停止。验证状态见 OS@Extension 右键菜单资产盘点。
   - <span id="update-pub-cache-opt-in-20261201">Pub 缓存默认保留</span>。用户于 2026-12-01 重申两个入口结对，并为节省重复下载的带宽确认按键约定（confirmed）。直接回车保留缓存并继续更新，任意字符加回车先执行现有的 Pub 缓存修复，再更新。先前每次自动修复的行为已替代（superseded）。选择修复后沿用原下载反馈，规则归 `jobs-macos-shell/系统右键菜单双端与独立安装规范.md#environment-update-pub-cache`。

@@ -4,7 +4,7 @@ status: active
 scope: macos-finder-extensions
 repository: /Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension
 created: 2026-09-13
-updated: 2026-12-01
+updated: 2026-12-02
 tags:
   - codex-memory
   - project
@@ -73,6 +73,13 @@ tags:
 
 > 记录 `MacOS@Extension` 中 Finder 右键功能的工程粒度、安装选择和文档表达约束。
 
+- <span id="os-extension-fzf-keyboard-cancel-20261202">系统右键终端选择器用按键取消</span>（2026-12-02，用户明确确认，适用整个 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。macOS 和 Windows 的 fzf 不提供「取消本轮」候选，按 `Esc` 或 `Ctrl+C` 取消，子层按 `←` 返回。保留真实的返回、刷新和跳过当前阶段，危险操作继续显式确认。后续维护同时查独立入口、聚合包和随包副本。实现及验证见项目 `项目相关报告/终端选择器资产盘点.md`。
+
+- <span id="harmony-terminal-run-20261202">鸿蒙右键运行承接实际模拟器与业务 HAP</span>（2026-12-02，用户要求修复，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。DevEco 图形启动留在后台，终端在所选实例经 HDC 核验就绪后继续编译、安装和启动。CLT 自动端口可能在清单中显示为 `notset`，核对实例本地监听及 HDC 返回的实例名。真机保留签名要求，模拟器可安装本轮未签名调试 HAP。已用 `JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo` 完成构建、安装并验证 `EntryAbility` 前台状态。其它平台和安装验收范围见 `项目相关报告/大前端右键工具资产盘点.md`。
+  - 同日 14:19:30，DevEco 快照超时并自行冷启动同一实例。右键入口于 14:19:33 将原启动进程的退出码 137 判为失败。官方日志于 14:21:42 记录开机完成，随后 HDC 回读同名实例。双端入口现在于原等待时限内核验实例身份及 HDC，恢复失败时保留原退出码及日志。隔离回归通过。MacOS 已部署本次等待逻辑并完成签名与登记核验，使用已安装脚本复用已恢复实例，接续到真实仓颉工程的 SDK 预检。Windows 实机和真实仓颉 HAP 待验。
+
+- <span id="harmony-download-network-route-20261201">鸿蒙下载需要可切换网络链路</span>（2026-12-01，用户确认需求并授权实施，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。MacOS 右键运行获取鸿蒙工具包时，默认对同一 SDL 制品进行限量 Range 测速，比较当前链路和已有系统代理。支持显式覆盖，断流或持续低速后重选并仅在 ETag 一致时续传。官方系统镜像使用独立链路，代理仅传给对应命令。仓库下的独立与随包脚本已同步，已安装大前端工具更新了两份入口脚本并通过签名、登记与配置比对。各验证范围见 `项目相关报告/大前端右键工具资产盘点.md`。[[30-工作流决策/工作流决策#huawei-toolchain-mirror|华为工具与 SDK 固定镜像]] · [[40-项目记忆/Jobs-iOS-仓库族#六十、CocoaPods 公共源网络测试模块|iOS 依赖获取选路]]
+
 - <span id="uniapp-run-h5-browser-20261201">uni-app 右键运行 H5 自动打开浏览器</span>（2026-12-01 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。「从终端运行项目」启动 H5 后，等待开发服务就绪，由默认浏览器打开实际地址。端口冲突时使用本次监听地址，终端保留前台开发服务。双端实现与验证状态见 `项目相关报告/大前端右键工具资产盘点.md`。
 
 - <span id="browser-run-terminal-notice-20261201">浏览器开发服务的终端温馨提示</span>（2026-12-01 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。JavaScript、Vue 3 和 uni-app H5 从自定义右键菜单启动时，在终端启动开发服务前说明浏览器依赖此窗口内的服务、可最小化、关窗会停止、可用 `Ctrl+C` 主动结束。双端对应行为及验证见 `项目相关报告/大前端右键工具资产盘点.md`。
@@ -85,9 +92,11 @@ tags:
 
 - <span id="terminal-run-project-heading-20261130">从终端运行时先标明项目</span>（2026-11-30 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension` 的双端项目运行入口）。终端自述开头醒目显示本次实际运行的项目，所有项目类型与独立、聚合入口同步。单个 Dart Demo 的项目名称来自所属工程。
 
-- <span id="run-ios-simulator-confirmation-20261130">从运行菜单新建 iOS 模拟器的确认</span>（2026-11-30 用户明确要求，confirmed，适用 macOS RN、Flutter 等右键终端运行入口）。新建流程的 fzf 列表去掉「取消本轮」，按 `Esc` 或 `Ctrl+C` 取消。最终创建确认前在 fzf 上方以绿色显示已选机型和系统。实现与验证见项目资产盘点。
+- <span id="run-ios-simulator-confirmation-20261130">从运行菜单新建 iOS 模拟器的确认</span>（2026-11-30 用户明确要求，confirmed，2026-12-02 根据原生 Swift 工程截图确认同样适用于原生 iOS 工程右键工具）。macOS RN、Flutter 与原生 iOS 工程的新建模拟器流程中，fzf 列表去掉「取消本轮」，按 `Esc` 或 `Ctrl+C` 取消，子层按 `←` 返回。最终创建确认前在 fzf 上方以绿色显示已选机型和系统。实现与验证见项目资产盘点。
 
 - <span id="native-ios-project-tools-20261130">原生 iOS 工程右键开发工具</span>（来源：用户于 2026-11-30 在当前任务明确要求，confirmed，创建／更新：2026-11-30，范围：`/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension`）。Swift、Objective-C、SwiftUI 的原生 iOS 工程目录提供 MacOS 专属菜单，含 Pod 安装、更新、当前项目构建产物清理、创建模拟器、终端运行及打包。运行时选择真机或模拟器，模拟器可复用或新建。打包默认选真机，无可用真机时走模拟器，须经健康体检的 fzf 明确选定具体设备。产物目录可手输或拖入，回车默认系统桌面。此条更新[原 iOS 菜单范围](#ios-tools-and-installer-groups)，实现及验证状态查项目 `项目相关报告/iOS开发辅助工具资产盘点.md`。
+
+  - <span id="ios-main-app-schemes-20261202">运行菜单的主工程 App Scheme</span>（2026-12-02，用户根据 Swift UIKit 工程的实际右键选择框确认）。从终端运行 iOS 项目时，fzf 只提供主工程可运行的 iOS App Scheme，过滤 Pods、测试和扩展 Scheme。运行与打包共用筛选，原 Workspace 继续负责构建和依赖解析。
 
 - <span id="run-device-refresh-20261128">运行设备详情始终可刷新</span>（2026-11-28 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub` 下自有的交互式运行设备选择脚本）。真机和模拟器详情列表在没有设备及已有设备时均提供「刷新设备」。每次重新发现设备并留在同一选择层。原有「新建模拟器…」放最后。工程规范见 `jobs-macos-shell#run-device-list-refresh`。
 
