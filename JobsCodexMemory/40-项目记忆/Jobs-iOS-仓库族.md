@@ -10,14 +10,14 @@ repositories:
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsUniAppBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsAndroidJavaBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsAndroidKotlinBaseConfigDemo
-  - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsHarmonyOSBaseConfigDemo
+  - /Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo
   - /Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsHarmonyOSCangjieBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo
   - /Users/jobs/Desktop/JobsLanguageLearning
   - /Users/jobs/Desktop/JobsMosaicLab
 created: 2026-07-15
-updated: 2026-12-02
+updated: 2026-12-13
 tags:
   - codex-memory
   - project
@@ -104,7 +104,7 @@ tags:
 - [六十六、四工程各自独立的真机与模拟器自动巡检](#ios-crash-crawler)
 - [六十七、三工程 ARKit 空间实验室](#arkit-demo)
 - [六十八、四工程全局语言与原生 Demo 逐页整理](#native-global-language-ui-review)
-- [六十九、Swift Pod 随库 Stability 测试](#swift-pod-stability-tests)
+- [六十九、OC／Swift Pod 随库 Stability 测试](#swift-pod-stability-tests)
 - [七十、首页菜单视觉与四工程最近使用](#native-home-menu-and-recents)
 - [七十一、四原生工程的真实 Core Data Demo](#native-coredata-demos)
 - [七十二、五端首页浮钟与世界时钟骨架](#world-clock-skeleton-20261116)
@@ -117,9 +117,13 @@ tags:
 - [React Native、Vue 3／uni-app Demo 与 Swift UIKit 平行](#rn-demo-swift-parity-postinstall-20261127)
   - [原生 JavaScript 与 Vue 3 Web Demo](#web-js-vue-demo-20261128)
 - [Android Java、Kotlin 与原生 HarmonyOS Demo](#native-android-java-kotlin-harmonyos-20261128)
+  - [原生鸿蒙 Demo 动态选用 SDK](#harmonyos-demo-dynamic-sdk-20261202)
   - [仓颉 Demo 构建环境补齐](#harmonyos-cangjie-sdk-20261202)
 - [大前端 Demo 双基准与本地私有公共包](#frontend-demo-dual-baseline-20261129)
 - [JobsBaseConfig 父仓项目目录按平台链接](#jobsbaseconfig-platform-readme-20261201)
+- [JobsAsyncUIKit 三端规划](#jobsasyncuikit-plan-20261203)
+- [OC 新工程与 Swift 工程的本地 Swift Package 入口](#jobsby-pods-local-spm-20261207)
+- [JobsBaseConfig 子仓脚本与项目级 Codex Skills](#jobsbaseconfig-project-codex-skills-20261207)
 
 </details>
 <!-- jobs-toc:end -->
@@ -188,11 +192,11 @@ tags:
 ## <span id="jobs-toc-heading-10" data-jobs-toc="v2">九、三端 Demo 列表悬浮时间按钮 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-07-19 明确要求。Swift、OC 新项目和 OC 老项目的 Demo 列表设置页都要提供悬浮时间按钮的显示开关，使长按隐藏后仍可在设置中重新开启。
-- 三端共用持久化键 `com.jobs.demoList.showsSuspendTimeButton`，未配置时默认显示；长按确认隐藏后持久化关闭，列表页重新出现时按开关状态刷新。
+- 三端共用持久化键 `com.jobs.demoList.showsSuspendTimeButton`，未配置时默认显示；原地长按直接关闭后持久化隐藏，列表页重新出现时按开关状态刷新。
 - 悬浮时间按钮隐藏时同步暂停时间刷新定时器，恢复显示时重启定时器；不影响 Demo 列表其它悬浮按钮。
 - <span id="floating-time-fullscreen-drag">2026-11-13 全屏拖动纠正</span>：用户明确指出头部区域限制背离原始用途，状态 confirmed；适用范围为 Swift UIKit、OC 新旧三个首页。时间按钮必须悬浮在首页可见全屏范围内自由拖动，只按可见屏幕边界防止离屏，不限制在头部、预留条或固定行；各端原有释放吸边规则沿用，不为扩展拖动范围改变磁吸语义。初始位置可以避开导航，用户拖动后不得因布局、计时、主题或语言刷新被强制拉回头部；默认显示、原点击、长按隐藏及设置恢复功能保留。本轮 UI 整理引入的“仅头部拖动”处理为 superseded，不能再以美观或避免遮挡为由恢复该限制。
 - 2026-11-13 限定修复验证（scoped-verified）：仅改三端首页控制器，共 3 份 Jobs 源码，公共悬浮组件未改；三个 App 构建与 iPhone17Pro／iOS27.2 模拟器真实拖动通过。中下部、底部、左右吸边后，计时／滚动／刷新／主题／语言返回位置保持；短按、长按取消／隐藏和设置恢复验证通过。Swift 最终恢复原 nearestEdge；中间 none 版本证据另存并注明绑定未变的点击长按复用边界。完整证据为 `/Users/jobs/.codex/visualizations/2026/11/13/floating-clock-fullscreen/review.json`；没有重新全跑全部 Demo 或外推真机验收。
-- 来源：用户于 2026-07-21 结合 OC 新项目截图明确确认。三端长按悬浮时间按钮后的隐藏确认弹窗必须直接展示为普通系统 `UIAlertController`，不得经过页面导航容器或写入页面转场导航元数据，不显示导航栏、标题栏或返回按钮。
+- 用户 2026-07-21 要求的系统隐藏确认弹窗已 superseded。现行交互见[[#home-clock-action-20261213|跨端浮钟手势]]。
 
 ## <span id="jobs-toc-heading-11" data-jobs-toc="v2">十、Swift / OC 刷新动画插件边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -255,6 +259,8 @@ tags:
 
 ## <span id="jobs-toc-heading-19" data-jobs-toc="v2">十八、Jobs iOS 三仓 Demo 入口图标映射容错 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+- 2026-12-04 用户确认 OC 新旧和 Swift UIKit 的 Demo 列表每行只显示一个前置图标。自带彩色 Emoji 的标题使用该 Emoji，纯文字标题使用语义图标。首页、置顶和搜索结果复用这一行策略。用户同日确认图标在统一的前置列对齐，长标题滚动时只移动文字。
+- 2026-12-04 用户确认进度类 Demo 入口在 Cell 前保留独立的固定图案，充电式动效放在主标题内，保证整个动效可见。适用于 OC 新旧和 Swift UIKit 的进度入口（confirmed）。
 - 来源：用户于 2026-07-22 先后在 `JobsSwiftExcelDemoVC`、`JobsOCExcelDemoVC` 因缺少入口图标映射触发崩溃后明确确认。新增或重命名 Demo 入口时，必须同步全量对账 Swift `RootFoldTableCell.demoIconSymbolNamesByVCType` 和 OC 新、老工程 `JobsOCRootFoldTableCell.demoIconSymbolNamesByClassName`，保持所有入口显式配置语义贴合且互不重复的图标。
 - 图标缺项、重复或系统图标名无效属于展示配置问题，不得使用 `precondition` / `preconditionFailure` / `NSAssert` 中断 App。缺项或无效时使用明确兜底图标并输出一次诊断，重复时输出一次诊断；同时通过入口类型、映射类型和图标值的全量校验提前发现问题。
 - 2026-07-22 OC 新、老工程已完成全量对账：两边各有 87 个根入口，入口集合一致；图标表各 88 项（含非根入口 `JobsOCCountryCodeCtrl`），入口缺项、重复图标和当前系统无效图标均为 0。
@@ -513,7 +519,8 @@ tags:
 - <span id="xcode-oc-terminal-color-restore">2026-11-15 OC 手动安装／更新终端配色恢复</span>：来源为用户粘贴 OC 新工程终端日志；状态 scoped-verified；范围仅 OC 新旧各 Install／Update 四个入口。用户那次 `pod install` 明确成功、退出码 0，随后配色收尾报错；日志缺少失败阶段，不能倒推出当次必然由延迟或分片引起。已用真实 PTY 复现原保护固定三次 `dd` 的缺陷：响应分四段、总计约 60ms 即错误失败。四入口现按完整 OSC 帧有界读取（3 秒截止、512 字符上限），收尾只跳过遗留换行及其它颜色的合法旧响应；启动噪声仍降级，非法 RGB 及缺帧闭锁，用户后续改色保留。保留显式非空 RGB 校验，避免 Zsh EXIT trap 中命令替换失败状态失真；失败提示包含阶段或颜色项／原因，业务与确认代码未改，配色失败仍使整个入口非零，不能误称 pod 安装失败。17 项隔离测试通过；真实独立 Terminal 的大量输出探针后 19 项配色逐项读回与启动前一致，未重跑真实 pod。仅本轮四入口保护字节一致，未据此声称 Swift 两侧或其它脚本保护已同步；旧恢复命令绑定已结束会话的 TTY，编号可能复用，不自动执行旧恢复文件。根、目录及包内 README 已同步。
 - 2026-11-02 迁入阶段验证（verified；当时的 `INSTALL` 确认交互已由下条用户要求替代）：四份迁入主脚本与既有 47 项加固终态逐字一致，保留用户迁移及昨日已有改动；本轮 4 个真实工程只读定位与 4 个整包复制 / 移动 / 改名夹具均通过。另在真实 Xcode 的独立空工作区点击仅写路径的相对脚本探针，得到准确工作区与工程根目录；随后正常退出并只更新现有行为的相对路径，保留其它事件及快捷键。四工程展示引用与文档同步，本轮未调用 Terminal、未执行真实 pod 或构建。
 - <span id="xcode-pod-return-confirm">2026-11-02 回车确认阶段（模式选择已由下条 superseded）</span>：用户澄清此前日志是在提示后直接按了回车，并明确要求“回车后启动 pod install，不要输入 install”；状态：confirmed（交互要求）、verified（本地隔离验证）。四工程主入口已统一为空回车确认，并同步包 / 目录 / 根 README；旧 `INSTALL` 口令要求为 superseded，不能由历史加固条目恢复。49 项隔离用例通过，含无输入延迟等待、空回车仅执行一次假 pod、非空输入 / Ctrl+C / EOF 取消、stdin 隔离及生成 handoff 启动器的等待与清理；四份脚本一致且语法通过，真实安装 / 构建未执行。
-- <span id="xcode-pod-install-modes">2026-11-02 基础 / 完整两模式</span>：用户明确要求“简单运行 pod install，输入 YES 才走目前的复杂流程”；状态：confirmed（需求）、verified（本地隔离验证）；适用范围为上述四工程通用 Xcode 入口。空回车运行基础模式；只有精确大写 `YES` 才走原完整流程。基础仅对子进程设置 `JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1`、`JOBS_POD_NETWORK_ADAPT=0`、`JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0`，复用 Podfile 既有 skip 判定，跳过可选报告、PIF / CodeGraph、Flutter / FVM 准备、Unity 清理解压及 SPM 门禁。四份公共源适配器新增 PURE / SKIP 时强制不启动探测，仍处理本地锁源与声明；正常终端 `pod install` 和 YES 分支保留原行为，已有显式禁用开关继续生效，YES 不替代子脚本危险确认。主入口、选源 helper 与相关 README 同步，Podfile 无需修改。60 项入口隔离用例、OC 两仓 60 条模式断言和 Swift 两仓 15 项实际方法隔离验证通过；基础跳外援但保留必要 Flutter Ruby 加载 / 工程配置。未执行真实安装、构建或网络调用，未提交推送。
+- <span id="xcode-pod-install-modes">2026-11-02 基础 / 完整两模式</span>：用户明确要求“简单运行 pod install，输入 YES 才走目前的复杂流程”；状态：confirmed（需求）、verified（本地隔离验证）；适用范围为上述四工程通用 Xcode 入口。PIF 可跳过的部分已由[[#ios-pod-install-pif-required-20261204|安装后必做的 PIF 恢复]]替代（superseded）。空回车运行基础模式；只有精确大写 `YES` 才走原完整流程。基础仅对子进程设置 `JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1`、`JOBS_POD_NETWORK_ADAPT=0`、`JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0`，复用 Podfile 既有 skip 判定，跳过可选报告、PIF / CodeGraph、Flutter / FVM 准备、Unity 清理解压及 SPM 门禁。四份公共源适配器新增 PURE / SKIP 时强制不启动探测，仍处理本地锁源与声明；正常终端 `pod install` 和 YES 分支保留原行为，已有显式禁用开关继续生效，YES 不替代子脚本危险确认。主入口、选源 helper 与相关 README 同步，Podfile 无需修改。60 项入口隔离用例、OC 两仓 60 条模式断言和 Swift 两仓 15 项实际方法隔离验证通过；基础跳外援但保留必要 Flutter Ruby 加载 / 工程配置。未执行真实安装、构建或网络调用，未提交推送。
+- <span id="ios-pod-install-pif-required-20261204">安装完成后必做的 Xcode PIF 恢复</span>：用户于 2026-12-04 明确要求，状态 confirmed。适用本笔记路径中的 OC 新旧、Swift UIKit、SwiftUI，覆盖项目根目录的原生 `pod install`、Finder 右键 Pod Install 与 Xcode Behaviors。回车启动安装后，`post_integrate` 在工作区写入后同步恢复 PIF，基础和完整模式均执行，无二次确认。可选任务的纯净、只读、跳过和终端状态不控制这一步。自动恢复定向核验当前用户、所选 Xcode 的 GUI 构建服务和活动信号，工作区验证失败或无法安全恢复时命令返回失败。此项只改变 `pod install`，Finder 单独的[[MacOS-Finder-扩展体系#ios-pif-unlock-20261203|PIF 解锁菜单]]仍是独立恢复入口。
 - <span id="xcode-unified-pod-update">2026-11-02 当前工程 Pod Update 对应入口</span>：用户要求在与 Pod Install 相同的位置增加对应更新脚本；状态：confirmed（需求）、verified（脚本与隔离验证）；适用范围为 OC 新旧、Swift UIKit、SwiftUI 四工程。各工程新增自包含 `ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/`，内含同名脚本与 README，与 Install 包并列且不依赖它。空回车仅 `pod update`，精确大写 `YES` 才检查 `pod --version` 并按目标 Podfile 现有 update 流程执行；其它输入、Ctrl+C、EOF 取消，确认前不写日志或运行 pod。基础复用 Install 的四个子进程开关跳过可选外援，完整保留显式环境设置和子脚本确认；不传 Pod 名，按 Podfile 约束更新全部允许依赖，锁文件可能变化。保留现有仅 install 触发 preflight 的 guard 边界，不为新入口扩大 update 的前置钩子；项目展示引用不加入构建动作。本机 Xcode 已登记唯一更新行为 `🫘当前工程 · Pod Update`，与 Install 并列；`RunScript` 使用工程相对值 `ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`。换电脑首次仍需登记用户级设置；后续新增对应 Xcode 入口应同时完成 Behaviors 的实际接入，并核验真实菜单及运行路径，不能用脚本落盘或工程展示引用代替。Update 独立日志 `jobs-xcode-pod-update.log.*`，独立一次性 handoff；四份脚本一致，60 项 Update 用例、60 项 Install 回归及四工程只读定位通过，既有 Install 脚本、选源适配器、Podfile 与锁文件保持不变。未执行真实安装、更新、构建或提交推送。
 - 2026-11-02 Update 菜单接入（verified）：用户截图指出 Behaviors 中缺少 Update；原先仅提供新脚本与展示引用，尚未登记的状态已替代。本机精确新增一个 Update 事件，保留既有 New Behavior、Install 及快捷键；正常重开 Xcode 后，从真实 `Xcode → Behaviors` 菜单读回同时包含 Install / Update，并核对启用值及上述相对路径。Xcode 自定义事件有进程内缓存，外部写偏好不等于菜单已刷新；必须验证已运行实例的真实菜单。四工程相对目标均存在、可执行且相同；未触发脚本、Terminal、真实安装 / 更新或构建，未提交推送。
 - 已替代（`superseded`，2026-11-02，仅上述四工程的文件部署位置）：2026-11-01 通用源码集中在 `/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@iOS/Cocoapods/【MacOS@Xcode】🫘当前工程Pod Install.command/`，本地工程不存副本、Xcode 绑定共享库绝对路径的部署方案。保留“同一通用实现、唯一 Behavior”的目标，四工程现以本地独立包及工程相对挂载为准；未据此修改本轮范围以外工程。
@@ -744,8 +751,11 @@ tags:
 
 - <span id="search-result-highlighting-20261124">搜索结果关键词高亮</span>。来源为用户 2026-11-24 明确要求，状态 confirmed，创建／更新 2026-11-24。适用 JobsBaseConfig 下的 OC 老工程、Swift UIKit、SwiftUI、Flutter，以及与老工程共用搜索行为的 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`。输入关键词后，结果中可见文字的每处匹配随当前生效主题着色，白天黄底白字，黑夜灰底白字。当前实现和验证查各项目资产盘点。
 
-## 六十九、<span id="swift-pod-stability-tests">Swift Pod 随库 Stability 测试</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+- <span id="native-search-cancel-20261204">三工程搜索取消按钮</span>。用户于 2026-12-04 明确要求搜索区的「取消」按钮带可见背景色和圆角（confirmed）。适用 OC 新旧与 Swift UIKit，替代 2026-11-14 无底色外观约定。
 
+## 六十九、<span id="swift-pod-stability-tests">OC／Swift Pod 随库 Stability 测试</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 2026-12-04 用户明确要求补齐 OC／Swift 工程缺少的 `:testspecs => ['Stability']`（confirmed）。Jobs 自维护运行时 Pod 应同时交付随库 XCTest、`test_spec 'Stability'` 和根 Pod 的依赖选项。OC 老工程内置源码沿用原生 XCTest 入口；构建脚本模块与第三方依赖按各自既有测试入口维护。条件集成的运行时包装层在启用该根 Pod 时一同选入其测试规格。
 - 来源：用户于 2026-11-14 在对照 OC 新工程后明确要求“Swift 侧也要有 testspecs，去补齐”。状态：范围 confirmed／本地模拟器实现 scoped-verified；创建／更新：2026-11-14。适用项目为 `/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo`。
 - 2026-11-14 基线：64 个源码 Pod 各自声明 `test_spec 'Stability'`，提供 128 项真实 XCTest；`Podfile.deps` 以 `:testspecs => ['Stability']` 选择根测试规格。`JobsNetworking` 和 `JobsSwiftRefresher` 的测试选项放在根 Pod 声明，原有功能子规格独立保留，不能把选项直接附在子规格上，否则解析为不存在的 `子规格/Stability`。没有运行时模块的 `JobsAppIconRibbon` 保留既有构建工具验证；主工程宿主测试与命令行回归保留。
 - 2026-11-29 用户再次要求新加的同类本地 Pod 随库补齐 `Stability` 规格、用例及 `Podfile.deps` 选项（confirmed，范围为 Swift UIKit）。本轮生成并核对 69 个测试 target。进阶消息、头像历史、照片来源、语音播放和联系人索引的新增 19 项在 iOS 27.2 模拟器全部通过。SwiftUI 对同源码的进阶消息、照片来源及联系人索引同步 10 项并独立实跑通过。JobsIM 共享引用按现有声明重新解析并同步 podspec 校验值。条件集成的 `JobsRustOCR` 继续使用随 Rust 核心交付的测试入口。
@@ -773,6 +783,7 @@ tags:
 ## 七十二、<span id="world-clock-skeleton-20261116">五端首页浮钟与世界时钟骨架</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 来源：用户2026-11-16新增并确认；状态 confirmed；适用本笔记第一节OC两工程／Swift UIKit／SwiftUI及相邻Flutter工程；创建／更新2026-11-16。五端首页统一“功能实验室”，保留原生项目来源副标题、Flutter补来源。SwiftUI核查缺首页浮钟时补齐，不能把缺失作为永久差异。
+- <span id="home-clock-action-20261213">跨端浮钟手势</span>。用户 2026-12-13 明确要求，状态 confirmed，创建／更新 2026-12-13。覆盖 `JobsBaseConfig` 下的 12 个子 Git 工程和同级 `JobsOCBaseConfigDemo@ByPods`，包括 OC 新旧工程。Demo 首页浮钟短按进入「世界时钟」次级页面，页面标题相对整页居中。原地长按直接关闭，沿用设置开关重新显示。已有的长按拖动吸边继续保留，拖动或取消不触发关闭和跳转。旧确认弹窗和仅能拖动的方案均已 superseded。各端实现及实测范围见对应资产盘点。
 - 时间按钮按真实字体／语言／DynamicType与安全区自适应并留内边距，短按push世界时钟、长按拖动并沿既有四边吸附；原短按提示和长按确认隐藏明确 superseded，显隐仍从设置恢复。先前全屏拖动、计时／布局／主题语言更新保持落点等约束继续有效。
 - 世界页当前设备时区独立置顶，其余按同一瞬间有效UTC偏移各一知名代表（巴黎／纽约优先，含30／45分钟），显示城市、时区、UTC偏移、当地日期／星期／时分秒，使用系统规则处理DST，前台可见才每秒刷新，后台／离开停、返回立即校时。格式开关默认关即24小时，开为12小时，记住选择、立即刷新全部行并保留滚动；大写AM／PM，午夜12 AM、正午12 PM。格式仅世界页，首页仍24小时。
 - 用户同日追加：四原生当前时区向Flutter学习，放在格式开关下方的独立强调色卡片，突出当前时间并保留城市、IANA、UTC偏移、日期和星期；秒更新不能重建整个列表或丢失滚动。原生开关左标题须反映当前制式：ON显示12小时制、OFF显示24小时制；旧固定“12小时制”标题在四原生范围内 superseded，Flutter固定标签不据此一并改动。
@@ -868,6 +879,10 @@ tags:
 - 四个 Demo 沿用 Swift UIKit 资产清单和可复用能力本地管理口径。实际功能、编译、模拟器或真机验证和待适配范围分别以各工程资产盘点为准。
 - 用户于 2026-11-28 要求两个原生 Android Demo 使用最新 SDK，并反馈 Android Studio 内置 JDK 25 与旧 Gradle Wrapper 的导入冲突。用户随后确认各 Demo 用 Android SDK Manager 固定当前最新正式 SDK。每个工程的 `gradle/android-sdk-packages.txt` 同时供 SDK Manager、Gradle 和 CI 使用，独立管理平台与 Build Tools。分别核验 Studio 自带 JVM、工程模型和 APK。环境脚本的最高正式 SDK 规则见 [[40-项目记忆/JobsConfigOS-环境安装管理#android-sdk-highest-stable-20261128|Android SDK 升级]]。
 
+### <span id="harmonyos-demo-dynamic-sdk-20261202">原生鸿蒙 Demo 动态选用 SDK</span>
+
+- 用户于 2026-12-02 明确要求上述 ArkTS 与仓颉两个工程动态用最新 SDK。状态 confirmed，创建及更新日期 2026-12-02。DevEco 编译和目标 API 跟随当前工具链，终端构建按清单选本机已装的最新完整套件，可以显式指定已校验套件。应用最低运行系统由各工程的兼容声明控制，仓颉组件另外按自身清单选版。SDK 同步、构建、签名预检及设备安装分别以工程资产盘点为准。
+
 ### <span id="harmonyos-cangjie-sdk-20261202">仓颉 Demo 构建环境补齐</span>
 
 - 来源为用户于 2026-12-02 确认的构建要求。状态 `confirmed`，创建及更新日期 2026-12-02，适用于上述原生仓颉 Demo。从 Finder 右键进入的终端运行与直接调用 `Tools/build.zsh` 共用构建前检查。脚本优先复用已配置且可用的仓颉 SDK，缺失时尝试补齐与工程匹配的 SDK 和 `@ohos/cangjie-build-support`，复检就绪后继续本次构建。下载沿用 [[30-工作流决策/工作流决策#huawei-toolchain-mirror|华为工具链固定镜像]]。
@@ -885,5 +900,42 @@ tags:
 
 - 用户于 2026-12-01 明确要求维护 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 根 README 的直属子仓清单，显示名称取本地目录 `@` 后的项目名，链接使用 GitHub 或 Gitee 的实际仓库地址。状态 confirmed，创建及更新日期 2026-12-01。维护时核对父仓登记和实际子仓远端。Gitee 的 OC 仓库默认分支为 `byPods`，本父仓目录链接到 `main`。
 - 当前实现由父仓 README 内的两列地址提供映射。本地 `main` 采用 GitHub 主链接，父仓专用 Gitee 发布入口用 Git 过滤器生成对应提交，沿用一个本地开发分支。独立测试仓验证首次发布、重复运行、后续快进和远端独立改动保护。两平台父仓及 12 个子仓的 `main` 已由只读查询核对，真实远端尚未发布。操作见父仓 `.jobs-readme-links/README.md`。
+
+## <span id="jobsasyncuikit-plan-20261203">JobsAsyncUIKit 三端规划</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 来源为用户于 2026-12-03 明确提出并在查阅 Texture 评估后授权执行。状态为首版开发需求已确认，创建及更新日期为 2026-12-03。覆盖本节仓库映射中的 OC 新工程、OC 老工程和 Swift UIKit 工程。
+- 先评估 Texture（原 AsyncDisplayKit），经用户审阅后启动 JobsAsyncUIKit 开发。OC 新工程使用 Objective-C 本地 Pod，OC 老工程将同套 OC 能力集成到 App 主 Target。Swift UIKit 工程使用 Swift 本地 Pod。OC 接入 Masonry，Swift 接入 SnapKit。
+- 三套 Demo 的 JobsAsyncUIKit 入口沿用各自 Texture 所属分组。进入后第一项展示 JobsAsyncUIKit 各控件的完整公开配置，第二项演示朋友圈式复杂信息流。
+- 2026-12-04 用户将「控件全配置」明确为三端 UIKit 类型目录，每行独立单控件或控制器页面，包含 `UITableView`、`UIScrollView`、`UICollectionView`、`UINavigationController` 与 `UIViewController`（confirmed）。
+- 2026-12-04 用户确认列表按真实目录逐级组织，代码和资源归入最小可独立运行的 Demo，可用页面名称作为中文目录。导航栏只保留通顺的功能标题。JobsAsyncUIKit 的两个 Demo 按「控件全配置」「朋友圈」归档，页面使用框架公开渲染和原生控件封装。规则已归入 Swift／OC Skills。
+- 2026-12-04 用户确认「控件全配置」的每个 Section 可点按标题来收起或重新展开该组 Cell。适用于 OC 新、OC 老和 Swift UIKit 的目录（confirmed）。
+- <span id="swift-texture-controls-20261205">Swift 朋友圈与控件目录验收</span>。2026-12-05 用户确认，Swift UIKit 的「朋友圈 (Texture)」媒体九宫格透明，间隙、空格和单视频周围透出帖子卡片底色。「控件全配置」收起时，Cell 不得在组标题附近停留或叠字。列表、集合等主滚动控件用满导航栏下方的可用屏幕，`UICollectionViewController` 必须显示可操作内容，`UICollectionView` 示例需有规整的列宽和间距（confirmed）。
+- 2026-12-04 Swift UIKit 朋友圈交互依用户验收意见收口（confirmed）。折叠文本的「展开」同字号跟在省略号后，点赞用可撤销的空心／实心爱心和同排计数，评论点按唤出键盘编辑条，九宫格复用随包视频。头像逻辑与联系人索引共用 `JobsAvatarInitials`，昵称首个完整字符支持字母、汉字与 Emoji。Swift 与 OC 新工程采用本地 Pod，OC 老工程共用模块进入主 target，并记录 README。
+- <span id="jobs-media-grid-20261204">三端九宫格与朋友圈浏览</span>。用户于 2026-12-04 确认在不同语言分别封装 UIKit 和 JobsAsyncUIKit 两套组件。Swift 与 OC 新工程各用本地 Pod，OC 老工程直接加入主 Target。三列最多九项，编辑用加号、系统相机／相册来源面板、长按换位和底部拖删，上一轮约定加号回到释放格位，现已由本条后续约定替代（superseded）。只读统一用黑底横向分页、空心／实心圆点、图片缩放、默认静音视频及上下拖退场。每套有独立示例。朋友圈媒体下方左侧显示 HH:mm，右侧省略号含点赞与评论，零赞省略数字，下拉及上拉复用既有刷新组件。
+- 用户 2026-12-04 复验后确认，首页「基础功能与导航容器 → 九宫格」集中两个网格。编辑模式删除后同顺序动画补齐，添加格在尾部，长按编辑有反馈和轻晃，删除区有垃圾桶。长按阅览由组件承接，沿用 Jobs 已封装的手势。朋友圈透明省略号的操作条横排，正文在截断点后显示蓝色「显示／收起」，空正文不占位。
+- 2026-12-04 用户确认，OC 新旧与 Swift UIKit 的两套九宫格和 JobsAsyncUIKit 朋友圈，预置的本地视频统一复用各宿主开屏模块的 `welcome_video.mp4`。这里指随 App 打包的开屏视频，与用户当前开屏内容设置无关。
+- 2026-12-04 用户确认，朋友圈点赞／评论浮层点外部或上下滚动时关闭，已赞操作标题用「取消」，浮层更宽、更矮，动作图标缩小。九宫格两种模式的有效资源格长按均有触觉反馈，非编辑长按打开预览，编辑长按可继续拖动换位和删除。
+- <span id="jobs-cross-platform-media-grid-20261204">跨端媒体九宫格与双示例</span>。2026-12-04 用户确认，`JobsBaseConfig` 内 SwiftUI 和其余基础工程均需可独立接入的媒体九宫格，分别提供「九宫格」和「朋友圈」的运行入口。九宫格承接媒体布局、编辑和预览，朋友圈持有正文、点赞与评论等页面状态。预置视频继续使用开屏视频。JobsIM 的移动端好友申请与确认采用相同交互规则，按对应工程资产盘点验收。
+- <span id="ios-draft-media-source-sheet-20261204">iOS 图文草稿媒体来源面板</span>。用户于 2026-12-04 确认，以「图文草稿编辑」资源按钮原有底部面板为样式重新封装。拍摄前显示 📷，相册和独立的取消区沿用参考布局。「图文草稿编辑」自身也使用共享组件，朋友圈、九宫格、其他同类 Demo 和 JobsIM iOS 同步替换。OC 新与 Swift 使用本地 Pod，OC 老工程按主 Target 方式集成。媒体类型、权限和上层业务保持各入口自身语义。生效范围内的旧视觉由本条替代。
+- 2026-12-05 用户确认该媒体来源面板的转场以 Swift 为准。点加号时，仅底部面板和安全区上滑，铺满屏幕的背景遮罩在原位淡入。关闭时面板下滑，遮罩原位淡出。OC 新旧工程共用这一交互（confirmed）。
+- 同日 OC 朋友圈截图里的昵称、正文与背景同色，Emoji 和内联链接仍可见。原因是异步 Core Text 标签保存旧 Jobs 色板的具体颜色。OC 新旧宿主共用主题绑定，重新提交颜色并重画位图，覆盖朋友圈与控件目录内同类标签。回归按浅色→深色→浅色验证第 3 条昵称与正文的位图实际发生变化。
+- 首版包含测试模块，围绕评估中已识别的 Texture 问题验证新实现。性能优势以同负载实测确认，各工程的实现与验收状态见其项目资产盘点。
+- <span id="oc-xcode-synced-sources-20261204">OC 新工程同步目录的编译验收</span>。2026-12-04 用户抽查 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods` 真机 Debug，报告 `JobsOCThemeAwareDemoVC.h` 找不到。旧 Xcode 工程快照遗漏主题基类和九宫格新目录。重新读取工作区生成的快照已包含缺失的头和实现文件。真机 Debug 实际编译、链接及签名通过，重开工作区后在 Xcode 对同一台 iPhone 执行 Build 也显示成功。模拟器 App 与测试 Target 都已编译通过。以后遇到同步目录中新文件已在磁盘却报找不到，先比对原失败目标的 Xcode 构建快照及头文件映射，再按该目标复验。
+
+## <span id="jobsby-pods-local-spm-20261207">OC 新工程与 Swift 工程的本地 Swift Package 入口</span>
+
+- 用户于 2026-12-07 明确要求在 OC 新工程和 Swift UIKit 工程由真实 `pod install` 启动 `ScriptsByPods` 内的生成器。两套工程共用转换规则，各自从 `JobsByPods` 的自维护 Podspec 生成同目录的 `Package.swift`，工程根清单通过本地路径提供 `JobsAllPods` 汇总产品。单库和汇总两种入口都保留。状态 confirmed。范围为 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods` 和 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo`。
+- 保留手写清单和第三方源码。转换无法表达的依赖、构建阶段和资源加载行为按项目生成清单记录，需要单独验收。检测到缺少构建依赖的包仅生成诊断清单，汇总包只引用当前可生成产品的模块。通过清单解析不等于通过完整构建或资源验收。
+- 按用户后续要求以实际编译、链接及对应功能为验收口径。补齐第三方依赖时优先使用 CocoaPods 沙盒锁定版本，在独立、Git 忽略的生成目录内建立本地适配包。`pod install` 成功退出后用新锁文件再生成一次，兼顾首次安装和版本变化。未锁定或缺少真实平台切片的能力要明确披露。OC 的 IJK 保留显式真机配置，默认走支持模拟器的 AVPlayer。Swift 的 Flutter 使用对应构建配置的本地产物。
+- 2026-12-08 限定验收通过。两套工程完整汇总产品均在 Xcode 27.2 的 arm64 iOS 模拟器配置成功编译并链接到独立 App。首装时的双阶段生成用隔离 CocoaPods 工程验证。Swift 验收使用相同锁定版本的临时 RxSwift 与 PromiseKit 源码镜像。IJK 和 Flutter Release 另有隔离真机编译及链接证据。完整产品 App 的实体设备运行不在此次已验证范围。
+- 2026-12-08 用户指定两套工程在 `SPMSupport/README.md` 说明汇总入口、各生成目录的用途及如何重建缓存。生成器路径以各工程的 `Scripts/ScriptsByPods/` 为准（confirmed）。
+
+## <span id="jobsbaseconfig-project-codex-skills-20261207">JobsBaseConfig 子仓脚本与项目级 Codex Skills</span>
+
+- 来源为用户于 2026-12-07 的明确要求，状态 confirmed。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的 12 个直属 Git 子仓。父仓及各子仓的工程级脚本归入各自根目录 `Scripts/`。项目级安装入口为 `Scripts/ScriptsByAI.command/ScriptsByAI.command`，可独立执行，并可由自维护 Podfile 在常规安装收尾调用。移动后同步引用、工程和工作流。
+- 安装源为 [JobsSkills](https://github.com/JobsKits/JobsSkills) 默认分支。安装目标选 Codex，全体子仓启用 `jobs-github-actions`、`jobs-git-repository`、`jobs-markdown-docs`、`jobs-macos-shell`，各仓再依所用语言和平台选装，iOS CocoaPods 场景加入 `jobs-podspec`。分别验证 `npx` 和它实际启动的 `skills` CLI。项目级安装产物由各仓 Git 忽略。
+
+- 2026-12-07 追加确认：本范围内仓库根目录禁止保留指向 `Scripts/` 的历史软链接。Xcode、Finder 及 CI 调用同步指向现行脚本。Android Java／Kotlin、HarmonyOS ArkTS／仓颉四个设备巡检入口统一使用原生 zsh `.command`，保留原 CLI 参数与产物格式。状态 confirmed。上述约束替代本节早期保留根目录兼容链接的做法。
+- 2026-12-08 用户抽检后明确要求 OC 新工程也采用 `Scripts/ScriptsByPods/`。Android Java／Kotlin、HarmonyOS ArkTS／仓颉的 `【MacOS】🧪设备巡检.command/` 直接放在各自工程的 `Scripts/`，移除原承载巡检的 `tools`／`Tools` 层（confirmed）。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➔点我回到首页</a>

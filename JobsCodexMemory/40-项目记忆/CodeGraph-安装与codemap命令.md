@@ -55,7 +55,7 @@ tags:
 - [**CodeGraph**](https://github.com/colbymchenry/codegraph) 的官方 npm 包为 `@colbymchenry/codegraph`。安装器体检基础工具 → [**Homebrew**](https://brew.sh/) → [**Node.js**](https://nodejs.org) / [**npm**](https://docs.npmjs.com/) → CodeGraph，并以临时样例真实建图复检。
 - 用户于 2026-10-17 再次确认“所有第三方依赖都做健康体检，至少 Brew、Node/npm”；`jobs-macos-shell/SKILL.md` 的 1.7.1 已明确完整依赖链、实际可用性、修复后复检及失败停止，故本任务没有重复修改全局 AGENTS 或 Skill。
 - 现行安装器复用健康 Node/npm；缺失时通过 Brew 管理 node@24；更新或新装 CLI 使用用户独立 npm 前缀，保留原全局安装。健康检查不隐式下载平台包，建图调用关闭遥测。
-- codemap 只使用现有健康 CLI，不隐式安装；产物固定在目标 `.codegraph`，核对官方 JSON 的项目路径、输出路径、索引时间及完整状态。
+- 直接运行 `codemap` 复用现有健康 CLI。通过 `list` 菜单确认后允许补齐缺失工具。2026-12-10 环境仓入口按实际可运行的 Node.js／npm 和官方包兼容性解析，已实测 Node 26 与官方 npm CLI。产物固定在目标 `.codegraph`，核对官方 JSON 的项目路径、输出路径、索引时间及完整状态。范围见 [[40-项目记忆/JobsConfigOS-环境安装管理#environment-toolchain-upgrade-audit-20261210|环境仓工具链兼容]]。
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、Finder 目标地图更新入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

@@ -4,7 +4,7 @@ status: active
 scope: macos-finder-extensions
 repository: /Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension
 created: 2026-09-13
-updated: 2026-12-02
+updated: 2026-12-13
 tags:
   - codex-memory
   - project
@@ -73,6 +73,8 @@ tags:
 
 > 记录 `MacOS@Extension` 中 Finder 右键功能的工程粒度、安装选择和文档表达约束。
 
+- <span id="mermaid-export-sources-20261213">双端 Mermaid 导出入口</span>（2026-12-13，用户明确确认）。`JobsGenesis/JobsCommand@Others` 与 `JobsGenesis/OS@Extension` 同时维护 MacOS 和 WindowsOS 版本。右键 `.md` 文档直接读取选择，桌面空白处右键或直接运行脚本时必须询问数据源，接受输入或拖入 Markdown 文件、递归目录。所有交互入口都询问输出文件夹，支持输入或拖入，回车默认当前用户系统桌面。独立工具和菜单随包资源保持同一行为。
+
 - <span id="os-extension-fzf-keyboard-cancel-20261202">系统右键终端选择器用按键取消</span>（2026-12-02，用户明确确认，适用整个 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。macOS 和 Windows 的 fzf 不提供「取消本轮」候选，按 `Esc` 或 `Ctrl+C` 取消，子层按 `←` 返回。保留真实的返回、刷新和跳过当前阶段，危险操作继续显式确认。后续维护同时查独立入口、聚合包和随包副本。实现及验证见项目 `项目相关报告/终端选择器资产盘点.md`。
 
 - <span id="harmony-terminal-run-20261202">鸿蒙右键运行承接实际模拟器与业务 HAP</span>（2026-12-02，用户要求修复，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。DevEco 图形启动留在后台，终端在所选实例经 HDC 核验就绪后继续编译、安装和启动。CLT 自动端口可能在清单中显示为 `notset`，核对实例本地监听及 HDC 返回的实例名。真机保留签名要求，模拟器可安装本轮未签名调试 HAP。已用 `JobsBaseConfig@JobsHarmonyOSArkTSBaseConfigDemo` 完成构建、安装并验证 `EntryAbility` 前台状态。其它平台和安装验收范围见 `项目相关报告/大前端右键工具资产盘点.md`。
@@ -92,11 +94,12 @@ tags:
 
 - <span id="terminal-run-project-heading-20261130">从终端运行时先标明项目</span>（2026-11-30 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension` 的双端项目运行入口）。终端自述开头醒目显示本次实际运行的项目，所有项目类型与独立、聚合入口同步。单个 Dart Demo 的项目名称来自所属工程。
 
-- <span id="run-ios-simulator-confirmation-20261130">从运行菜单新建 iOS 模拟器的确认</span>（2026-11-30 用户明确要求，confirmed，2026-12-02 根据原生 Swift 工程截图确认同样适用于原生 iOS 工程右键工具）。macOS RN、Flutter 与原生 iOS 工程的新建模拟器流程中，fzf 列表去掉「取消本轮」，按 `Esc` 或 `Ctrl+C` 取消，子层按 `←` 返回。最终创建确认前在 fzf 上方以绿色显示已选机型和系统。实现与验证见项目资产盘点。
+- <span id="run-ios-simulator-confirmation-20261130">从运行菜单新建 iOS 模拟器的确认</span>（2026-11-30 用户明确要求，confirmed，2026-12-02 根据原生 Swift 工程截图确认同样适用于原生 iOS 工程右键工具）。MacOS RN 与原生 iOS 工程的新建模拟器流程中，fzf 列表去掉「取消本轮」，按 `Esc` 或 `Ctrl+C` 取消，子层按 `←` 返回。最终创建确认前在 fzf 上方以绿色显示已选机型和系统。Flutter 于 2026-12-13 改用[[#flutter-simulator-naming-20261213|命名后直接创建]]。实现与验证见项目资产盘点。
 
 - <span id="native-ios-project-tools-20261130">原生 iOS 工程右键开发工具</span>（来源：用户于 2026-11-30 在当前任务明确要求，confirmed，创建／更新：2026-11-30，范围：`/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension`）。Swift、Objective-C、SwiftUI 的原生 iOS 工程目录提供 MacOS 专属菜单，含 Pod 安装、更新、当前项目构建产物清理、创建模拟器、终端运行及打包。运行时选择真机或模拟器，模拟器可复用或新建。打包默认选真机，无可用真机时走模拟器，须经健康体检的 fzf 明确选定具体设备。产物目录可手输或拖入，回车默认系统桌面。此条更新[原 iOS 菜单范围](#ios-tools-and-installer-groups)，实现及验证状态查项目 `项目相关报告/iOS开发辅助工具资产盘点.md`。
 
   - <span id="ios-main-app-schemes-20261202">运行菜单的主工程 App Scheme</span>（2026-12-02，用户根据 Swift UIKit 工程的实际右键选择框确认）。从终端运行 iOS 项目时，fzf 只提供主工程可运行的 iOS App Scheme，过滤 Pods、测试和扩展 Scheme。运行与打包共用筛选，原 Workspace 继续负责构建和依赖解析。
+  - <span id="ios-pif-unlock-20261203">原生 iOS 项目菜单的 PIF 解锁</span>（用户明确要求，confirmed，创建 2026-12-03，更新 2026-12-04，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension/【MacOS】JobsIOSTools`）。在「iOS 开发辅助工具」中单独勾选 `ios-pif-unlock`。Terminal 显示当前用户与所选 Xcode 的唯一 GUI 构建服务及影响范围。最后直接按回车确认，输入任意字符（含空格）再回车、遇到 EOF 或按 `Ctrl+C` 取消。仅在确认且重新核对服务与父进程身份后，向该服务发送 `SIGTERM` 并核对退出。原有缓存、工程和独立命令行构建保留。恢复后在 Xcode 重试原操作，部署和验证状态见项目资产盘点。
 
 - <span id="run-device-refresh-20261128">运行设备详情始终可刷新</span>（2026-11-28 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub` 下自有的交互式运行设备选择脚本）。真机和模拟器详情列表在没有设备及已有设备时均提供「刷新设备」。每次重新发现设备并留在同一选择层。原有「新建模拟器…」放最后。工程规范见 `jobs-macos-shell#run-device-list-refresh`。
 
@@ -117,6 +120,10 @@ tags:
 - <span id="clean-wait-for-xcode-and-cache-focus-20261120">磁盘清理等 Xcode 退出与缓存全选焦点</span>（来源用户 2026-11-19 日志及明确要求，需求 confirmed，2026-11-25 更新）：macOS 终端 `clean` 在扫描和执行前检查 Xcode／xcodebuild。2026-11-24 用户在核对后台 xcodebuild 后明确改为先列出进程路径和 PID，回车主动结束已确认的本用户进程并复查，任意字符加回车跳过 Xcode 清理，EOF／Ctrl+C 中止。再次发现进程需重新询问。此前 Finder 同样在扫描前检查的规则已 superseded，见[[#finder-live-derived-data-20261125|Finder 运行中清理 DerivedData]]。终端与双端右键的用户缓存默认焦点均为首行“全选”，第二行保留跳过，仍需检查并确认实际删除范围。先前默认聚焦“跳过”已失效。源码、隔离验证、成品及安装状态见 JobsGenesis 根的 `项目相关报告/磁盘空间信息资产盘点.md`。
 
 - <span id="finder-live-derived-data-20261125">Finder 运行中清理 DerivedData</span>（用户 2026-11-25 明确要求，confirmed；限定 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension`）：Finder 右键磁盘清理允许在 Xcode 和 iOS 模拟器保持打开时清理已确认的 DerivedData，沿用目录身份和内容清单复核。进程检查只在最终选中其他组时触发，跳过其他组仍可处理已选 DerivedData。终端 `clean` 与 Windows 右键沿用各自流程。实际 Finder 安装状态和限定验证见 JobsGenesis 根的 `项目相关报告/磁盘空间信息资产盘点.md`。
+
+- <span id="macos-clean-live-xcode-parity-20261205">两处 macOS 清理与运行中的 Xcode</span>（2026-12-05，用户确认）：Finder「磁盘剩余」和终端 `clean` 的清理功能保持对称。Xcode 六组均可在 Xcode 与 iOS 模拟器保持打开时选择并清理。已运行或状态转换中的设备保留，停止中的设备待稳定后另行选择，清理流程不主动结束上述应用或设备。开发范围覆盖 iOS、Android、Flutter、React Native 的派生构建与可重建依赖。以此覆盖前两条历史记录中终端预扫要求退出、Finder 只允许 DerivedData 的旧范围。
+
+  - 2026-12-11 用户确认 Finder「清理磁盘」的开发构建产物和可重建依赖阶段直接回车扫描。非空输入后回车跳过，清理前仍需选择并核对实际清单。适用项目 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension` 的 macOS Finder 分支。源码和已安装联合 App 的脚本通过隔离终端回归，签名与原扩展登记核对通过。
 
 - <span id="clean-confirmation-left-return-20261123">清理确认页用左方向键返回重选</span>（用户于 2026-11-23 明确要求，需求 confirmed）。双端右键清理及对应 MacOS 终端 clean 在选完并展示实际范围后，按 `←` 回到相应选择列表，重新核对和确认后才执行。既有确认与取消键沿用所在平台流程。入口和验证查 JobsGenesis 根的 `项目相关报告/磁盘空间信息资产盘点.md`。
 
@@ -152,6 +159,11 @@ tags:
   - 源码命名补充（2026-11-17，用户明确 confirmed）：终端清理目录与主脚本统一命名为 `【MacOS】clean.command`，完整源码路径为 `JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clean.command/【MacOS】clean.command`；终端短命令仍为 `clean`，安装器、命令注册和列表引用同任务更新。源码迁移不代表已安装终端副本或 App 资源已部署。
 
 - <span id="disk-space-live-20261116">磁盘空间逐次实时取值与镜像排除</span>（来源：用户2026-11-16截图反馈；需求 confirmed，源码与沙盒限定验证 scoped-verified；适用 `OS@Extension` 双端容量描述）：每次右键必须重新读取系统，不沿用首次或上次成功值，失败显示不可用。Mac实际误差为NAS上的可写ASIF被MNT_LOCAL纳入；按公开DA／IOKit Virtual Interface+File/RAM排除，保留真实磁盘APFS合成卷，不硬编码卷名、路径或容量。先识别镜像再statfs，防NAS镜像阻塞；同池采用完整样本，等容量Data优先，不能取其它卷较大的旧free。最终同Finder原样entitlements的真实签名沙盒三轮读取和通用构建通过。Windows现生产已每次QueryContextMenu重读，同COM对象变化／失败／恢复82条隔离断言通过；VHD仍按现有可写本地卷计入，未凭未经普通用户原生证明的权限／API猜测更改。原始空闲量与系统可清除空间口径区分，不能因窗口刷新时点不同写死截图数字。清理业务未改变。本机已整App备份并定向更新已安装磁盘模块，双架构与内外严格验签通过，另外12模块共371项及公用管理资源保全；候选清理资源属组差异曾触发完整回滚，保留原内容和完整元数据后重试成功，新扩展已载入、未重启Finder。CUA无法连接Finder窗口，人工菜单显示未验；运行态证据与边界见项目资产表。
+
+- <span id="finder-menu-capacity-budget-20261204">Finder 已登记但整组菜单偶发缺失</span>（来源为用户 2026-12-04 反馈及同目录 Finder 实测，状态 scoped-verified，适用本笔记所列 macOS Finder 扩展）：安装成功且进程存在时，同一本地目录仍可只出现系统菜单。排查应实点并对照生成菜单时的系统查询延迟。排序扩展曾同步等磁盘服务 14.478 秒。当前容量查询移到后台，单任务在途，菜单只接收本次 30 毫秒内的结果。失败或超时沿用可点击的容量不可读提示，既有[[#disk-space-live-20261116|本次取值口径]]保留。终端清理不参与该查询。已部署排序扩展，同目录实点确认容量超时后其他菜单仍显示。构建、安装与验证范围见 `OS@Extension/项目相关报告/右键菜单顺序资产盘点.md#finder-menu-capacity-timeout`。
+
+  - 同日反馈普通右键容量长期不可读。首版 30 毫秒小于本机常规实际耗时，上限已校准至 150 毫秒。每次新读、失效不沿用旧值和单在途继续有效。部署及回归见磁盘空间信息资产盘点。
+- <span id="finder-clean-emulator-all-back-20261204">多 DevEco 来源全选及逐页返回</span>（2026-12-04 用户截图与明确纠正，需求 confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension` 及对应终端 `clean`）：多 DevEco 来源页和模拟器清理目标页首行提供全选、次行显式跳过。左方向键逐页返回，macOS 来源页回扫描确认。全选来源只逐项扫描，去重日志后再显示明确文件范围，单独确认后才执行。已运行阶段不回退。源码、真实 fzf 回归及各平台部署见 JobsGenesis 根的 `项目相关报告/磁盘空间信息资产盘点.md#emulator-source-select-all-back`。
 
 - <span id="finder-disk-manager-label-20261124">磁盘安装项标明附带磁盘清理</span>（用户于 2026-11-24 明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension`）：Finder 总管理面板、磁盘随包面板与联合 App 管理资源中，`disk-space-info` 的简体安装项称为「磁盘空间总览（附：磁盘清理）」，取代旧「磁盘空间总览」。同一条目承载容量查看和清理入口。右键容量行及 Windows 安装项分别沿用本端名称，源码与安装状态见 JobsGenesis 根的 `项目相关报告/磁盘空间信息资产盘点.md`。
 
@@ -189,6 +201,7 @@ tags:
 
 ## 四、<span id="ide-project-menu">IDE 打开入口与 Pod 合并</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+- <span id="harmony-open-deveco-20261202">鸿蒙项目右键直接用 DevEco Studio 打开</span>（来源用户 2026-12-02 明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`）。在已有鸿蒙管理组独立勾选 `frontend-harmony-open-deveco`。单选原生鸿蒙工程目录时，「用 DevEco-Studio 打开」与鸿蒙辅助工具并列，直接提交该目录给 IDE。普通目录和其他项目沿用原判定。旧精确勾选保留，旧鸿蒙整组 ID 展开为当前整组。macOS 已更新本机联合 App，通过扩展稳定登记与 Finder 点击打开仓颉测试工程的实测，使用 DevEco 安全预览核对路径。双端代码、行为和验证范围见大前端右键工具资产盘点。
 - 来源：用户于 2026-10-18 明确要求；状态：已确认（产品行为）；适用范围：本仓 Finder 右键扩展；创建 / 更新：2026-10-18。增加“用 Xcode 打开项目”“用 VSCode 打开项目”“用 Android Studio 打开项目”。用户同日后续修正：开发 / 安装扩展已经以 Xcode 为前提，Xcode 入口直接打开，不再检查安装或跳下载页；最初要求三个 IDE 统一判空的 Xcode 部分已被本条替代（superseded）。VSCode、Android Studio 仍先自检，缺失时停止项目打开并转官方下载页。Pod 最终以本节后文“Pod 原生命令”约定为准；早期安装 / 升级合并方案已被替代（superseded）。
 - 来源：用户于 2026-10-20 通过 Finder 截图明确要求，并补充 Flutter 约束；状态：已确认（产品行为）；适用范围：`/Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension` 下三个 IDE 扩展；创建 / 更新：2026-10-20。Xcode 项目目录只显示 Xcode 打开入口，隐藏 VSCode / Android Studio；非 Xcode 目录及普通文件不显示 Xcode 入口。Flutter 根目录只保留 Android Studio / VSCode，Flutter 判定优先于同层原生工程；单独选择其 `ios/` 原生目录或有效工程包时仍按 Xcode 处理。不递归把 Flutter 子工程误认为根项目。
   - 当前实现：三个独立子仓各自携带相同的 `XcodeProjectDetector.swift` / `FlutterProjectValidator.swift`。Xcode 检查当前目录 / 有效工程包的 `project.pbxproj`、`contents.xcworkspacedata` 或当前层普通文件 `Package.swift`；Flutter 复用 SDK 管理器的 `dependencies.flutter.sdk: flutter` 清单解析。菜单生成与执行均复核，编辑器在应用查找 / 下载前拒绝 Xcode 目标；独立扩展须一同重新构建安装才能更新真实菜单。源码隔离验证与真实 Finder 安装验收继续分开记录。
@@ -300,7 +313,7 @@ tags:
   - 菜单：根层使用“目前已有的真实移动端设备”“移动端虚拟设备”及包含桌面／Web 的“其他运行目标”，真实设备组按设备证据排除模拟器。新建和启动合入虚拟设备入口，按 iOS／Android／Harmony 分系统下钻；Windows 不显示 iOS。各系统内先列已有实例，最后一项为“新建对应系统虚拟设备”；已有实例直接复用／启动，新建成功按本轮有效回执承接同一设备并运行。移除“取消本轮运行”行，保留 Esc／Ctrl+C 取消、子层左键逐层返回和列表重新加载；新建不是空清单下未经选择就执行。
   - 体检与准备：逐项换行展示环境检查，成功前置绿勾、失败前置红叉，缺失原因保留正文。同轮首查完整展示，后续真实复检只展开状态或详情有变化的平台；未变化的鸿蒙插件清单不重复，工程、SDK 身份或 FVM 声明切换后重新完整展示。仅缓存展示快照，不复用健康结论或省略所选平台门禁（2026-11-15，用户日志反馈 confirmed；Mac 33组254断言及包内5组29断言、Windows体检126／鸿蒙准备98断言通过；本机资源已备份同步并严格验签，Windows原生另验）；本次目标必需项在当前流程自动准备并复检，就绪后继续当前工程。其它平台的准备是独立可选项，回车可后台准备、其它输入跳过；后台任务保持单独日志和环境边界，不切换当前运行平台、不改选设备、不阻塞已就绪目标。取消、明确许可／权限问题和不可修复失败仍按原边界停止，不能以后台启动或目录存在冒充环境通过。
   - 2026-11-17菜单与运行补充（来源：本聊天用户截图及失败日志，需求 confirmed／限定验证 scoped-verified）：macOS 最终只剩一个业务叶子时移到 Finder 父菜单，直接暴露‘从终端运行 Flutter Demo’；多动作仍分组。Windows Dart 入口保持既有父级直达。设备行只显示人类可读名称，隐藏传输标识，并以选中序号映回完整设备 ID，重名不得串选。首次平台体检前先校验并用所选 SDK 修复公共依赖索引，修好后重做体检与指纹，不因旧 SDK 索引错误而误装无关平台；公共修复失败停止。Android 许可校验要求命令退出 0 及官方末尾成功行，兼容有／无句点、CR／ANSI；不能自动代答许可或只凭退出码放行。多条体检原因使用真实换行，不输出字面 shell 引号。Mac已安装菜单实屏确认Demo顶层叶子；同一BoxDecoration.dart在原AVD无窗口受控运行、短时连接、热重载和app.stop／退出0已验，原窗口AVD退出原因及长期稳定性另列待验，不能沿用旧iOS结果推断。当前源码与验证分界见仓库‘项目相关报告/Flutter-Demo独立运行资产盘点.md’及Windows对应盘点；永久证据位于本机Codex备份目录flutter-demo-menu-20261117。
-  - <span id="flutter-create-and-run-20261120">新建设备直达原 Dart 入口</span>：来源为用户 2026-11-19 的右键反馈和失败日志，2026-11-20 接续核对，状态 confirmed。运行菜单的固定返回由共用选择器提供，分组省去同义返回与“取消本轮”，保留 Esc／Ctrl+C。选定机型及系统直接创建，按本轮回执和设备就绪状态交接同一 Dart 目标，平台许可沿原流程。双端 fzf 查找与准备使用局部 PATH，体检仍复核工程、SDK 和所选平台。用户于 2026-11-20 明确 Windows 按已实测的 macOS 交互对照落实。Windows 新建设备就绪后跳过其它平台的可选准备，并校验原 Android AVD 名称与 serial 后交接。双端实现、部署和验证范围见 Flutter Demo 独立运行资产盘点。
+  - <span id="flutter-create-and-run-20261120">新建设备直达原 Dart 入口</span>：来源为用户 2026-11-19 的右键反馈和失败日志，2026-11-20 接续核对，状态 confirmed。运行菜单的固定返回由共用选择器提供，分组省去同义返回与“取消本轮”，保留 Esc／Ctrl+C。选定机型及系统后按[[#flutter-simulator-naming-20261213|现行命名规则]]创建，按本轮回执和设备就绪状态交接同一 Dart 目标，平台许可沿原流程。双端 fzf 查找与准备使用局部 PATH，体检仍复核工程、SDK 和所选平台。用户于 2026-11-20 明确 Windows 按已实测的 macOS 交互对照落实。Windows 新建设备就绪后跳过其它平台的可选准备，并校验原 Android AVD 名称与 serial 后交接。双端实现、部署和验证范围见 Flutter Demo 独立运行资产盘点。
   - 版本上下文：并列展示官网发布信息、本机实际 SDK 版本和工程 FVM 声明／绑定版本，并清楚标出它们的来源与未解析情况；本地只读记录、官网查询与工程约束各自核验，不靠执行未初始化 Flutter／Dart 来探测目标版本，也不为展示上下文升级或切换项目 SDK。官网暂不可达不能编造“最新”或误报本机／项目版本。
   - 展示：从运行入口到 SDK 下载、模拟器准备、构建运行的里程碑统一红色；URL 按[[10-用户画像/长期偏好#script-url-display|绿色下划线偏好]]展示；错误全文红色，日志标签前加合适 emoji 并保留原 `[会话]`／`[依赖]`／`[警告]`／`[错误]` 等可检索标签。下载进度与拆分写入继续可见，原始日志／机器输出保持纯文本且不回写展示样式。
   - 验证边界：设备菜单、精确回执与实例身份、返回／取消、体检准备分支、版本上下文和终端样式已做源码／隔离替身／PTY 回归；这些证据不等同真实 SDK 安装、原生模拟器启动或业务 App 运行。真实 iOS 已补验：原工程 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo` 与原模拟器 `88AD269D-2D0B-4A34-A49D-B121B74527DC` 收到 `app.started`，按本轮 app.stop 结束后 Flutter 与独立运行器均退出 0；原故障为 CocoaPods 拉取 HaishinKit 2.0.9 时 curl 18／early EOF，已补仅网络型依赖恢复且保留版本，未修改第三方源码。本机 `/Applications/Jobs自定义右键菜单.app` 内 FlutterTools 已备份更新，21 项资源与源码一致，包内 5 组 46 断言及内外严格深度签名通过；备份与独立实跑证据在 `~/.codex/backups/flutter-menu-environment-20261115.zhoXV2/`。Windows 源码 1038 条隔离断言、真实 fork／停止／锁／PID 保护及 AST／Job 编译通过，但 Windows 原生菜单、kernel32 Job、SDK 安装与设备运行仍未验。原有实例、数据、镜像及工程约束保全规则继续有效。
@@ -342,6 +355,8 @@ tags:
   - 统一按[[30-工作流决策/工作流决策#flutter-sdk-network-routing|当前网络检测规则]]执行；不把本次较快 CFUG 固化为全局最优。28 份 Mac core 与 README、22 份共享命令适配及受控运行副本已核对；SDK 失败重试不新增业务重放，原项目恢复流程保留。首个 FVM 查询前的管理器 Dart、当前 SDK 与目标 SDK 分阶段准备；追加日志不继承外层“日志被替换”标志，取消先冻结完整自有子树防下载者重生，已有其它写者只等待。
   - 新增 SDK／入口／生成器／CI 隔离回归、语法和副本校验通过；核心 34 组 172 断言，自有 CI 本地 9 组 51 断言，原生 Dart 本地提取边界 14 断言。旧 Mac 全主体文本 parity 与旧 Windows 菜单计数断言的遗留差异另列，不能称全仓所有旧检查都绿。未执行真实 Windows 桌面或远程 CI；已安装 Finder App 本轮未重建／部署，需管理面板安装／更新，SourceTree 运行双副本已同步。未提交／推送。
   - 慢下载排查发现遗留写者与 SDK ZIP 损坏；经用户明确批准，已停止核验过的下载树、保留坏包，再在子进程临时 CFUG 环境恢复 `/Users/jobs/fvm/versions/3.38.4`。Flutter 3.38.4／Dart 3.10.3 及 engine stamp 已核验，原生日志约 198M／31 秒；这是该次网络观测，不是永久镜像偏好，未改系统代理或全局下载源。
+- <span id="flutter-platform-doctor-repair">Flutter 按平台体检与补齐</span>（来源：2026-12-12 用户在 OS@Extension 任务中确认，适用于 Flutter 项目体检菜单，confirmed）。Android、iOS、Web、macOS、Windows、Linux、OpenHarmony 各有独立入口。先完成目标平台的检查，基础环境缺项在同一终端汇总并立即询问，直接回车执行补齐，然后重新检测真实状态。第三方插件适配等代码问题列为项目待办。
+
 - <span id="flutter-sdk-visible-progress">Flutter SDK 下载必须可见</span>（2026-11-04，用户明确 confirmed）：适用于 `OS@Extension` 的 MacOS / WindowsOS 全部 Flutter 项目自定义右键菜单，包括独立入口、聚合菜单及一键配置中间接调用。凡涉及 Flutter / 鸿蒙 Flutter SDK 下载、FVM 安装和首次调用补齐 Dart / SDK 组件，都须在终端或既有 GUI 实时显示工具提供的下载详情 / 进度，同时保留日志；不得只把输出写入日志后让界面长期空白。保留真实退出码、超时、取消和机器输出解析；工具未提供百分比时不伪造。已打开的启动脚本快照与已安装资源不等同于源码已更新，源码验证与真实菜单部署分别说明。 用户于同日明确补充：下载前显示 Flutter 声明／实际版本、目标 Dart 的可信身份、engine 与系统架构，不能只显示 engine 哈希；共享 SDK ZIP 已有写者时等待并可取消，退出／超时清完整自有子树。网络选路统一遵循[[30-工作流决策/工作流决策#flutter-sdk-network-routing|当前网络检测规则]]。
 - 来源：用户于 2026-10-20 明确要求；状态：需求已确认、源码已实现；创建 / 更新：2026-10-20。适用目录：`/Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension/JobsFlutterRunner` 与 `/Users/jobs/Documents/Github/JobsGenesis/OS@Extension/WindowsOS@Extension/JobsFlutterRunner`。两端都是独立安装单元并接入各自总面板；菜单为“运行 Flutter 项目”，只在精确 Flutter 根目录显示。
 - 用户确认的交互：macOS 在 Terminal、Windows 在 CMD 选择运行设备并显示日志；关闭终端不影响后台 Flutter。macOS 选择 iOS 模拟器而没有可用设备时，直接内置原 `【MacOS】📱双击初始化iOS模拟器.command` 的型号 / Runtime 选择、创建及启动逻辑，不依赖原脚本的绝对路径。无 Runtime 时提示先在 Xcode 安装；不删除或关闭其它模拟器。
@@ -453,9 +468,14 @@ tags:
   - 额外 Web JS 工程按 Node 版本文件、engines 与固定包管理器检查；精确 Node 归档校验 SHA256 并按用户版本／架构缓存，包管理器在用户独立目录准备、刷新及复检。鸿蒙发现 DevEco／CLT 并检查 SDK、Node、OHPM、Hvigor、HDC、Java，缺少专有组件保留官方安装／许可与同流程复检，不用平台 precache 成功冒充工具链完成。Windows VC、Windows SDK headers／libs／rc 和 CMake 联合复检后才标完成。
   - 平台资源快照 v2 白名单包括 artifacts、flutter_web_sdk、缓存引擎包及有载荷的配对 stamp，标记最后恢复；不带 Dart runtime／Flutter tools，旧 v1 只映射回 artifacts，不伪造缺失资源。双端 Dart 内核字节一致，隔离导入／导出、缓存消费、版本约束、取消、失败停止和脚本语法验证通过；未安装真实 SDK、运行用户工程构建、部署扩展或验收 Windows 原生桌面，未提交推送。保留同日并发 SDK 持续获取规则与既有改动。
 
-- GUI展示补充（2026-10-29，用户截图纠正，confirmed）：窗口须显示工具版本号；SDK等里程碑直接显示实际检测版本，不能只显示“精确版本/成功”而无具体数字。任务线连接符采用清楚的 ASCII `>>>>>`，替代短小的向右箭头。上方里程碑与下方终端之间必须提供可上下拖动的真实分隔条，动态调整两区高度并同步终端行列/控制台尺寸，日志自身仍可滚动；MacOS与WindowsOS同步。
+- GUI展示补充（2026-10-29，用户截图纠正，confirmed）：窗口须显示工具版本号；SDK等里程碑直接显示实际检测版本，不能只显示“精确版本/成功”而无具体数字。当时指定 ASCII `>>>>>` 连接符。2026-12-12 起按下条所述的平台及阶段路线展示。上方里程碑与下方终端之间必须提供可上下拖动的真实分隔条，动态调整两区高度并同步终端行列/控制台尺寸，日志自身仍可滚动；MacOS与WindowsOS同步。
 
-- <span id="flutter-setup-compact-progress">一键配置窗口紧凑布局与动态圆点</span>（2026-11-04，用户截图要求 confirmed）：适用 `/Users/jobs/Documents/Github/JobsGenesis/OS@Extension` 的 MacOS / WindowsOS 一键配置 GUI。标题独立展示，任务流程只有一行时不能在下方预留大块空白；进行中显示 0～5 个小圆点循环出现 / 消失。工程实现按阶段名称 / 状态分行、流程区按内容紧凑起步并随子节点适度增长，终端保留主要空间；继续保留上条真实可拖动分隔条、终端尺寸同步、ASCII `>>>>>`、实际版本和分类子节点。圆点不改变状态含义，预留宽度避免布局抖动，退出进行中或任务结束时清除并停止。源码、隔离验证、已安装资源和目标系统 GUI 验收分别记录，不由本需求确认推断已经部署或实机通过。
+- <span id="flutter-setup-selected-platforms">Flutter 项目右键一键配置的目标与进度</span>（2026-12-12，2026-12-13 更新，用户明确要求，confirmed）。macOS／Windows 的项目菜单先显示纵向平台复选框，用户勾选本机可配置目标后再开始。主题提供跟随系统、白天、黑夜和随系统明暗的液态玻璃，语言可跟随系统或选十语。系统标题栏只显示功能名，项目名紧跟面板标题。平台折叠箭头加大，平台名写 MacOS。右侧圆形电源键负责开始和取消，右下角不另设取消键。MacOS 终端支持 ⌘C 复制选区。等待 fzf 选择或终端输入时显示「等待中」并暂停计时，程序恢复时继续，动画点不能挤动计时数字。缺少 HAP 构建能力用红字，回车查询提示用绿字。单平台时，放大的平台名、状态圆点和用时同排居中。多选平台时，MacOS 分站展示各平台用时，Windows 按事件切换当前平台。每个阶段在线下用一行显示状态与耗时，子步骤用一行显示名称、状态和可用版本。运行站点向外扩散同心圆，上层绿线的波峰向右移向当前站。系统启用减少动态效果时，路线静止。上方平台路线仅供查看。点击阶段或子步骤「待处理」左侧的红底白色问号，弹窗指向图标，显示原因、下一步和日志入口。下方保留可拖动分隔的交互终端。
+- <span id="flutter-simulator-naming-20261213">Flutter 运行与双击初始化模拟器命名</span>（2026-12-13，用户明确要求，confirmed）。右键「从终端运行 Flutter 项目」、`JobsCommand@iOS/【MacOS】其他/【MacOS】📱双击初始化iOS模拟器.command` 和 `JobsCommand@Flutter` 的 MacOS、WindowsOS 运行目录均适用。新建 iOS（仅 MacOS）、Android、鸿蒙模拟器，选定机型和系统后直接询问可选名称，空回车用默认名，提交有效名称即创建并启动，取消最终创建确认菜单。已有实例不重命名。该约定不改变 RN、原生 iOS 工程和桌面独立菜单。运行器的 SDK 下载上下文说明用绿色，URL 用蓝色。
+  - 选择 Android 时应在配置流程中准备 VS Code／Flutter 创建模拟器需要的命令行工具、Emulator 与兼容系统镜像。健康组件应复用，缺项再下载，设备实例留给实际创建动作。
+  - HarmonyOS 可从尚未初始化的平台开始，用独立适配 Flutter 及项目所需工具准备该工程。用户的主线 Flutter／FVM 绑定应保留，各平台按本轮选择执行。2026-12-12 用户确认：鸿蒙 SDK 与工程不兼容时，在当前配置终端按回车进入 fzf 选择。候选限于不高于官方稳定版、符合项目 Flutter／Dart 要求的鸿蒙正式版；选择后优先用 FVM，回退至当前用户的全局鸿蒙 SDK，安装后同轮重新核验并继续。<span id="harmony-highest-stable-20261212">无兼容正式版时，fzf 首项推荐独立安装鸿蒙支持的最高 Flutter 正式版</span>，回车安装后复检。保留工程要求和主线绑定，仍有版本差距时说明 SDK 已就绪和工程待适配，继续其他平台。来源为本次 Flutter 工程文件夹右键截图与用户后续补充。[双端资产与验证](../../../../OS@Extension/项目相关报告/Flutter-Demo独立运行资产盘点.md#flutter-project-setup)
+
+- <span id="flutter-setup-compact-progress">一键配置窗口紧凑布局与动态圆点</span>（2026-11-04，用户截图要求 confirmed）：适用 `/Users/jobs/Documents/Github/JobsGenesis/OS@Extension` 的 MacOS / WindowsOS 一键配置 GUI。标题独立展示，任务流程只有一行时不能在下方预留大块空白；进行中显示 0～5 个小圆点循环出现 / 消失。工程实现按阶段名称 / 状态分行、流程区按内容紧凑起步并随子节点适度增长，终端保留主要空间；继续保留真实可拖动分隔条、终端尺寸同步、实际版本和分类子节点。连接线与站点采用 2026-12-12 确认的布局。圆点不改变状态含义，预留宽度避免布局抖动，退出进行中或任务结束时清除并停止。源码、隔离验证、已安装资源和目标系统 GUI 验收分别记录，不由本需求确认推断已经部署或实机通过。
   - 本轮限定验证（2026-11-04，scoped-verified）：MacOS 真实 WKWebView + PTY + fzf 的 1 例 / 16 断言通过，覆盖方向键、字面输入、拖动尺寸、完整私有日志、取消兜底、0～5 点完整周期与状态清除、默认紧凑及宽窄窗；手动调高流程区后再缩矮窗口仍为终端保留至少 180 px。启动与随包 universal 构建 3 例 / 19 断言通过；当前实际窗口源码另经 `BuildSetupWindow.zsh` 在临时产物中完成 arm64 + x86_64、最低 MacOS 12 编译及签名校验。临时 AppKit 演示已核对默认 / 子节点布局；使用标准 `NSApplication.run` 的浅色大窗、黑夜窄窗真实屏幕截图正常，终端可见，窄窗终端另经 WK 快照与 JavaScript 核对。Windows Dashboard 58、Version 31、LogTail 36 条断言及 Parser / BOM / CRLF 检查通过，均为 MacOS 上 PowerShell 隔离验证，不代表 Windows 原生 GUI / CMD / Explorer 通过。未重建或部署真实已安装扩展，已打开旧窗口不随源码更新。
 
 - 实现与验收边界（2026-10-29，源码及隔离验证 verified）：双端已接入环境选择、项目固定 Wrapper 真缓存、平台工具链、依赖、设备及实际 `app.started` 验收；工具版本统一 `1.0.0`、构建 `2026.10.29.1`。Mac 使用 AppKit 分隔条与真实 PTY，原生预览实际拖动和终端尺寸同步通过；Windows 使用 WinForms SplitContainer 与真实 CMD 嵌入，无法嵌入时明确回退独立交互控制台。Mac 已沿原 DerivedData 路径更新，源资源比对、含 sandbox 的签名及 PlugInKit 启用通过；此前自动化右键未看到自有菜单、Flutter 扩展诊断仅记录初始化，其“真实 Finder 菜单显示待核实”状态已由下条用户手动确认替代（superseded），不能仅按自动化读取结果判断菜单缺失。Windows 相关隔离回归 1373 条断言通过，原生 Windows GUI / PowerShell 5.1 / Explorer 尚未验收；本轮未在用户项目安装 SDK、拉取依赖或运行 App，未提交推送。

@@ -5,7 +5,7 @@ scope: flutter-demo-hub
 repository: /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo
 source: 用户于 2026-11-14、2026-11-15、2026-11-16 明确提出的工程长期建设及首页骨架要求
 created: 2026-11-14
-updated: 2026-11-30
+updated: 2026-12-13
 tags:
   - codex-memory
   - project
@@ -34,7 +34,7 @@ tags:
 
 - <span id="numbered-responsive-demos-20261120">Demo 编号、比例尺与明暗配色</span>：来源为用户 2026-11-20 明确要求，状态 confirmed，创建／更新 2026-11-20，范围为当前 Flutter Demo 工程。三位目录前缀已由[[#demo-topic-collections-20261121|Demo@专题与子项]]替代，源码引用、目录登记与独立运行命令随目录同步。可见布局尺寸和字体使用公共比例尺，颜色经名称明确的单一 Dart 色板函数按生效主题解析。白天与黑夜是两套配色，既有跟随系统选择其中一套。普通目录、置顶、最近和搜索均可进入实际页面；源码维护清理可替换的弃用导入与冗余导入。实现、默认值与实际验证见工程「项目相关报告/Demo源码目录整理.md」的编号章节。
 
-- <span id="single-demo-tree-20261120">唯一 Demo 目录</span>：来源为用户 2026-11-20 明确要求，状态 confirmed，创建／更新 2026-11-20，适用 Jobs 自维护 Flutter App 工程。唯一工程 Demo 根为 `lib/demos/`，每个 Demo 按中文功能名单独收纳实际入口、专属源码、生成配套文件、资源和说明。当前工程已合并 `lib/JobsDemoTools`，该旧路径兼容决定 superseded。跨功能共用能力按职责维护。规则已收口到现行 `jobs-gui/references/platforms/flutter.md#single-demo-directory`，实现与验证见仓库 `项目相关报告/Demo源码目录整理.md`。
+- <span id="single-demo-tree-20261120">唯一 Demo 目录</span>。来源为用户 2026-11-20 明确要求。原 Demo 根为 `lib/demos/`，此路径于 2026-12-10 标记为 superseded，现行位置见[[#flutter-directory-readmes-and-sdk-comments-20261210|目录、README 与源码注释]]。每个 Demo 目录收纳实际入口、专属源码、生成配套文件、资源和说明。旧 `lib/JobsDemoTools` 兼容决定仍为 superseded，跨功能共用能力按职责维护。历史实现与验证见仓库 `项目相关报告/Demo源码目录整理.md`。
 
 - <span id="demo-topic-collections-20261121">Demo@专题与子项</span>：来源为用户 2026-11-21 明确要求，状态 confirmed，创建／更新 2026-11-21，范围为当前 Flutter 工程及今后的 Jobs Flutter Demo 命名。沿用 Swift 的 `Demo@名字`，首页点击专题，进入按教学顺序重新编号的子项列表，再点击运行。GetX、Provider、Riverpod、BLoC、国际化、标签分页、组件互调、容器各有专题。GetX 容器随 Cupertino 与 Material 同收在容器专题，GetX 列表可打开同一个实现。子项稳定 ID 和独立 main 保留，搜索和旧置顶／最近归到对应专题。当前源码与验证见仓库「项目相关报告/Demo源码目录整理.md」。
 
@@ -60,11 +60,15 @@ tags:
   2026-11-22 用户补充确认：原生组包含 `CustomPaint / CustomPainter` 自绘示例，Demo 内须明确解释名称相近的画布 Widget 与绘制委托的分工。覆盖入口及验收见工程的三组教学资产。
 
 - 公共能力按用途拆到 `JobsByPubs`，类似 iOS 的 JobsByPods；不要把业务 Demo 全堆进公共包。
+- <span id="flutter-ui-platform-mapping-20261208">Material 与 Cupertino 双向 UI 自适应</span>。用户于 2026-12-08 明确提出，需求状态 confirmed。适用当前 Flutter 基础工程及其公共包。将无参数的 `.ui` 适配入口和两套 UI 的完整覆盖目标归入 `JobsByPubs`。组件可从 Material 或 Cupertino 写起，由设备平台决定呈现，在 iOS 使用 Cupertino 风格，在 Android 使用 Material 风格，共用业务状态和回调。本条登记需求，具体组件对端实现及验收以实际交付为准。
+  2026-12-09 更新（source-implemented／scoped-verified）。首版公共包为 `JobsByPubs/JobsAdaptiveUIByPub`，目录入口 ID 为 `adaptive-ui`。两端适配保留原业务状态和回调，App 壳只处理自身及明确支持的入口。以主工程锁定的两个 UI 包为基线，89／249 个公开可实例化 Widget 类型可调用 `.ui`，其中有兼容保留及变体限制。公共包 70 项和主工程专项 14 项 Widget 测试通过。独立 Demo 在 iOS／Android 模拟器运行，Android 核对切换源码、草稿、开关和弹窗。全量覆盖目标仍保留，具体边界与验证见工程资产盘点。
+  2026-12-11 更新（source-implemented／scoped-verified）。锁定版本共核对 249 个公开、可实例化 Widget 类，其中 194 类可用 `.ui`，55 类按主题／作用域／快捷键／桥接登记。以 `dart run tool/widget_inventory.dart --verify` 检查清单。控件级映射使用 Flutter 官方独立 UI 包，SDK App 壳有专门入口。公开类型计数包含换肤或兼容路径，具体构造变体和设备验证以工程资产盘点为准。公共包 139 项、主工程 31 项专项 Widget 测试通过。 两端最新独立 Demo 均在模拟器构建、安装并打开，Android 实测切换源码后保留开关、草稿和确认关闭弹窗。
 - 每个功能统一放中文命名文件夹，不论一个还是多个 Dart 文件；尽量单文件，同时优先解耦。页面提供独立 main 入口，便于 VS Code 直接运行并观察效果，主 App 复用同一 Widget；入口与名称的具体合同见下条。
-- <span id="source-head-entry-20261116">功能语义与源码头部入口</span>：用户2026-11-16进一步明确，范围为本工程Demo目录、首页与源定位，状态 confirmed。移除目录“旧例·”前缀、首页“原有功能”来源桶和“原有完整示例”副标题／标签，按实际功能语义统一，不靠运行时来源标签区分入口。真实实现源码应在导入／part指令之后直接提供main，头注给出对应 `flutter run -t` 命令，源码定位直接到该实现，避免 `入口.dart` 与主体源码割裂。执行时先盘点、再按显式稳定ID归组，保持既有功能和偏好标识，迁移后重新验证；实现与验收另记，不能只用入口数量推断功能完成。
-- <span id="world-clock-skeleton-20261116">世界时钟与首页统一标识</span>：用户2026-11-16确认，范围为Flutter与OC两工程／Swift UIKit／SwiftUI五端骨架；SwiftUI缺首页浮钟时须补齐。浮钟按实际文字／语言／字号／设备安全区自适应留白，短按push世界时钟、长按拖动吸边，原长按隐藏语义 superseded，设置显隐保留。世界页当前时区独立置顶、全球有效UTC偏移各选知名代表（巴黎／纽约优先、含30／45分钟），显示当地日期、星期、时分秒及偏移，按IANA／系统规则计算夏令时；前台可见才每秒刷新、恢复立即校时。世界页用“12小时制”开关切换24／12小时，默认关，立即刷新全部行、记住选择，明确AM／PM（午夜12 AM／正午12 PM），首页原24小时不变。五端首页主标题“功能实验室”、副标题项目来源（Flutter补JobsFlutterBaseConfigDemo）；世界时钟归骨架，不注册Demo、不增加Demo功能项或Demo最近记录。资产表先登记后实现，每次变更同任务同步；测试／构建／实际UI以当批报告分别记账。
+- <span id="source-head-entry-20261116">功能语义与源码头部入口</span>：用户2026-11-16进一步明确，范围为本工程Demo目录、首页与源定位，状态 confirmed。移除目录“旧例·”前缀、首页“原有功能”来源桶和“原有完整示例”副标题／标签，按实际功能语义统一，不靠运行时来源标签区分入口。源码定位直接到真实实现。用户在 2026-12-11 确认首屏顺序为导入等指令、含真实 `flutter run -t` 命令的文件自述、已有顶层 `main()`、其他声明，早期指令后直接接 `main()` 的表述已 superseded，见 [[10-用户画像/长期偏好#dart-source-layout|Dart 文件顺序、参数与键值排版]]。执行时先盘点、再按显式稳定ID归组，保持既有功能和偏好标识，迁移后重新验证；实现与验收另记，不能只用入口数量推断功能完成。
+- <span id="world-clock-skeleton-20261116">世界时钟与首页统一标识</span>：用户2026-11-16确认，范围为Flutter与OC两工程／Swift UIKit／SwiftUI五端骨架；SwiftUI缺首页浮钟时须补齐。浮钟按实际文字／语言／字号／设备安全区自适应留白，短按push世界时钟、长按拖动吸边，当时取消长按隐藏，设置显隐保留。取消长按隐藏的决定现已 superseded，见[[#flutter-home-hold-20261213|首页条目和浮钟长按交互]]。世界页当前时区独立置顶、全球有效UTC偏移各选知名代表（巴黎／纽约优先、含30／45分钟），显示当地日期、星期、时分秒及偏移，按IANA／系统规则计算夏令时；前台可见才每秒刷新、恢复立即校时。世界页用“12小时制”开关切换24／12小时，默认关，立即刷新全部行、记住选择，明确AM／PM（午夜12 AM／正午12 PM），首页原24小时不变。五端首页主标题“功能实验室”、副标题项目来源（Flutter补JobsFlutterBaseConfigDemo）；世界时钟归骨架，不注册Demo、不增加Demo功能项或Demo最近记录。资产表先登记后实现，每次变更同任务同步；测试／构建／实际UI以当批报告分别记账。
+- <span id="flutter-home-hold-20261213">首页条目和浮钟长按交互</span>。来源为用户 2026-12-13 的截图与追加要求，状态 confirmed，创建／更新 2026-12-13，仅适用本 Flutter 工程。首页所有分组的条目行尾统一只显示进入箭头，尤其第 19～23 组，不能按 Swift 映射状态恢复常驻图钉、更多按钮或拖动柄。现有操作由长按正文和长按箭头承接，最近使用按打开时间排列。「当前时间」沿用 `hub.showClock` 保存显隐，在设置的「悬浮时间按钮」恢复显示。长按关闭、短按进入世界时钟和标题居中按[[Jobs-iOS-仓库族#home-clock-action-20261213|跨端统一要求]]执行。
 - Flutter 使用最新官方稳定 SDK；每次修改核对版本和真实编译结果，避免升级后 API 漂移。编译、静态分析、交互、硬件验收分别记录，不把某一项代替其余。
-- <span id="dynamic-stable-fvm">FVM 动态稳定频道绑定</span>：用户于 2026-11-15 明确要求本项目用 FVM 绑定当前最新 Flutter SDK，并优先动态跟进，避免写死版本；状态 confirmed。`.fvmrc` 使用 `stable` 别名，编辑器通过 `.fvm/flutter_sdk` 定位；初始化与 CI 根据频道解析当时最新稳定发布。刷新频道 SDK 应在 SDK 自身目录执行，防止 `flutter upgrade` 顺带升级项目业务依赖；普通运行复用已准备的缓存，不承诺每次运行都会联网更新。此前数字版本绑定策略在本项目已 superseded，历史编译结果仍仅对应当时实际版本。
+- <span id="dynamic-stable-fvm">FVM 动态稳定频道绑定</span>：用户于 2026-11-15 明确要求本项目用 FVM 绑定当前最新 Flutter SDK，并优先动态跟进，避免写死版本；状态 confirmed。`.fvmrc` 使用 `stable` 别名，编辑器通过 `.fvm/flutter_sdk` 定位；初始化与 CI 根据频道解析当时最新稳定发布。刷新频道 SDK 应在 SDK 自身目录执行，防止 `flutter upgrade` 顺带升级项目业务依赖；普通运行复用已准备的缓存，不承诺每次运行都会联网更新。此前数字版本绑定策略在本项目已 superseded，历史编译结果仍仅对应当时实际版本。 用户于 2026-12-12 重申跟随 stable；更新已有共享 SDK 时须保留其工作树改动，工程与 VS Code 重新核验同一频道。
 - 动态绑定限定验收（2026-11-15，scoped-verified）：真实 stable 缓存已从 3.41.6 升级到官方清单对应的 Flutter 3.50.0／Dart3.14.0，所需平台组件获取完成；FVM use、实际版本 JSON、SDK链接及 VS Code 入口对齐。依赖按原缓存执行离线 `pub get --enforce-lockfile`，业务 `pubspec.yaml`／`pubspec.lock` 未变；生成配置随当前SDK重新解析。CI 假命令 14 项／73 断言及初始化隔离片段通过，未跑真实远端CI或重新构建业务App；旧数字缓存保留。原项目声明3.50.0而链接指向3.47.7的日志不一致已修正，运行前体检已有频道支持，无需改OS菜单源码。
 
 ## 二、实现定位与边界 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -103,5 +107,30 @@ tags:
 - 来源为用户 2026-11-30 附 Flutter 与 Swift iOS 模拟器对照图后的明确要求。状态 confirmed，创建及更新日期 2026-11-30，适用本 Flutter 强 Demo 工程。
 - 首页分组顺序及同类功能按当前 Swift UIKit 目录整理。既有可运行 Demo 归入对应原生组并保留稳定路由 ID、收藏／最近使用和独立调试入口。剩余 Flutter 自有 Demo 收在独立分组。原先三类首页分组记录保留为历史。
 - iOS、Android 与鸿蒙按实际运行平台展示真实可用的对应能力。数据库分组展示该端可用的原生数据库。原生互调演示由 Flutter 主动调用 Swift、Android Kotlin／Java 或鸿蒙 ArkTS 并展示原生返回值。各端构建、运行和能力缺口以工程资产盘点的验证状态为准。
+- <span id="flutter-carousel-section-20261206">轮播图统一首页 Section</span>。来源为用户 2026-12-06 对本工程首页目录的明确要求，创建及更新均为 2026-12-06，状态 confirmed。广告轮播、轮播封装用法、滑块图片轮播、卡片图片轮播、下拉头像为轮播图、跑马灯文字归入同一个「轮播图」Section。自研和第三方示例按功能同组，沿用既有 Demo ID、独立调试入口和首页布局记忆。此条是 Flutter 首页目录的例外，适用范围为本工程。
+
+## 六、<span id="flutter-getx-platform-interop-20261210">GetX 基座与三种原生通道</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- 来源为用户 2026-12-10 的明确要求，创建及更新日期 2026-12-10，状态 confirmed，适用 Flutter 强 Demo 工程。
+- GetX 负责主 App 的全局状态、依赖和路由。真机与模拟器均按 Flutter 平台结果自动选择 iOS 的 GetCupertinoApp 或 Android 的 GetMaterialApp。JobsByPubs 的 `.ui` 适用于 GetX 和 Flutter SDK 的 Material/Cupertino App 容器。Provider、Riverpod、BLoC/Cubit 等同类工具收在独立状态管理分组作教学比较。
+- 首页单独展示「Flutter和原生Native的交互」。BasicMessageChannel、EventChannel、MethodChannel 各有一页，分别演示 Flutter 打开 iOS 原生整页、原生推入 Flutter 整页，以及 UIKit 页内嵌 Flutter。原有多平台原生调用示例继续承担各端能力展示。
+- 每个可选择的 Demo 在独立目录内保有自身 `main()`。跨功能资源以具名对象集中在公共目录，具体目录使用[[#flutter-directory-readmes-and-sdk-comments-20261210|最新确认的目录规则]]。公共依赖用职责明确的 `export` 入口。AI 新写或调整的业务页配对应 Widget 测试，检查可见内容和关键点击。实际覆盖与平台验证引用工程资产盘点。
+
+## 七、<span id="flutter-common-bootstrap-layout-20261210">公共目录、启动职责与主题 API</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- 来源为用户 2026-12-10 提供的 Flutter 学习项目目录与明确要求，创建及更新日期 2026-12-10，状态 confirmed，适用 Flutter 强 Demo 工程。
+- 公共模块公开入口由统一索引汇总，公共目录名与 Demo 位置已由[[#flutter-directory-readmes-and-sdk-comments-20261210|最新确认的目录规则]]替代。主应用入口、启动状态、GetX 服务初始化和应用壳分别由 `main.dart`、`app_bootstrap.dart`、`global.dart` 和 `app.dart` 负责。
+- 成功、失败、警告和危险色由主题提供白天／黑夜两对前景和底色。业务页通过同一个上下文 API 读取语义色。字体、圆角、尺寸、比例尺和跨页复用的视觉装饰由样式目录提供。启动、持久化和验证范围见本项目资产盘点。
+- <span id="app-text-style-and-scale-20261211">全局文字样式与比例尺</span>。用户于 2026-12-11 确认，状态 confirmed。应用级具名文字样式落在 `lib/commons/style/app_text_styles.dart` 的 `AppTextStyles`。页面、主应用宿主和 Demo 的自定义视觉尺寸，包括字号，由当前视图的 `JobsDemoScale` 换算，独立包沿自身主题与比例尺。应用层文字样式已迁移，Foundation 和分页包装饰、字号与条目尺寸的专项验证通过。规范见 [[10-用户画像/长期偏好#flutter-text-styles-and-scale|Flutter 全局文字样式与界面尺寸]]，覆盖范围及整体验收见工程资产盘点第 21 节。
+
+## 八、<span id="flutter-directory-readmes-and-sdk-comments-20261210">目录、README 与源码注释</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- <span id="demo-sections-20261212">Demo 按首页 Section 归档</span>。用户于 2026-12-12 明确要求，状态 confirmed。Flutter 的 `lib/pages/demos` 中每个首页 Section 对应 `Section@…`，内部保留独立 Demo 目录和说明。JobsBaseConfig 直属子仓及外部 OC 新工程按各自首页的实际 Section 组织，跨组共享实现保有唯一源码入口。Flutter「Builder教学」使用独立 `main()`、单点演示和通俗中文注释，说明参数、执行时机与通知来源。入口与实测范围见工程资产盘点。
+- 来源为用户 2026-12-10 明确要求，创建及更新日期 2026-12-10，状态 confirmed。适用本工程及 Jobs 自维护 Flutter 工程的目录说明和源码注释。
+- 本工程公共目录改用 `lib/commons/`，Core 移入并添加 `index.dart`，各公共分组由 `lib/commons/index.dart` 汇总，资源对象按职责归纳。业务 Demo 归 `lib/pages/demos/`，继续保留独立 `main()`，目录组织与演示登记代码归 `lib/pages/demo_hub/`。
+- 每个自维护目录有 `README.md`，说明用途、文件归属和现有内容，结构或职责变化时同轮更新。自维护 Dart 文件在结构指令后简明说明文件用途。关键 Flutter SDK API 在代码旁讲清它做什么、何时执行、为什么在这里调用，按实际用法补充参数、返回值和生命周期。第三方及生成代码排除。文件顺序按 [[10-用户画像/长期偏好#dart-source-layout|Dart 文件顺序、参数与键值排版]] 执行。
+- <span id="demo-decorations-20261211">Demo 共用装饰</span>。来源为用户 2026-12-11 的目录约定，状态 confirmed，创建和更新日期 2026-12-11，适用本工程。Demo 之间共用的 `BoxDecoration` 已归 `lib/pages/demos/demo_decorations.dart`，核对 59 个 Dart 文件的 71 处调用。各 Demo 传入实际主题、状态或比例尺使用公共装饰。覆盖范围及整体验收见工程资产盘点第 21 节。
+- <span id="jobs-flutter-utils-20261211">可独立复用的 Flutter 工具归 JobsByPubs</span>。来源为用户 2026-12-11 的目录要求，状态 confirmed，适用本工程。安全区、视口和路由观察、图像占位及常用扩展集中在 `JobsByPubs/JobsFlutterUtilsByPub`，消费方从 `package:jobs_flutter_utils/jobs_flutter_utils.dart` 导入。绑定应用主题、提示或 Demo 生命周期的实现由应用层持有。迁移范围与验证见工程资产盘点第 22 节。
+- 规则统一收口到用户级技能 `jobs-dart-flutter` 的 `Flutter目录与源码注释规范.md`。当前工程实现及验证见项目资产盘点。
 
 <a id="🔚" href="#前言">返回首页</a>

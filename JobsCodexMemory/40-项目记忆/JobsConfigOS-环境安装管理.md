@@ -5,7 +5,7 @@ scope: cross-platform-environment-management
 repository: /Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS
 source: 2026-11-16 用户要求将 REA 加入新系统默认环境，并为新系统配置与 JobsMacEnvVarConfigs 增加可多选的安装／卸载面板及终端卸载入口
 created: 2026-11-16
-updated: 2026-12-02
+updated: 2026-12-11
 tags:
   - codex-memory
   - project
@@ -36,7 +36,8 @@ tags:
 - [十二、JobsSoftware 文件拆分与合并 GUI](#jobssoftware-file-parts-gui-20261124)
 - [十三、终端下载中断清理](#download-cancel-cleanup-20261125)
 - [十四、终端内网穿透的编号与生命周期](#tunnel-terminal-lifetime-20261126)
-- [十五、终端网页整页截图](#jshot-20261201)
+- [十五、终端浏览器整页截图](#jshot-20261201)
+- [十六、环境仓工具链兼容](#environment-toolchain-upgrade-audit-20261210)
 
 </details>
 <!-- jobs-toc:end -->
@@ -50,13 +51,18 @@ tags:
 ## 一、<span id="confirmed-scope">需求与入口边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 用户确认（2026-11-16）：仅本轮 macOS 范围。REA 纳入新系统环境；新系统配置和 JobsMacEnvVarConfigs 分别提供安装／卸载面板，允许多选自定义组件，并补终端反安装脚本。原有终端安装方式保留，不用 GUI 替换。
-- 当前实现（source-verified）：原新系统安装入口前九阶段不变，REA 为第十阶段；仅安装官方 `rea-agents` 包，客户端 MCP／Skill 注册和分析引擎按需另外配置。环境子仓原根安装器及快捷入口继续独立使用；面板实施未替换它们，并行的 OCR 任务后来增量扩展根安装器命令登记，不能再把当前根安装器称为实施前字节不变。
+- 当前实现（source-verified）：REA 阶段只安装官方 `rea-agents` 包，客户端 MCP／Skill 注册和分析引擎按需另外配置。环境子仓原根安装器及快捷入口继续独立使用；面板实施未替换它们，并行的 OCR 任务后来增量扩展根安装器命令登记，不能再把当前根安装器称为实施前字节不变。2026-12-07 增设 [[#new-system-skills-cli-20261207|Skills CLI]] 第八阶段后，REA 顺延为第十一阶段。
+- <span id="new-system-skills-cli-20261207">MacOS 新系统配置加入通用 Skills CLI</span>。用户于 2026-12-07 明确要求通用 npm 包 `skills`，并要求检查指定路径的 App 和 `npm` 搜索，状态 confirmed。适用 `JobsConfigOS/🆕新系统配置/MacOS`。终端和管理面板共用受管后端，面板搜索 `npm`／`npx` 可找到 `Node.js (npm / npx)` 与 `Skills CLI (npm / npx)`。按需安装 `skills` 工具，来源仓库由用户运行 CLI 时自行选择。现行 App、源码与验证状态见 `JobsConfigOS/项目相关报告/新系统配置安装管理资产盘点.md`。
+- <span id="new-system-jobsskills-20261207">旧方案：从指定仓库浏览和安装技能</span>。这是先前根据截图的解读，用户于 2026-12-07 澄清工具需求后已替代（superseded）。现行方案见 [[#new-system-skills-cli-20261207|通用 npm Skills CLI]]。
 - 2026-11-16 初版有两个独立 App，分别位于父仓根 `【MacOS】🧰新系统配置管理.app`、环境子仓根 `【MacOS】🌍环境配置管理.app`。两仓各自保有完整的源码、翻译与构建入口。初版位置已替代（superseded），现行目录见 [[#cohesive-bootstrap-layout-20261118|新系统配置]] 与 [[#environment-panel-layout-20261123|终端环境安装面板]]。
 - 2026-11-16 初版终端反安装包为父仓根 `【MacOS】↩️卸载新系统配置.command/` 和环境子仓根 `【MacOS】卸载终端环境.command/`。两仓受管后端均使用完整同名包 `【MacOS】环境管理后端.command/`，父仓后端随原新系统安装包维护。初版卸载包位置已替代（superseded），现行目录见 [[#paired-platform-uninstall|八平台安装卸载]] 与 [[#environment-panel-layout-20261123|终端环境安装面板]]。
 
 ## 二、<span id="lifecycle-contract">源码行为与维护合同</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- <span id="terminal-install-fzf-health-20261202">快捷安装须准备可运行的 fzf</span>。用户于 2026-12-02 在另一台 Mac 发现环境安装完成后 `list` 缺少 fzf，明确要求缺失时安装最新版、已有时升级，同时核查其它健康检查（confirmed）。适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的根目录快捷安装。fzf 定向维护和实际筛选复检属于同步前的必需步骤；Homebrew 全局更新和缺失 JDK 安装继续独立选择。已选择安装的 JDK 须复检主版本及可运行性；只读取文字清单的 `list --plain` 无须准备依赖。
+- <span id="native-terminal-command-names-20261210">JobsMacEnv 原生命令名边界</span>。来源为用户 2026-12-10 要求解除 `df`、`code`、`dart`、`git` 同名冲突，状态 confirmed，适用 JobsMacEnv 终端。项目入口分别为 `jdf`、`jcode`、`jdart`、`jgit`，四个原名恢复原生解析。Git 动态选路在终端由 `jgit` 显式启动，Sourcetree 原有显式挂载沿用。目录共享和编辑器保留安装组件 `cmd-df`、`cmd-code` 的收据归属，只迁移确认属于 Jobs 的旧短命令。现场验收见环境安装管理资产盘点。
+- <span id="list-feature-toolchain-20261205">list 功能按实际操作自愈工具链</span>。来源为 2026-12-05 用户基于内网穿透缺少 ngrok 的反馈，状态 confirmed，创建及更新于 2026-12-05。适用 JobsMacEnvVarConfigs 的全部 list 菜单入口。用户确认执行后，在当前功能中体检所需工具，复用健康候选，自动补齐可安装缺项并复检后续行。查看、停止、取消与纯文字清单不引入无关工具安装。首次第三方账号授权与系统权限仍由本人按当前入口完成。通用依赖原则沿用 [[30-工作流决策/工作流决策#dependency-self-healing|必要依赖自动补齐]]。
+- <span id="terminal-install-fzf-health-20261202">快捷安装须准备可运行的 fzf</span>。用户于 2026-12-02 发现另一台 Mac 同步后 `list` 缺少 fzf，确认同步前必须补齐并验证实际筛选。用户于 2026-12-10 明确跳过 Homebrew 全局更新时应复用健康 fzf，替代原「已有时定向升级」规则（superseded）。当前只在缺失或不可用时安装或修复并复检。适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的根环境同步，状态 confirmed。缺失 JDK 仍独立选择，已选择安装的 JDK 须复检主版本和可运行性。`list --plain` 只读取文字清单。
+- <span id="terminal-install-intro-20261211">根环境安装器的内置自述</span>。用户于 2026-12-11 根据运行截图确认，创建及更新于 2026-12-11，状态 confirmed。适用 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的根环境安装入口。内置自述的章节仅保留「一、同步位置」和「二、流程」，同步位置说明原生 Shell 同步 `scripts/`，同步后的脚本可独立运行，也可通过 `list` 搜索并运行。流程使用「Homebrew健康体检」。
 - <span id="paired-update-20261129">Finder 与终端 update 同轮维护</span>。用户于 2026-11-29 明确要求，状态 confirmed，适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension/【MacOS】JobsEnvironmentUpdater` 的 Finder 更新和本仓 `scripts/【MacOS】update.command` 的终端入口。任一侧改动同轮对账和同步共同行为，独立维护入口所需的宿主与寻址。终端中升级成功的完成行绿色加粗，文件日志保留纯文本。执行规则归 `jobs-macos-shell/系统右键菜单双端与独立安装规范.md#environment-update-exception`。
   - <span id="update-pub-cache-feedback-20261130">Dart pub 缓存修复的下载反馈</span>。用户于 2026-11-30 要求下载期间有终端反馈，状态 confirmed。两套 `update` 在缓存修复开始时说明可能下载和解压，执行期间定时显示实际用时并转发可用的 Dart 输出。提示同步写入纯文本日志，完成或取消后停止。验证状态见 OS@Extension 右键菜单资产盘点。
   - <span id="update-pub-cache-opt-in-20261201">Pub 缓存默认保留</span>。用户于 2026-12-01 重申两个入口结对，并为节省重复下载的带宽确认按键约定（confirmed）。直接回车保留缓存并继续更新，任意字符加回车先执行现有的 Pub 缓存修复，再更新。先前每次自动修复的行为已替代（superseded）。选择修复后沿用原下载反馈，规则归 `jobs-macos-shell/系统右键菜单双端与独立安装规范.md#environment-update-pub-cache`。
@@ -144,10 +150,20 @@ tags:
 - 临时公网映射优先用可输入的短数字编号。在账号允许的域名下，编号可用作实际子域名。
 - 关闭运行终端时提供结束共享或保留后台的选择。后台共享可从新的终端结束，关机或重启后需手动重新开启。当前实现及验证见该仓 `项目相关报告/环境安装管理资产盘点.md`。
 
-## 十五、<span id="jshot-20261201">终端网页整页截图</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+## 十五、<span id="jshot-20261201">终端浏览器整页截图</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- 来源为 2026-12-01 用户要求，状态 confirmed，创建及更新于 2026-12-01。适用仓库为 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs`。
-- `jshot` 和 `list → 网页整页截图` 打开后询问目标网址，空输入、无效网址均继续询问。保存位置可以输入或拖入，回车使用当前用户的系统桌面。输出覆盖网页主体的完整滚动区域，保存为 PNG 长图。
-- 本机已同步命令及菜单。使用 Playwright 与本机 Chrome 验证了实际桌面、中文空格路径、重问和页底懒加载；各入口与成品状态以该仓 `项目相关报告/环境安装管理资产盘点.md` 为准。
+- 来源为 2026-12-01、2026-12-06、2026-12-10 及 2026-12-11 用户要求，状态 confirmed，创建于 2026-12-01，更新于 2026-12-11。适用仓库为 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs`。
+- 用户于 2026-12-11 明确要求按浏览器实际可打开的内容确定截图范围，接受 `file:///` 等浏览器地址和对应本地页面，覆盖浏览器呈现的完整滚动内容。此前只接受 HTTP／HTTPS 的入口限制已被此要求替代。
+- `jshot` 和 `list → 网页整页截图` 询问浏览器地址或本地文件，空输入或无法识别的格式继续询问。保存位置可以输入或拖入，回车使用当前用户的系统桌面，输出为 PNG 长图。
+- 用户于 2026-12-06 明确要求网址输入后使用 fzf 询问是否展开折叠内容。2026-12-11 确认「展开折叠内容」优先使用用户已经打开的 Chrome 标签页，保留登录与当前页面状态。经 Chrome 远程调试授权后展开原生 HTML `<details>` 并截图。用户同日要求远程调试尚未开启或首次连接失败时自动打开 `chrome://inspect/#remote-debugging`。交互运行每轮尝试打开一次，失败时提示手动打开，用户在 Chrome 中启用并允许连接。终端保持本轮，回车复检或重连，按 `Ctrl+C` 取消。
+- 连接后优先采用唯一的完整地址匹配。交互运行没有完整匹配或存在多个匹配时，用 fzf 选择相同主机名的现有标签页或重新查找，候选隐藏查询参数和片段的值。已选现有页面沿用实际地址和当前状态。没有完整匹配时，还可进入「从其他已打开的网页选择」，在隐藏查询参数及片段值的列表中手动选择不同主机名的 HTTP 或 HTTPS 标签页。也可显式在同一 Chrome 会话中新开输入地址，待页面跳转并就绪后回车截图。非交互运行须连接成功且存在唯一的完整匹配。独立浏览器仍可单独选择展开。配置页支持逐层返回，实际验证与随包状态以资产盘点为准。
+- 先前已同步本机命令及菜单，并用 Playwright 与本机 Chrome 验证实际桌面、中文空格路径、重问和页底懒加载。当前各入口与成品的部署及验证状态见该仓 `项目相关报告/环境安装管理资产盘点.md`。
+- 用户于 2026-12-10 确认截图依赖版本要随实际工具链解析，避免升级中间件后还需维护脚本中的固定版本。`jshot` 通过实际 Node.js 和 npm 选择兼容的 Playwright Core，由该版本准备对应的后备 Chromium，记录本轮使用版本。
+- 用户于 2026-12-10 确认 HTTPS 证书异常页面应支持截图，随后明确证书提示处直接回车继续，替代原大写 `YES` 确认。证书例外只适用于本次独立浏览器会话。局部加载区域先通过滚动触发并限时等待，全页持续加载仍会中止截图。回环及内网实测结果见项目资产盘点。
+
+## 十六、<span id="environment-toolchain-upgrade-audit-20261210">环境仓工具链兼容</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- 用户于 2026-12-10 将动态版本要求扩展到整个 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs`，状态 confirmed，创建及更新于 2026-12-10。沿用 [[30-工作流决策/工作流决策#tool-version-resolution|第三方版本解析规则]]。
+- 私有工具先验证并复用本机兼容版本，冷启动从包管理器选版。Python Tk 随 Homebrew 当前 Python ABI，Java 默认安装候选随 `JAVA_VERSION`。显式 JDK 候选、业务兼容范围和工程版本锁按原配置处理。实际入口、随包版本及验证边界见环境仓 `项目相关报告/环境安装管理资产盘点.md#tool-version-upgrade-audit`。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>
