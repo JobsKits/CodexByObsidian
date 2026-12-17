@@ -5,7 +5,7 @@ scope: flutter-demo-hub
 repository: /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo
 source: 用户于 2026-11-14、2026-11-15、2026-11-16 明确提出的工程长期建设及首页骨架要求
 created: 2026-11-14
-updated: 2026-12-13
+updated: 2026-12-16
 tags:
   - codex-memory
   - project
@@ -67,8 +67,11 @@ tags:
 - <span id="source-head-entry-20261116">功能语义与源码头部入口</span>：用户2026-11-16进一步明确，范围为本工程Demo目录、首页与源定位，状态 confirmed。移除目录“旧例·”前缀、首页“原有功能”来源桶和“原有完整示例”副标题／标签，按实际功能语义统一，不靠运行时来源标签区分入口。源码定位直接到真实实现。用户在 2026-12-11 确认首屏顺序为导入等指令、含真实 `flutter run -t` 命令的文件自述、已有顶层 `main()`、其他声明，早期指令后直接接 `main()` 的表述已 superseded，见 [[10-用户画像/长期偏好#dart-source-layout|Dart 文件顺序、参数与键值排版]]。执行时先盘点、再按显式稳定ID归组，保持既有功能和偏好标识，迁移后重新验证；实现与验收另记，不能只用入口数量推断功能完成。
 - <span id="world-clock-skeleton-20261116">世界时钟与首页统一标识</span>：用户2026-11-16确认，范围为Flutter与OC两工程／Swift UIKit／SwiftUI五端骨架；SwiftUI缺首页浮钟时须补齐。浮钟按实际文字／语言／字号／设备安全区自适应留白，短按push世界时钟、长按拖动吸边，当时取消长按隐藏，设置显隐保留。取消长按隐藏的决定现已 superseded，见[[#flutter-home-hold-20261213|首页条目和浮钟长按交互]]。世界页当前时区独立置顶、全球有效UTC偏移各选知名代表（巴黎／纽约优先、含30／45分钟），显示当地日期、星期、时分秒及偏移，按IANA／系统规则计算夏令时；前台可见才每秒刷新、恢复立即校时。世界页用“12小时制”开关切换24／12小时，默认关，立即刷新全部行、记住选择，明确AM／PM（午夜12 AM／正午12 PM），首页原24小时不变。五端首页主标题“功能实验室”、副标题项目来源（Flutter补JobsFlutterBaseConfigDemo）；世界时钟归骨架，不注册Demo、不增加Demo功能项或Demo最近记录。资产表先登记后实现，每次变更同任务同步；测试／构建／实际UI以当批报告分别记账。
 - <span id="flutter-home-hold-20261213">首页条目和浮钟长按交互</span>。来源为用户 2026-12-13 的截图与追加要求，状态 confirmed，创建／更新 2026-12-13，仅适用本 Flutter 工程。首页所有分组的条目行尾统一只显示进入箭头，尤其第 19～23 组，不能按 Swift 映射状态恢复常驻图钉、更多按钮或拖动柄。现有操作由长按正文和长按箭头承接，最近使用按打开时间排列。「当前时间」沿用 `hub.showClock` 保存显隐，在设置的「悬浮时间按钮」恢复显示。长按关闭、短按进入世界时钟和标题居中按[[Jobs-iOS-仓库族#home-clock-action-20261213|跨端统一要求]]执行。
-- Flutter 使用最新官方稳定 SDK；每次修改核对版本和真实编译结果，避免升级后 API 漂移。编译、静态分析、交互、硬件验收分别记录，不把某一项代替其余。
-- <span id="dynamic-stable-fvm">FVM 动态稳定频道绑定</span>：用户于 2026-11-15 明确要求本项目用 FVM 绑定当前最新 Flutter SDK，并优先动态跟进，避免写死版本；状态 confirmed。`.fvmrc` 使用 `stable` 别名，编辑器通过 `.fvm/flutter_sdk` 定位；初始化与 CI 根据频道解析当时最新稳定发布。刷新频道 SDK 应在 SDK 自身目录执行，防止 `flutter upgrade` 顺带升级项目业务依赖；普通运行复用已准备的缓存，不承诺每次运行都会联网更新。此前数字版本绑定策略在本项目已 superseded，历史编译结果仍仅对应当时实际版本。 用户于 2026-12-12 重申跟随 stable；更新已有共享 SDK 时须保留其工作树改动，工程与 VS Code 重新核验同一频道。
+- Flutter 按下条平台规则使用最新稳定 SDK，每次修改核对版本和真实编译结果，避免升级后 API 漂移。编译、静态分析、交互、硬件验收分别记录，不把某一项代替其余。
+- <span id="dynamic-stable-fvm">按平台动态选择 Flutter SDK</span>。用户于 2026-11-15 要求本项目用 FVM 跟随最新稳定版，2026-12-12 重申，2026-12-15 明确按平台区分（confirmed）。**鸿蒙始终使用 CPF-Flutter 推荐的最新稳定适配版，其他平台始终使用 Flutter 官方最新 stable**。鸿蒙基线不高于官方 stable，排除预览、测试与候选版。根 README 独立介绍选版与流程图。此前所有平台共用官方 stable 的口径在鸿蒙场景已 superseded，旧数字版本仅作当时的验证记录。
+  - 2026-12-15 用户追加确认（confirmed）。`frun` 与 Finder 右键运行共享项目入口，保留所选 Dart 文件和设备身份。双 SDK 分流适用于主工程及其 JobsByPubs 独立示例。普通版继续使用所属工程，鸿蒙可在同源专版工作目录合并差异和编译，覆盖此前“不复制到临时工程”对鸿蒙构建副本的限制。保留原有插件逐项体检。
+  - 本工程 JobsByPubs 内所有 Jobs 自建的 `jobs_` 包都要支持普通版和鸿蒙专版，新增或修改包时一并维护、验证。普通版 `pubspec.yaml` 与鸿蒙差异 `pubspec.ohos.yaml` 分开，原生插件需要真实鸿蒙实现。SDK 选择、依赖求解、HAP 构建与真机硬件能力分别记录，详见根 README 的 `flutter-sdk-routing` 和项目资产盘点。
+  - 根 `.fvmrc` 保持 `stable`，编辑器指向 `.fvm/flutter_sdk`，CI 动态解析。项目入口 `Scripts/Tools/flutter.rb/flutter.rb` 每次查询发布并核验缓存。鸿蒙走按提交分隔的 FVM 自定义 SDK，不改默认绑定，独立验收宿主同样按此选版。保留共享 SDK 工作树改动，升级脱离业务目录，版本落后时保留工程和本地包约束。直接调用 FVM 仍复用已有缓存。
 - 动态绑定限定验收（2026-11-15，scoped-verified）：真实 stable 缓存已从 3.41.6 升级到官方清单对应的 Flutter 3.50.0／Dart3.14.0，所需平台组件获取完成；FVM use、实际版本 JSON、SDK链接及 VS Code 入口对齐。依赖按原缓存执行离线 `pub get --enforce-lockfile`，业务 `pubspec.yaml`／`pubspec.lock` 未变；生成配置随当前SDK重新解析。CI 假命令 14 项／73 断言及初始化隔离片段通过，未跑真实远端CI或重新构建业务App；旧数字缓存保留。原项目声明3.50.0而链接指向3.47.7的日志不一致已修正，运行前体检已有频道支持，无需改OS菜单源码。
 
 ## 二、实现定位与边界 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -120,6 +123,7 @@ tags:
 
 - 来源为用户 2026-12-10 提供的 Flutter 学习项目目录与明确要求，创建及更新日期 2026-12-10，状态 confirmed，适用 Flutter 强 Demo 工程。
 - 公共模块公开入口由统一索引汇总，公共目录名与 Demo 位置已由[[#flutter-directory-readmes-and-sdk-comments-20261210|最新确认的目录规则]]替代。主应用入口、启动状态、GetX 服务初始化和应用壳分别由 `main.dart`、`app_bootstrap.dart`、`global.dart` 和 `app.dart` 负责。
+- <span id="flutter-getx-bindings-20261216">GetX 全局依赖集中注册</span>。用户于 2026-12-16 确认，状态 confirmed，创建／更新 2026-12-16。主工程的全局服务与控制器统一在 `lib/commons/bindings/app_bindings.dart` 声明，`global.dart` 调度启动依赖，页面直接 `Get.find<T>()`。异步懒加载扩展归 `JobsByPubs/JobsGetXByPub`。首次取用由启动流程或功能入口等待 `Get.findAsync<T>()`。设置监听随宿主释放，教学 Demo 保留独立运行能力。实现范围与验证见工程资产盘点第 20 节。
 - 成功、失败、警告和危险色由主题提供白天／黑夜两对前景和底色。业务页通过同一个上下文 API 读取语义色。字体、圆角、尺寸、比例尺和跨页复用的视觉装饰由样式目录提供。启动、持久化和验证范围见本项目资产盘点。
 - <span id="app-text-style-and-scale-20261211">全局文字样式与比例尺</span>。用户于 2026-12-11 确认，状态 confirmed。应用级具名文字样式落在 `lib/commons/style/app_text_styles.dart` 的 `AppTextStyles`。页面、主应用宿主和 Demo 的自定义视觉尺寸，包括字号，由当前视图的 `JobsDemoScale` 换算，独立包沿自身主题与比例尺。应用层文字样式已迁移，Foundation 和分页包装饰、字号与条目尺寸的专项验证通过。规范见 [[10-用户画像/长期偏好#flutter-text-styles-and-scale|Flutter 全局文字样式与界面尺寸]]，覆盖范围及整体验收见工程资产盘点第 21 节。
 

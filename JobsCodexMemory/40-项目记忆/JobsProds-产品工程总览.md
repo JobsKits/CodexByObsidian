@@ -6,7 +6,7 @@ repository: /Users/jobs/Documents/GitHub/JobsProds
 source: 用户2026-11-17明确要求维护产品工程总览、修改任何内容必须同步README及工程改名
 confirmation: confirmed
 created: 2026-11-17
-updated: 2026-11-29
+updated: 2026-12-15
 tags:
   - codex-memory
   - project
@@ -45,6 +45,8 @@ tags:
 - 用户明确要求总览体现JobsIM包含的版本；依据其当前唯一需求区分客户端版本与产品实施标段，并说明当前完成度，不沿用旧分档记忆替代项目现行需求。
 
 ## 二、<span id="projects">当前产品与命名</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+用户于 2026-12-15 告知已将[[40-项目记忆/JobsInlineAsk-编辑器行尾问答|Jobs Inline Ask]]移入本目录。一级产品工程核对为六项。根 README 将位于 JobsIM 内的 JobsMobileDB 另计为一条产品线，合计七条产品线（confirmed／scoped-verified）。
 
 2026-11-17按根目录实际一级产品工程核对为五项：`JobsDeviceInfo/`、`JobsIM/`、`啄木鸟维修平台/`、`学术服务平台/`、`语言学习（单机版）/`。规约、报告及同一产品的内部版本不另计；后续以实际目录和根README为准，不把此次数量当固定上限。
 

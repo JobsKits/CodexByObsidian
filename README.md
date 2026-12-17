@@ -1,5 +1,7 @@
 # <span id="前言">【MacOS】📒CodexByObsidian</span>
 
+![Tool Codex](https://img.shields.io/badge/tool-Codex-0369a1) ![Vault Obsidian](https://img.shields.io/badge/vault-Obsidian-0369a1)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->

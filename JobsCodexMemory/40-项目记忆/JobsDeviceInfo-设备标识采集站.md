@@ -3,9 +3,9 @@ type: project-memory
 status: active
 scope: JobsDeviceInfo
 repository: /Users/jobs/Documents/GitHub/JobsProds/JobsDeviceInfo
-source: 2026-10-28 至 2026-10-29 用户确认、本机验证与线上发布核验
+source: 2026-10-28 至 2026-12-14 用户要求、历史线上核验与本机工程验证
 created: 2026-10-28
-updated: 2026-11-17
+updated: 2026-12-14
 tags:
   - codex-memory
   - project
@@ -22,14 +22,14 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
-> 用户要求网站、后端与 macOS 一键部署脚本组成独立文件夹放在桌面，并在电脑页面提供二维码；手机按系统提示确认后自动上传，再由页面自动显示结果。
+> 用户最初要求将采集站放在桌面。早期目录约定已更新（superseded），现见[[40-项目记忆/JobsDeviceInfo-设备标识采集站#project-layout-threejs|产品与部署分层、三维采集页]]。电脑生成二维码，手机确认后回传，两端显示结果。
 
 ## 一、项目边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - <span id="jobsprods-location">当前项目路径</span>：`/Users/jobs/Documents/GitHub/JobsProds/JobsDeviceInfo`。来源：用户2026-11-17说明自行移入两份工程，当前目录与根README已核实；状态 confirmed／source-verified；创建／更新2026-11-17。旧 `/Users/jobs/Documents/Github/JobsDeviceInfo` 根路径为 superseded。2026-10-29 实查已是独立 Git 工作树，远端为 GitHub `JobsKits/JobsDeviceInfo` 与 Gitee `JobsGo/JobsDeviceInfo`；原始桌面交付要求保留为来源，不继续作为当前工作路径。此次只维护总览与路径记忆，未重新验证部署、远端或真机采集。
 - 目录规范（2026-10-29，用户明确要求 / 本机 verified）：六份项目 README 及 `.jobs-markdown-toc/README.md` 共七份精确接入标准过滤器，本地保留 `[toc]`、整文件暂存生成折叠目录；本机已注册上述双远端的 12 个精确 URL 变体。字节往返、临时索引、两个来源的首次克隆及真实快进拉取通过；克隆用进程内本地 bare 重定向，未向托管远端发布。源码、真实 HEAD 和暂存内容保持；首次发布仍须正常整文件暂存全部清单文档、属性和工具后检查，不把本地接入当成远端已更新。审计与备份位于 `/Users/jobs/.codex/backups/JobsDeviceInfo-toc-2026-10-29-S1byQQ`。
 - 当前线上入口：[设备采集站](https://jobs-device-info-pages.pages.dev/)。采用 [**Cloudflare Pages**](https://developers.cloudflare.com/pages/) 专属项目 `jobs-device-info-pages`，通过 Service Binding 原样调用 `jobs-device-info` Worker；数据库仍为原独立 [**D1**](https://developers.cloudflare.com/d1/)，不复制业务或迁移数据，原 Worker Cron 继续清理。
-- 桌面入口为 `【MacOS】🚀部署到Cloudflare.command`（后端与网页）、`【MacOS】🌐部署Pages入口.command`（薄入口）、`【MacOS】🧪本地预览.command` 和 `打开线上采集站.webloc`。修改后端或网页先部署 Worker，再执行 Pages 入口脚本以更新本地预览默认地址；只发布 Pages 不更新原 Worker 的业务源码或网页资源。
+- 当前 `部署/MacOS/` 内的入口为 `【MacOS】🚀部署到Cloudflare.command`（后端与网页）、`【MacOS】🌐部署Pages入口.command`（薄入口）、`【MacOS】🧪本地预览.command` 和 `打开线上采集站.webloc`。修改后端或网页先部署 Worker，再执行 Pages 入口脚本以更新本地预览默认地址；只发布 Pages 不更新原 Worker 的业务源码或网页资源。
 - 自定义域名仅绑定配置中的完整主机名；绑定前核对冲突，禁止覆盖已有 DNS 或其它 Worker。部署沿用本机既有授权，不把凭据打包。
 
 ## 二、已确认的采集流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -68,5 +68,11 @@ tags:
 - 来源：用户于 2026-11-06 明确要求；状态：confirmed（接入范围）；创建／更新：2026-11-06。OC 新工程 `/Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods`、OC 老工程 `/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo` 与 Swift UIKit `/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo` 首页左上菜单的设备信息页接入当前 Pages 采集服务；本轮未点名 SwiftUI。
 - 协议核查（2026-11-06，scoped-verified）：无需新增服务端路由，原生端以独立内存 Cookie 创建 `POST /api/pair`，外部浏览器访问 `/#pair=<token>` 并认领；用户在本台苹果设备的 Safari 完成系统确认后，App 持原 Cookie 查询 `GET /api/session`。会话从创建起固定 15 分钟，浏览器基础信息的 `received` 不代表已经取得 UDID；型号名与设备名称、构建号与系统版本、系统与手工来源分别处理。配对结果不能证明本机身份，编号、Cookie 和配对秘密不写入永久记忆。
 - 实现与验证基线（2026-11-06，scoped-verified）：三工程保留本地设备信息，增加采集、刷新、清除、来源和十语言切换，继承宿主主题；硬件结果与 Cookie 仅在内存保留。Swift 的 `JobsNetworking` 增加默认关闭的 `usesEphemeralSession`，专用 agent 关闭缓存和日志，OC 使用独立临时传输；两侧根 README、模块说明与 Swift 框架文档已同步。线上仅做只读健康检查，35 项服务端测试、真实本机 HTTP Cookie 续用／隔离／删除、生命周期与模型解码、十语言完整性检查通过；最终 OC 新工程双架构与 Swift arm64 完整模拟器构建均成功。OC 新旧功能模块逐字一致，旧工程新增源码 target membership 已核验，未另跑旧工程完整构建。本次 App 的真机系统确认、返显和主题视觉仍未验收，不沿用网站历史真机结果冒充 App 验收；没有提交、推送或重新部署服务端。
+
+## 五、<span id="project-layout-threejs">产品与部署分层、三维采集页</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 2026-12-14 用户明确要求（confirmed，适用 JobsDeviceInfo，创建与更新于当日）参照 JobsIM 将产品代码和部署代码分开存放，现有采集页引入 Three.js，表现细节由实现方设计。
+- 本机工程核验（scoped-verified，2026-12-14）前端在 `代码/项目代码/前端/Web/JavaScript/`，后端、迁移与资料在 `代码/项目代码/后端/Worker/`。MacOS 入口位于 `部署/MacOS/`，云端配置与 Pages 转发在 `部署/Cloudflare/`。`工具/` 生成网页，`测试/`、`需求/` 分列，根目录共用依赖声明和锁。旧扁平路径及七份目录文档计数已被本节取代（superseded）。
+- 三维手机仅接收页面状态，支持旋转、暂停、复位和静态回退。新码认领前仅检查连接，避免展示上次设备信息。当前本地基线为 38 项自动测试、109 项回环联调、10 组浏览器流程、两种构建和 17 份目录文档验证通过。本轮未发布，历史线上与真机结论不外推至新版。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

@@ -3,6 +3,7 @@ type: project-memory
 status: active
 scope: jobs-ios-repos
 repositories:
+  - /Users/jobs/Documents/GitHub/JobsProds/JobsIM
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftUIBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo
@@ -17,7 +18,7 @@ repositories:
   - /Users/jobs/Desktop/JobsLanguageLearning
   - /Users/jobs/Desktop/JobsMosaicLab
 created: 2026-07-15
-updated: 2026-12-13
+updated: 2026-12-17
 tags:
   - codex-memory
   - project
@@ -137,6 +138,7 @@ tags:
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、仓库映射 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - Swift 侧：`/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo`。
+  - <span id="swift-uikit-podfile-targets">Swift UIKit 目标配置</span>。用户于 2026-12-17 明确指定，状态 confirmed，创建与更新于 2026-12-17。主 target、嵌套测试 target、Flutter 接入与旧网络 Demo 的直接依赖放在 `Podfile`，`Podfile.deps` 仅定义依赖分组。复制工程时在 `Podfile` 修改两个目标名。
 - SwiftUI 侧：`/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftUIBaseConfigDemo`。
 - OC 新项目：`/Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods`。
 - OC 老项目：`/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo`。
@@ -467,6 +469,8 @@ tags:
 
 ## <span id="jobs-toc-heading-48" data-jobs-toc="v2">四十七、自建 Pod 的中文架构说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+- <span id="jobsbluetooth-public-readme">JobsBluetooth 的公开文档</span>。用户于 2026-12-16 明确要求，状态 confirmed，创建与更新于 2026-12-16。仅适用于 Swift UIKit、OC 新旧工程的 `JobsBluetooth/README.md` 及其本地 Pod 同名说明。面向公众采用通用学术表述，使用中性示例，省略个人口吻、个人背景和特定雇主信息。参考对话只提取技术内容。
+
 - 来源：用户于 2026-08-31 明确确认并要求执行；状态：confirmed；创建与更新：2026-08-31。
 - 适用范围：OC 新项目 `/Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/JobsByPods` 与 Swift 项目 `/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods` 中的自建 Pod README。
 - 每个库独立增加“架构脉络与关键设计”章节，用中文说明职责分层、主要运行关系、值得关注的实现细节与边界、阅读和重建顺序。目标同时服务人类快速理解和不同能力 AI 按框架重建，不追求逐行复刻或反复试生成打磨文档。
@@ -522,6 +526,9 @@ tags:
 - <span id="xcode-pod-install-modes">2026-11-02 基础 / 完整两模式</span>：用户明确要求“简单运行 pod install，输入 YES 才走目前的复杂流程”；状态：confirmed（需求）、verified（本地隔离验证）；适用范围为上述四工程通用 Xcode 入口。PIF 可跳过的部分已由[[#ios-pod-install-pif-required-20261204|安装后必做的 PIF 恢复]]替代（superseded）。空回车运行基础模式；只有精确大写 `YES` 才走原完整流程。基础仅对子进程设置 `JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1`、`JOBS_POD_NETWORK_ADAPT=0`、`JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0`，复用 Podfile 既有 skip 判定，跳过可选报告、PIF / CodeGraph、Flutter / FVM 准备、Unity 清理解压及 SPM 门禁。四份公共源适配器新增 PURE / SKIP 时强制不启动探测，仍处理本地锁源与声明；正常终端 `pod install` 和 YES 分支保留原行为，已有显式禁用开关继续生效，YES 不替代子脚本危险确认。主入口、选源 helper 与相关 README 同步，Podfile 无需修改。60 项入口隔离用例、OC 两仓 60 条模式断言和 Swift 两仓 15 项实际方法隔离验证通过；基础跳外援但保留必要 Flutter Ruby 加载 / 工程配置。未执行真实安装、构建或网络调用，未提交推送。
 - <span id="ios-pod-install-pif-required-20261204">安装完成后必做的 Xcode PIF 恢复</span>：用户于 2026-12-04 明确要求，状态 confirmed。适用本笔记路径中的 OC 新旧、Swift UIKit、SwiftUI，覆盖项目根目录的原生 `pod install`、Finder 右键 Pod Install 与 Xcode Behaviors。回车启动安装后，`post_integrate` 在工作区写入后同步恢复 PIF，基础和完整模式均执行，无二次确认。可选任务的纯净、只读、跳过和终端状态不控制这一步。自动恢复定向核验当前用户、所选 Xcode 的 GUI 构建服务和活动信号，工作区验证失败或无法安全恢复时命令返回失败。此项只改变 `pod install`，Finder 单独的[[MacOS-Finder-扩展体系#ios-pif-unlock-20261203|PIF 解锁菜单]]仍是独立恢复入口。
 - <span id="xcode-unified-pod-update">2026-11-02 当前工程 Pod Update 对应入口</span>：用户要求在与 Pod Install 相同的位置增加对应更新脚本；状态：confirmed（需求）、verified（脚本与隔离验证）；适用范围为 OC 新旧、Swift UIKit、SwiftUI 四工程。各工程新增自包含 `ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/`，内含同名脚本与 README，与 Install 包并列且不依赖它。空回车仅 `pod update`，精确大写 `YES` 才检查 `pod --version` 并按目标 Podfile 现有 update 流程执行；其它输入、Ctrl+C、EOF 取消，确认前不写日志或运行 pod。基础复用 Install 的四个子进程开关跳过可选外援，完整保留显式环境设置和子脚本确认；不传 Pod 名，按 Podfile 约束更新全部允许依赖，锁文件可能变化。保留现有仅 install 触发 preflight 的 guard 边界，不为新入口扩大 update 的前置钩子；项目展示引用不加入构建动作。本机 Xcode 已登记唯一更新行为 `🫘当前工程 · Pod Update`，与 Install 并列；`RunScript` 使用工程相对值 `ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`。换电脑首次仍需登记用户级设置；后续新增对应 Xcode 入口应同时完成 Behaviors 的实际接入，并核验真实菜单及运行路径，不能用脚本落盘或工程展示引用代替。Update 独立日志 `jobs-xcode-pod-update.log.*`，独立一次性 handoff；四份脚本一致，60 项 Update 用例、60 项 Install 回归及四工程只读定位通过，既有 Install 脚本、选源适配器、Podfile 与锁文件保持不变。未执行真实安装、更新、构建或提交推送。
+- <span id="xcode-pods-six-ios-20261215">六个 iOS 工作区的 Pod 安装与更新联动</span>。来源为用户于 2026-12-15 明确指定，状态 confirmed，创建于 2026-12-15，更新于 2026-12-16。修复 Xcode Behaviors 的 Pod Install 或 Pod Update 时，同轮覆盖两种操作及 OC 新旧、Swift UIKit、SwiftUI、Flutter 基础工程的 `ios/`、JobsIM 的 `代码/项目代码/项目代码/iOS/`。此前仅四工程的维护范围已由本条替代（superseded）。按各工作区父目录核对 `Scripts/ScriptsByPods/` 下的相对入口和 Podfile 接入，保留各工程已有的依赖和辅助任务边界。 入口先说明模式差异，仅在等待选择时显示一次按键说明。所有需要回车的步骤都要在输入前留下可见提示，使用 `vared` 时先换行。交互式「恢复 Xcode PIF 构建会话」直接回车执行，非空输入（含空格）或 EOF 取消，原先要求输入 `YES` 的确认已替代（superseded）。保留[[#ios-pod-install-pif-required-20261204|安装后自动恢复]]、入口大写 `YES` 选择完整模式和[[CodeGraph-安装与codemap命令#ios-pod-codegraph-enter-20261123|代码地图全量重建确认]]。 用户于 2026-12-16 确认四入口联动，修改任意一处同时核对安装与更新、Xcode Behaviors、项目根目录终端、Sourcetree 的终端与应用内动作（备灾库和运行库平行维护）及 Finder 右键菜单。实际路径见运行态 `jobs-codex-config-audit/维护结对索引.md` 与 `jobs-podspec` 的 `ios-pod-entry-pairing`。成功步骤和已安装 Skills 绿色，结论按失败红、跳过黄、成功绿区分。下载等待时行尾转动竖线，克隆独占一行绿色循环点。一次执行复用已通过的 Homebrew 体检，保留各项独立操作的选择。
+- <span id="swift-brew-cleanup-confirm-20261215">Swift UIKit 的 Homebrew 清理确认</span>。用户于 2026-12-15 根据终端提示明确纠正，状态 confirmed，创建及更新于 2026-12-15。Pod Install 和 Pod Update 完整流程共用的 `Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh` 单独询问 `brew cleanup` 时，直接回车清理，输入任意字符后回车跳过，空格也算输入。旧的回车跳过规则在此处已替代（superseded）。EOF 或非交互不清理。Unity 清理按下条独立确认。
+- <span id="swift-unity-cache-confirm-20261215">Swift UIKit 的 Unity 缓存确认</span>。用户于 2026-12-15 指出可再生成的缓存无需高危强确认，状态 confirmed，创建及更新于 2026-12-15。仅限 Pod Install 和 Pod Update 完整模式下的 `.DerivedDataUnity/Build/Intermediates` 和 Unity 脚本列出的 `Library` 构建缓存。旧的精确 `YES` 删除确认已替代（superseded）。展示实际路径后直接回车清理，任意非空输入、EOF 或无终端均跳过。保留路径检查与脚本返回重选，Xcode 入口的 `YES` 完整模式选择保持不变。
 - 2026-11-02 Update 菜单接入（verified）：用户截图指出 Behaviors 中缺少 Update；原先仅提供新脚本与展示引用，尚未登记的状态已替代。本机精确新增一个 Update 事件，保留既有 New Behavior、Install 及快捷键；正常重开 Xcode 后，从真实 `Xcode → Behaviors` 菜单读回同时包含 Install / Update，并核对启用值及上述相对路径。Xcode 自定义事件有进程内缓存，外部写偏好不等于菜单已刷新；必须验证已运行实例的真实菜单。四工程相对目标均存在、可执行且相同；未触发脚本、Terminal、真实安装 / 更新或构建，未提交推送。
 - 已替代（`superseded`，2026-11-02，仅上述四工程的文件部署位置）：2026-11-01 通用源码集中在 `/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@iOS/Cocoapods/【MacOS@Xcode】🫘当前工程Pod Install.command/`，本地工程不存副本、Xcode 绑定共享库绝对路径的部署方案。保留“同一通用实现、唯一 Behavior”的目标，四工程现以本地独立包及工程相对挂载为准；未据此修改本轮范围以外工程。
 - 2026-11-01 验证边界（verified）：Xcode Behaviors 菜单与 Shortcuts 均已观察到唯一通用 Pod Install 入口，原 `New Behavior` 保留。一次真实 UI 启动意外越过原回车确认并启动真实 pod，已精准发送 SIGINT，停止在 Podfile 第 15 行 guard 的离线 preflight 依赖扫描；已核对锁文件与工作空间内容未变，唯一新增隐藏生成器已备份、校验后精确移除，旧报告保留，工作区回到本轮预期改动。确认越过原因未知，不能写成“本轮未运行 pod”。随后加固为上述 `INSTALL` 口令，最终脚本的 47 项隔离回归（含独立终端输入通道实验）已通过，原 33 项基线不作为终态。终端界面读取被工具安全规则拒绝，不据此声称终端截图或真实完整安装验收。
@@ -594,7 +601,8 @@ tags:
 ## <span id="jobs-toc-heading-59" data-jobs-toc="v2">五十八、Pod Install 的 FVM 安装来源回退 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-16 明确要求；状态：confirmed；适用范围：本笔记映射中的 OC 新旧、Swift 基础工程；创建 / 更新时间：2026-10-16。挂载到 `pod install` 的 [**fvm**](https://fvm.app) 安装逻辑须在 Homebrew 不可用或安装失败时自动回退官方安装方式，不能因 Homebrew 单一来源失败而放弃配置。
-- 当前挂载事实：Swift 基础工程的 `ScriptsByPods/配置Flutter环境.sh/配置Flutter环境.sh` 负责安装，`拉取Flutter侧三方资源.sh` 负责后续工具发现；OC 新旧工程的 Podfile、ScriptsByPods、构建阶段与共享 Scheme 均无 Flutter/FVM 安装调用，不为统一文案额外添加挂载。
+- 当前挂载事实：Swift 基础工程的 `Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】配置Flutter环境.sh` 负责安装，`【MacOS】拉取Flutter侧三方资源.sh` 负责后续工具发现；OC 新旧工程的 Podfile、ScriptsByPods、构建阶段与共享 Scheme 均无 Flutter/FVM 安装调用，不为统一文案额外添加挂载。
+- <span id="swift-flutter-stable-confirm-20261215">已有 Flutter stable 的更新确认</span>。来源为用户于 2026-12-15 在 Swift UIKit 工程的 Pod Update 终端明确纠正，状态 confirmed，创建及更新于 2026-12-15。配置脚本询问是否更新并绑定 Flutter stable 时，直接回车使用最新 stable 并设为 FVM 全局版本，输入任意字符后回车跳过，空格也算输入。仅此处替代原先回车跳过的默认值（superseded），不推广至 FVM 自身升级、`flutter pub get` 或无交互模式。
 - Swift 实现复用健康 FVM；需要安装时尝试已有健康 Homebrew 的 `brew install fvm`，退出失败或 FVM 健康复检失败后运行官方 `https://fvm.app/install.sh`。不再拉取旧 `leoafarias/fvm` tap，也不为此强制安装 Homebrew。官方安装后精确验证安装目录的二进制，并让当前进程与后续独立脚本均能发现；`FVM_INSTALL_DIR` 与 Flutter SDK 缓存目录独立，保留 Podfile 辅助任务失败仅告警的边界。根 README 和两份脚本 README 同步维护。
 - 2026-10-17 已修 Swift 换电脑生成配置检查：`Podfile` 与 `拉取Flutter侧三方资源.sh` 同时核验 module / SDK helper、Generated 与 export 的 SDK / module 真实路径，不能仅凭 `podhelper.rb` 存在而跳过。首次 `pub get` 成功仍不健康时，备份移出两份过期配置后再交给 Flutter 官方 `pub get` 生成；失败或中断恢复原配置并保留备份。不手改生成源码、不手动删除 `.ios` / Pods / 锁文件、不通过可能嵌套 Pods 安装的 `build ios --config-only` 修路径。脚本 34 项与 Podfile 检查 10 项隔离回归通过；本机健康入口实跑跳过，未执行真实依赖安装。换机排查先核对实际运行的 Podfile 是否包含 `JobsCocoaPodsSource.apply!`，迁移时同步 Podfile 与完整相关脚本包。
 
@@ -668,7 +676,8 @@ tags:
 ## <span id="jobs-toc-heading-64" data-jobs-toc="v2">六十三、四工程挂载脚本的交互完整性 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-24 发现 OC 的 `pod install` 挂载脚本交互减少，明确要求覆盖 OC 新旧、Swift UIKit 与 SwiftUI 工程整改；状态：confirmed（范围与交互要求）；创建 / 更新：2026-10-24。四工程绝对路径见本笔记第一节。
-- 维护安装辅助脚本时必须逐项保护既有功能和用户选择，不能因为 Hook 标记、自动识别目录、默认离线或后台调度而静默绕过确认、安装 / 升级选择及危险操作授权。终端保留真实键盘输入；无 TTY、输入结束及取消不得默认为授权。自动化只读 / 跳过应明确可选，辅助任务失败必须如实显示，保留原 CocoaPods 安装结果。
+- 维护安装辅助脚本时必须逐项保护既有功能和用户选择，不能因为 Hook 标记、自动识别目录、默认离线或后台调度而静默绕过确认、安装 / 升级选择及危险操作授权。终端保留真实键盘输入；无 TTY、输入结束及取消不得默认为授权。自动化只读 / 跳过应明确可选，辅助任务失败必须如实显示，保留原 CocoaPods 安装结果。其中缺失 `dot` 仍需二次确认的旧约定已由[[#^ios-report-dot|报告脚本自动补齐 dot]]替代（superseded）。
+- **报告脚本自动补齐 `dot`**。用户于 2026-12-17 以 Swift UIKit 安装日志明确要求修改脚本，找不到 `dot` 就安装。状态 confirmed，创建及更新于 2026-12-17。适用于本节 Swift UIKit 与新旧 OC 的同源依赖报告。回车确认生成报告后，在线且 Homebrew 可用时自动补齐 Graphviz，已装未链接优先恢复链接，损坏时定向修复，以实际渲染 PNG 复检。可选升级仍单独确认，跳过升级不跳过补缺。离线只复用，纯净、只读、取消、无终端或跳过均不安装。 ^ios-report-dot
 - 按各工程真实集成维护：Swift UIKit 的 Flutter / FVM、SPM 和 Unity 功能继续保留；SwiftUI 原无这些挂载，不凭目录或其它工程清单擅自新增。自动定位已知工程路径可以保留，不为恢复确认强迫重复拖入目录。
 - <span id="ios-homebrew-maintenance-network">Homebrew 维护网络</span>：来源为用户于 2026-11-03 要求规避依赖报告中 `brew update` 的 GitHub SSL 超时，并明确覆盖 OC 新旧与 Swift；状态 confirmed（范围）、verified（实现与隔离验证）；创建 / 更新：2026-11-03。OC 新旧、Swift UIKit 的依赖报告及四工程的 CodeGraph 初始化共七个实际入口内嵌独立网络函数，不依赖工程外环境库；SwiftUI 原无依赖报告，不新增该钩子。确认维护后才预检：保留显式代理（包括空值）及完整 Git URL 对应的路径代理，否则短时探测动态系统代理，失败回原链路，全失败不执行维护。只向当前命令及子进程注入，不改全局；系统复杂旁路按本次来源检查，不将短预检当作所有下载成功保证。安装器单独检查真实首请求来源，安装后重新按实际 Brew 源选路；真实业务只运行一次并保留失败码。报告分别说明 Homebrew 维护失败与已有 `dot` 仍可生成 PNG，离线保护按实际模式显示维护边界。配套 README 与网络回归随各工程独立保存；该轮未执行真实安装、全局升级或 App 构建。
 - 用户同日明确补充 SwiftUI 真机 Run 构建后须在工程根目录创建 `build/真机.ipa`。沿用本笔记第四十九节的签名和唯一产物规则，主 App 的 `Save Build IPA` 必须位于资源复制等阶段之后；这属于主 App 构建阶段，不冒充整个 Scheme 或 App 运行结束回调。隔离脚本与工程配置检查不能替代真实真机 Run 验收。

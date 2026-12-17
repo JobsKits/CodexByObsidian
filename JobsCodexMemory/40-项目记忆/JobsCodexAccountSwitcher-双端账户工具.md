@@ -2,9 +2,9 @@
 type: project-memory
 status: active
 scope: JobsCodexAccountSwitcher
-source: 用户于 2026-10-02 至 2026-11-19 明确要求
+source: 用户于 2026-10-02 至 2026-12-15 明确要求
 created: 2026-10-02
-updated: 2026-11-19
+updated: 2026-12-15
 tags:
   - python
   - codex-account-switcher
@@ -24,6 +24,7 @@ tags:
 - [二、Token 用量与对话归属](#jobs-toc-heading-3)
 - [三、双平台主分支映射](#repository-branches)
 - [四、账户窗口交互](#account-switcher-interaction-20261119)
+- [五、应用显示名与使用说明](#account-switcher-display-20261215)
 
 </details>
 <!-- jobs-toc:end -->
@@ -67,7 +68,13 @@ tags:
 
 - 来源为用户于 2026-11-19 对账户切换工具的修复要求，状态 confirmed，创建及更新日期为 2026-11-19。适用工程 `/Users/jobs/Documents/Github/JobsGenesis/JobsPythonTools.py/JobsCodexAccountSwitcher.py`。
 - 打开或解锁账户库后须给出可见反馈。添加账户期间中断浏览器授权后应能结束本轮并继续操作。删除本地保存仅在选中账户时可用。
-- 主题与语言切换位于面板右上角。MacOS 中文面板标题为“Codex账户切换工具”，系统标题栏移除“Jobs · Codex 账户切换器”。
+- 主题与语言切换位于面板右上角。MacOS 系统标题栏移除“Jobs · Codex 账户切换器”。旧面板标题“Codex账户切换工具”已由[[#account-switcher-display-20261215|新显示名]]替代（superseded）。
 - 保留双击切换并重启及既有账户右键操作，新增“启动 Codex”。自动重启后应延续从桌面图标启动时的应用语言偏好。成品与实机验证记录在本工程的 `项目相关报告/Codex账户切换工具资产盘点.md`。
+
+## 五、<span id="account-switcher-display-20261215">应用显示名与使用说明</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 来源为用户 2026-12-15 的截图要求及液态玻璃反馈，状态 confirmed，创建和更新于 2026-12-15。限本账户切换工程。
+- 中文显示名为“ChatGPT（原CodeX）账户切换工具”。标题后放蓝底白色问号，悬停显示小号、弱化颜色的原自述与仅限 Google 账户网页登录的适用范围，移开收起。该说明不改变原授权流程。
+- 确认框的「否」「是」底色须不同。液态玻璃随系统明暗变化，在浅色环境也应能清楚区别于白天主题。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

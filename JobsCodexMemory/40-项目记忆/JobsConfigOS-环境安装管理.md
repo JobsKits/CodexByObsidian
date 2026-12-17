@@ -5,7 +5,7 @@ scope: cross-platform-environment-management
 repository: /Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS
 source: 2026-11-16 用户要求将 REA 加入新系统默认环境，并为新系统配置与 JobsMacEnvVarConfigs 增加可多选的安装／卸载面板及终端卸载入口
 created: 2026-11-16
-updated: 2026-12-11
+updated: 2026-12-16
 tags:
   - codex-memory
   - project
@@ -63,7 +63,10 @@ tags:
 - <span id="list-feature-toolchain-20261205">list 功能按实际操作自愈工具链</span>。来源为 2026-12-05 用户基于内网穿透缺少 ngrok 的反馈，状态 confirmed，创建及更新于 2026-12-05。适用 JobsMacEnvVarConfigs 的全部 list 菜单入口。用户确认执行后，在当前功能中体检所需工具，复用健康候选，自动补齐可安装缺项并复检后续行。查看、停止、取消与纯文字清单不引入无关工具安装。首次第三方账号授权与系统权限仍由本人按当前入口完成。通用依赖原则沿用 [[30-工作流决策/工作流决策#dependency-self-healing|必要依赖自动补齐]]。
 - <span id="terminal-install-fzf-health-20261202">快捷安装须准备可运行的 fzf</span>。用户于 2026-12-02 发现另一台 Mac 同步后 `list` 缺少 fzf，确认同步前必须补齐并验证实际筛选。用户于 2026-12-10 明确跳过 Homebrew 全局更新时应复用健康 fzf，替代原「已有时定向升级」规则（superseded）。当前只在缺失或不可用时安装或修复并复检。适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的根环境同步，状态 confirmed。缺失 JDK 仍独立选择，已选择安装的 JDK 须复检主版本和可运行性。`list --plain` 只读取文字清单。
 - <span id="terminal-install-intro-20261211">根环境安装器的内置自述</span>。用户于 2026-12-11 根据运行截图确认，创建及更新于 2026-12-11，状态 confirmed。适用 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的根环境安装入口。内置自述的章节仅保留「一、同步位置」和「二、流程」，同步位置说明原生 Shell 同步 `scripts/`，同步后的脚本可独立运行，也可通过 `list` 搜索并运行。流程使用「Homebrew健康体检」。
-- <span id="paired-update-20261129">Finder 与终端 update 同轮维护</span>。用户于 2026-11-29 明确要求，状态 confirmed，适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension/【MacOS】JobsEnvironmentUpdater` 的 Finder 更新和本仓 `scripts/【MacOS】update.command` 的终端入口。任一侧改动同轮对账和同步共同行为，独立维护入口所需的宿主与寻址。终端中升级成功的完成行绿色加粗，文件日志保留纯文本。执行规则归 `jobs-macos-shell/系统右键菜单双端与独立安装规范.md#environment-update-exception`。
+- <span id="update-download-progress-20261214">脚本下载进度单行刷新</span>（2026-12-14 创建／更新，用户明确要求，confirmed）。下载量和可信百分比在终端原位刷新，行尾持续旋转，增量不逐行打印。无可信总量时只报可观察数据。警告、错误和最终结果单独保留，识别下载失败与已停用项目。此规则写入 `jobs-macos-shell`，适用于 Mac 终端、Finder 以及[[40-项目记忆/MacOS-Finder-扩展体系#extension-folder-labels-20261214|Windows 桌面右键 update]]，各平台维护自己的工具链。
+
+- <span id="paired-update-20261129">Finder 与终端 update 同轮维护</span>。用户于 2026-11-29 明确要求，状态 confirmed，适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension/【MacOS】更新开发环境（update）` 的 Finder 更新和本仓 `scripts/【MacOS】update.command` 的终端入口。任一侧改动同轮对账和同步共同行为，独立维护入口所需的宿主与寻址。终端中升级成功的完成行绿色加粗，文件日志保留纯文本。执行规则归 `jobs-macos-shell/系统右键菜单双端与独立安装规范.md#environment-update-exception`。
+  - <span id="update-system-wait-20261216">macOS 系统更新保留自动安装与等待保护</span>。用户于 2026-12-16 明确选择（confirmed）。终端与 Finder 的 `update` 保留 `softwareupdate --install --all`，继续自动安装全部可用系统更新。等待必须有上限，避免系统更新长时间阻塞后续开发工具。限时数值由脚本维护。
   - <span id="update-pub-cache-feedback-20261130">Dart pub 缓存修复的下载反馈</span>。用户于 2026-11-30 要求下载期间有终端反馈，状态 confirmed。两套 `update` 在缓存修复开始时说明可能下载和解压，执行期间定时显示实际用时并转发可用的 Dart 输出。提示同步写入纯文本日志，完成或取消后停止。验证状态见 OS@Extension 右键菜单资产盘点。
   - <span id="update-pub-cache-opt-in-20261201">Pub 缓存默认保留</span>。用户于 2026-12-01 重申两个入口结对，并为节省重复下载的带宽确认按键约定（confirmed）。直接回车保留缓存并继续更新，任意字符加回车先执行现有的 Pub 缓存修复，再更新。先前每次自动修复的行为已替代（superseded）。选择修复后沿用原下载反馈，规则归 `jobs-macos-shell/系统右键菜单双端与独立安装规范.md#environment-update-pub-cache`。
 - <span id="android-sdk-highest-stable-20261128">Android SDK 升级选最高正式平台</span>。用户于 2026-11-28 标注正式 SDK 37.2 并明确要求将平台升级到最高级别，状态 confirmed，创建及更新 2026-11-28。适用 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的 `scripts/【MacOS】update.command`。环境升级从稳定目录按数字比较主、次版本，安装当前最高正式平台；多个 SDK 版本由 Android SDK 管理器并存，各 App 通过 Gradle 分别固定其编译 SDK。
@@ -143,6 +146,8 @@ tags:
 
 - 来源为 2026-11-25 用户明确要求下载中止后删除未完成文件，并在自述写明停止方式。状态 confirmed，创建及更新于 2026-11-25，适用于 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的终端 `download`。
 - 下载中按 `Ctrl+C`，清理本轮未完成的媒体及分片，保留已有文件和同轮已完成项目。`auto` 收到取消后结束，普通失败可按现有配置兜底。脚本、自述与本机和 App 随包验证见该仓 `项目相关报告/环境安装管理资产盘点.md`。
+
+- <span id="download-web-video-20261214">网页视频下载与归档</span>（用户于 2026-12-14 明确要求，状态 confirmed，创建及更新于 2026-12-14）。适用同一环境仓的 `scripts/【MacOS】download.command/` 与其中的 WindowsOS 独立命令包。两端 `download` 均应接受网页本身的地址，查找播放器中未明示的视频，包含页面动态载入的媒体。用户已在原网页登录时，优先复用浏览器已授权的现有标签页，保留登录和播放状态，避免另开无痕或临时窗口要求重复登录。默认单个视频直接保存，同页多个视频放进同一文件夹并各自保留。交互下载首次输入 `download URL`，每轮结束后询问是否继续，允许直接粘贴下一条网址，无须再次输入命令。用户于 2026-12-14 明确纠正网址输入规则，首次和后续均将空回车、纯空白及无效地址视为不合法，反复询问直到输入有效网址。用户主动退出用 `Ctrl+C` 或关闭终端。首屏脚本自述仍按回车确认。沿用上面的中断清理约定。
 
 ## 十四、<span id="tunnel-terminal-lifetime-20261126">终端内网穿透的编号与生命周期</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
