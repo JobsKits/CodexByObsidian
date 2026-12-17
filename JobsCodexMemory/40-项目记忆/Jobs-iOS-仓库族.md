@@ -3,6 +3,8 @@ type: project-memory
 status: active
 scope: jobs-ios-repos
 repositories:
+  - /Users/jobs/Library/Developer/Xcode/UserData/CodeSnippets
+  - /Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🍎JobsCodeSnippets
   - /Users/jobs/Documents/GitHub/JobsProds/JobsIM
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo
   - /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftUIBaseConfigDemo
@@ -88,17 +90,18 @@ tags:
 - [五十、语言学习 Demo 分类与迁移顺序](#jobs-toc-heading-51)
 - [五十一、安装与构建挂载脚本的 README 归属](#jobs-toc-heading-52)
 - [五十二、OC 新旧工程的 Git 仓库关系](#jobs-toc-heading-53)
-- [五十三、四端 Debug 调试面板](#jobs-toc-heading-54)
-- [五十四、OC / Swift 自建 Pods 所有权与演进目标](#jobs-toc-heading-55)
-- [五十五、ScriptsByDevTools 的 command 包结构](#jobs-toc-heading-56)
-- [五十六、OC 新工程的 GitHub 完整历史与 Gitee 零点快照](#jobs-toc-heading-57)
-- [五十七、马赛克实验室 App 与后续双语言 Pod 规划](#jobs-toc-heading-58)
-- [五十八、Pod Install 的 FVM 安装来源回退](#jobs-toc-heading-59)
-- [五十九、Swift 与 OC 空壳清理](#jobs-toc-heading-60)
-- [六十、CocoaPods 公共源网络测试模块](#jobs-toc-heading-61)
-- [六十一、GitHub Actions 模拟器验收边界](#jobs-toc-heading-62)
+  - [52.1、CodeSnippets 双副本分工与推送方向](#jobs-toc-heading-54)
+- [五十三、四端 Debug 调试面板](#jobs-toc-heading-55)
+- [五十四、OC / Swift 自建 Pods 所有权与演进目标](#jobs-toc-heading-56)
+- [五十五、ScriptsByDevTools 的 command 包结构](#jobs-toc-heading-57)
+- [五十六、OC 新工程的 GitHub 完整历史与 Gitee 零点快照](#jobs-toc-heading-58)
+- [五十七、马赛克实验室 App 与后续双语言 Pod 规划](#jobs-toc-heading-59)
+- [五十八、Pod Install 的 FVM 安装来源回退](#jobs-toc-heading-60)
+- [五十九、Swift 与 OC 空壳清理](#jobs-toc-heading-61)
+- [六十、CocoaPods 公共源网络测试模块](#jobs-toc-heading-62)
+- [六十一、GitHub Actions 模拟器验收边界](#jobs-toc-heading-63)
 - [六十二、三工程微应用教学 Demo](#microapp-learning-demos)
-- [六十三、四工程挂载脚本的交互完整性](#jobs-toc-heading-64)
+- [六十三、四工程挂载脚本的交互完整性](#jobs-toc-heading-65)
 - [六十四、三工程设备越狱风险检测](#device-guard-integration)
   - [64.1、当前启动接入与预留接口](#device-guard-launch-gate)
 - [六十五、四工程测试文件的展示与用途说明](#ios-test-visibility-and-purpose)
@@ -540,9 +543,17 @@ tags:
 
 - 来源：用户于 2026-10-02 明确确认，2026-10-16 再次确认现行路径与分支职责，并经只读 Git 核验；状态：已确认；更新：2026-10-16。
 - `/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo` 使用 `main`，功能集成主工程；`/Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods` 使用 `byPods`，功能下沉本地 Pod。两处是独立 Git 元数据的本地仓库，在 GitHub / Gitee 各平台内共用同一远端仓库地址，以 `main` / `byPods` 区分形态，不拆成两个远端仓库；旧 `/Github/1/` 路径已替代（`superseded`）。职责映射不表示两平台当前提交已一致，不能据此自动推送或重建远端分支。
-- Xcode 运行态 `/Users/jobs/Library/Developer/Xcode/UserData/CodeSnippets` 也在码云同步范围内；与配置子仓 `JobsCodeSnippets` 按仓库身份去重，保持两处本地副本可同步同一远程。
+- 2026-10-02 确认两份 CodeSnippets 副本共用同一远端。旧约定中的同步方向于 2026-12-17 更新（superseded），以[[#52.1、CodeSnippets 双副本分工与推送方向|当前分工]]为准。
 
-## <span id="jobs-toc-heading-54" data-jobs-toc="v2">五十三、四端 Debug 调试面板 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-54" data-jobs-toc="v2">52.1、CodeSnippets 双副本分工与推送方向</span><!-- jobs-toc:heading-end -->
+
+- 用户于 2026-12-17 明确确认以下规则（confirmed，创建与更新均为 2026-12-17），仅适用于下列两份 CodeSnippets 副本。
+- 以 Xcode 运行态 `/Users/jobs/Library/Developer/Xcode/UserData/CodeSnippets` 中的 `.codesnippet` 为基准。配置子仓 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🍎JobsCodeSnippets` 提供根 `README.md`，复制到运行态。
+- 配置子仓拉取后，由其 `【MacOS】💉双击安装JobsCodeSnippets.command` 从该本地副本向运行态注入代码片段、根 `README.md` 和 Git 仓库内容。两处保留独立的 Git 元数据，运行态可独立使用。
+- 用户同日补充确认，本次所有改造（含安装器）仅在运行态完成。配置子仓保持原样，不向其回写片段或其他文件。由用户从运行态推送后，再从配置子仓拉取。此要求取代本次直接回写配置子仓和就地改造其安装器的原计划。
+- 后续与远端同步时，配置子仓只拉取，推送只从 Xcode 运行态发起，避免两处同时推送。此分工不自动授权提交或推送。
+
+## <span id="jobs-toc-heading-55" data-jobs-toc="v2">五十三、四端 Debug 调试面板 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-05 明确要求并追加 SwiftUI 工程；状态：confirmed；创建 / 更新时间：2026-10-05；适用范围：本笔记仓库映射中的 OC 新工程、OC 老工程、Swift 工程和 `/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftUIBaseConfigDemo`。
 - `JobsDebugPanel` 在 OC 新工程与 Swift 工程下沉为本地 Pod；OC 老工程将同一源码、资源和 Demo 直接集成于主工程，保持同一功能标准。
@@ -556,21 +567,21 @@ tags:
 
 - <span id="debug-panel-shake-entry">2026-10-28 三工程摇动入口决策</span>：来源为用户本次截图与明确要求；状态：confirmed；创建 / 更新时间：2026-10-28；适用范围仅为本笔记映射中的 Swift UIKit、OC 新工程和 OC 老工程。黄色虫子悬浮入口启动默认隐藏，摇动手机后显示；保留长按隐藏，隐藏时不弹出 deinit / dealloc 提示，再次摇动可恢复，重复摇动复用已有浮层，重新启动仍等待摇动。环境选择继续持久化，普通页面的销毁提示开关不因隐藏入口而改变。本条替代上述三工程的“启动自动出现、长按隐藏至重启”旧交互；历史 SwiftUI 与啄木鸟维护范围没有在本次变更中同步，不据此记为已改或已验收。
 
-## <span id="jobs-toc-heading-55" data-jobs-toc="v2">五十四、OC / Swift 自建 Pods 所有权与演进目标 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-56" data-jobs-toc="v2">五十四、OC / Swift 自建 Pods 所有权与演进目标 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-05 分别在 OC、Swift 自建 Pods 审阅任务中明确确认；状态：confirmed；创建 / 更新时间：2026-10-05。
 - 适用工程：OC 新工程 `/Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods` 的 `JobsByPods/` 下除 `ManualByOCPods@Pods/` 外，以及 Swift 工程 `/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo` 的 `JobsByPods/` 下除 `ManualBySwiftPods@Pods/` 外的一级 Pod，均为 Jobs 自建维护；目录中的第三方依赖本体、供应商和生成代码仍按全局边界排除。
 - 长期演进目标：程序向更强健、更稳定的方向发展；评估升级空间时以当前自维护实现与可验证行为为依据，区分必要修复、值得安排的加固和按需扩展，不因既往 AI 打磨记录推断实现已无缺陷。
 - 初始两次任务均授权为审阅，并在各工程根目录与 README.md 平行交付报告。用户于 2026-10-05 随后分别在 OC、Swift 两轮任务中明确授权全部自建 Pod 升级，要求同步每个 Pod README，按每个 Pod 小工程先编译，再编译完整大工程；只有大工程编译成功才算成功。该授权适用于这两轮已明确要求的升级，不外推为任意未来审阅均获批量修改授权；审阅推断、一次性问题清单和未完成验证不写成永久通过结论。
 
-## <span id="jobs-toc-heading-56" data-jobs-toc="v2">五十五、ScriptsByDevTools 的 command 包结构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-57" data-jobs-toc="v2">五十五、ScriptsByDevTools 的 command 包结构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-05 明确要求将 OC 新旧、Swift 基础工程、啄木鸟原生 iOS 与语言学习原生 iOS 的 `ScriptsByDevTools` 下 `.sh` 整理为 `.command + README.md`，并放入与完整 `.command` 文件名一致的目录；状态：confirmed；创建 / 更新：2026-10-05。
 - 适用工程：`/Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods`、`/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo`、`/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo`、`/Users/jobs/Documents/Github/啄木鸟维修平台/iOS`、`/Users/jobs/Documents/Github/语言学习/原生iOS版本`。
 - 五工程现行 IPA 入口均为 `ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command`，同目录配套 `README.md`；主工程输入 / 调用、各根 README 和语言学习初始工程生成器同步此路径。该规则限定用户点名的 `ScriptsByDevTools`，不扩张迁移 `ScriptsByPods`、供应商或生成脚本。
 - 保留主 App 最后构建阶段和原 IPA 留存业务：明确识别 `XCODE_VERSION_ACTUAL` 与 `TARGET_BUILD_DIR` 后自动执行；终端入口先展示自述，回车后输入 `YES` 授权清理，取消或无法读取确认时直接退出，确认前不初始化日志。脚本共享同一内容，语法、引用、结构与临时夹具验证通过；未为目录迁移执行真实工程构建、安装或真机签名验收。
 
-## <span id="jobs-toc-heading-57" data-jobs-toc="v2">五十六、OC 新工程的 GitHub 完整历史与 Gitee 零点快照 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-58" data-jobs-toc="v2">五十六、OC 新工程的 GitHub 完整历史与 Gitee 零点快照 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-07 明确要求同一工程文件夹中 GitHub 全跟踪，Gitee 以当前状态为零点；远端旧记录清理由用户处理，真实提交与推送由用户执行。状态：confirmed；创建 / 更新：2026-10-07；适用范围仅为 `/Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods`。
 - 2026-10-16 用户要求只读提炼原因并写入 Git Skill，不改当前代码；状态：confirmed。现有快照 README 记载旧历史与容量问题、Gitee 服务端 `Repo size ... exceeds quota` 拒绝，因此保留 GitHub 完整历史、Gitee 使用独立零点。未确认旧对象精确体积或当前平台配额，不作量化归因。
@@ -585,7 +596,7 @@ tags:
 - 2026-10-16 严格分支管理确认：旧工程工作分支 `main`，新工程工作分支 `byPods`；仅新工程允许现有发布分支 `Gitee@snapshot` 例外，不是额外开发分支。它复用已提交文件树、保留独立快照父链，远端目标仍是 `byPods`；不得套用通用 Gitee 目标 `gitee` 命名，也不新建同名远端分支或其它辅助本地分支。既有其它分支只读核验并报告，不擅自删除、改名或重写。规则归 `/Users/jobs/.agents/skills/jobs-git-repository/SKILL.md` 的“OC 双工作目录与 Gitee 独立快照例外”专节。
 - 清空前同一 Gitee 远端还承载 OC 老工程的 `main`，不得由 Codex 默认列入清理范围。同日用户明确选择网页清空整个 Gitee 代码库并自行执行（2026-10-07，confirmed），该范围包含旧 `main`；重建时只推独立快照到 `byPods`，不自动把 GitHub 的 `main` 回推 Gitee。只读核对已确认 GitHub 的 `main` 与清空前 Gitee 的 `main` 提交相同，GitHub 原历史继续保留。操作已执行不等于服务端已成功恢复为空库，仍须核验实际结果。零点只切断以前历史，后续图像版本仍会累积容量。
 
-## <span id="jobs-toc-heading-58" data-jobs-toc="v2">五十七、马赛克实验室 App 与后续双语言 Pod 规划 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-59" data-jobs-toc="v2">五十七、马赛克实验室 App 与后续双语言 Pod 规划 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-12 技术讨论、问答与实现请求明确确认；状态：confirmed（需求与范围）；创建 / 更新时间：2026-10-12。当前工程路径：`/Users/jobs/Desktop/JobsMosaicLab`，入口 `JobsMosaicLab.xcworkspace`。
 - 早先“必须恢复真实原始内容”的保证口径已被同日甲方新需求更新（superseded）：只有单张已打码静态图，尽力重建、质量不保证、免费且不调用云端 AI 接口；用户明确允许本地开源模型，并确认不要求推理引擎开源，允许本地 Core ML。“无限逼近完美”保留为优化愿望，不写成已验收恢复率。
@@ -598,7 +609,7 @@ tags:
 - 2026-10-13 根据用户主题与字号截图修正桌面 App：先配置 `MosaicTheme.json`，以窗口有效外观同步已有 JobsThemeCenter；导航用原生 BarButtonItem，列表高亮背景与前景成对更新。UIButton 颜色 transformer 必须保留 Jobs 字体 transformer，不能覆盖后退回系统大字号；操作标题13 pt、单行、紧凑内边距及等宽主按钮。分段禁用标题使用同层文字避开系统淡化；小屏画布按可用视口预留工具空间，底部取消完整可见的坐标断言通过。原始基础工程与73份复用源码均未修改。
 - 该整改已通过明暗 / 跟随系统真实入口切换、既有页面反复切换、iPhone 13 mini 最大系统字体下六个操作标题单行断言，以及完整相册往返 / 四方法回归。实际截图对比证据在桌面工程 `Tests/Validation/ThemeRuntimeContrast.json`；修复后的实体设备需重新Run验收，不将模拟器结果表述成真机验证。来源：同一用户任务，状态：verified（本地构建与模拟器验证）。
 
-## <span id="jobs-toc-heading-59" data-jobs-toc="v2">五十八、Pod Install 的 FVM 安装来源回退 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-60" data-jobs-toc="v2">五十八、Pod Install 的 FVM 安装来源回退 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-16 明确要求；状态：confirmed；适用范围：本笔记映射中的 OC 新旧、Swift 基础工程；创建 / 更新时间：2026-10-16。挂载到 `pod install` 的 [**fvm**](https://fvm.app) 安装逻辑须在 Homebrew 不可用或安装失败时自动回退官方安装方式，不能因 Homebrew 单一来源失败而放弃配置。
 - 当前挂载事实：Swift 基础工程的 `Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】配置Flutter环境.sh` 负责安装，`【MacOS】拉取Flutter侧三方资源.sh` 负责后续工具发现；OC 新旧工程的 Podfile、ScriptsByPods、构建阶段与共享 Scheme 均无 Flutter/FVM 安装调用，不为统一文案额外添加挂载。
@@ -606,7 +617,7 @@ tags:
 - Swift 实现复用健康 FVM；需要安装时尝试已有健康 Homebrew 的 `brew install fvm`，退出失败或 FVM 健康复检失败后运行官方 `https://fvm.app/install.sh`。不再拉取旧 `leoafarias/fvm` tap，也不为此强制安装 Homebrew。官方安装后精确验证安装目录的二进制，并让当前进程与后续独立脚本均能发现；`FVM_INSTALL_DIR` 与 Flutter SDK 缓存目录独立，保留 Podfile 辅助任务失败仅告警的边界。根 README 和两份脚本 README 同步维护。
 - 2026-10-17 已修 Swift 换电脑生成配置检查：`Podfile` 与 `拉取Flutter侧三方资源.sh` 同时核验 module / SDK helper、Generated 与 export 的 SDK / module 真实路径，不能仅凭 `podhelper.rb` 存在而跳过。首次 `pub get` 成功仍不健康时，备份移出两份过期配置后再交给 Flutter 官方 `pub get` 生成；失败或中断恢复原配置并保留备份。不手改生成源码、不手动删除 `.ios` / Pods / 锁文件、不通过可能嵌套 Pods 安装的 `build ios --config-only` 修路径。脚本 34 项与 Podfile 检查 10 项隔离回归通过；本机健康入口实跑跳过，未执行真实依赖安装。换机排查先核对实际运行的 Podfile 是否包含 `JobsCocoaPodsSource.apply!`，迁移时同步 Podfile 与完整相关脚本包。
 
-## <span id="jobs-toc-heading-60" data-jobs-toc="v2">五十九、Swift 与 OC 空壳清理 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-61" data-jobs-toc="v2">五十九、Swift 与 OC 空壳清理 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-16 确认清理 Swift 工程中未使用的 JobsOCDSL，并要求排查 OC 新工程与 Swift 的其它空壳；状态：confirmed（清理范围）、verified（源码与集成检查）；创建 / 更新时间：2026-10-16。
 - Swift 基础工程 `/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo` 的 `JobsByPods/JobsOCDSL@Pods` 是没有分类实现且未接入宿主的兼容入口，已删除；独立消费者验证特判、当前 README / SwiftDoc 和依赖报告同步清理。Swift 链式能力继续来自 JobsSwiftDSL，不能因 OC 同名模块存在而把空兼容层重新当作已交付能力。
@@ -614,7 +625,7 @@ tags:
 - 后续清理撤销 Swift 伪 setter、未实现至今选项、倒计时 Date no-op、旧 Timer 子规格及空文件/目录；OC 新工程撤销未完成 VPN，OC 新旧自维护侧同步撤销空动画附件与虚假发布链路。JobsPostVC 保留为图文草稿编辑，不把发布按钮无反应当成已交付网络能力。旧工程手工第三方 VPN 源码仍按维护边界保留，自维护公开头不再导出。
 - 当前清理清单与验证边界记录在 Swift 工程根 `OC新工程与Swift空壳排查报告.md`；历史验收 JSON 保留，不替代本轮验证。该删除确认只针对已排查清单，不扩张为任意模块或手工第三方源码的删除授权。
 
-## <span id="jobs-toc-heading-61" data-jobs-toc="v2">六十、CocoaPods 公共源网络测试模块 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-62" data-jobs-toc="v2">六十、CocoaPods 公共源网络测试模块 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-16 明确要求；状态：confirmed；适用范围：所有 Jobs 自维护、使用 CocoaPods 的工程与安装 / 更新入口（2026-10-17 扩大范围）；创建：2026-10-16，更新：2026-10-18。公共 Specs 源必须根据当前网络测试结果选择，不能只固定优先级或仅测试无关网站。该能力独立封装，和其它安装脚本统一放在各工程 `ScriptsByPods/`，不散落至业务目录；三处实现与说明同步维护。
 - 独立包为 `ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/`，同包保存 zsh 主脚本、Ruby 适配器、README 与隔离验证。Podfile 在声明 `source` 前同步调用；不是 `pre_install` / `post_install`，也不混入异步强制离线的报告与索引任务。每次真实 `pod install` / `pod update` 测试两源的同一锁定 podspec，Git 额外测试仓库协议，再根据有效响应与耗时选择；查询命令不联网。
@@ -635,7 +646,7 @@ tags:
 
   - 2026-11-13 收尾重试（用户明确要求 confirmed／限定验证 scoped-verified；创建／更新：2026-11-13）：升级汇总后，失败和部分执行组进入有序重试清单，终端直接回车执行一轮，仍未完成再次询问；任意非空输入（含空格）、EOF 或中断停止。`-t` 的逐项自动执行保留，但交互终端也提供收尾选择；后台无终端不等待、不自动循环。完成组和纯跳过组不重跑，组内允许重新检查维护；失败索引缓存清除、成功缓存及已升级 CocoaPods 标记保留，网络策略重新准备。最终统计替换旧失败／跳过／健康告警，原选择数量不累加，历史尝试保留日志。源码／README／结果测试已备份后同步至 `.JobsMacEnv/Scripts/update.command/` 并逐字节核验；四个 SDK 模块存在，原有业务版本保留。本轮五组隔离 101 项、运行副本结果 33 项、真实 PTY 多轮恢复／空格取消／EOF／17 项全流程替身均通过，未执行真实工具升级。此约定仅补充 update 收尾，不扩大到其它脚本或改动管理员／全局代理边界。
 
-## <span id="jobs-toc-heading-62" data-jobs-toc="v2">六十一、GitHub Actions 模拟器验收边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-63" data-jobs-toc="v2">六十一、GitHub Actions 模拟器验收边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 2026-10-26 Swift CI 的 Flutter 准备须在独立步骤直接调用现有环境配置与资源准备脚本，显式设置 `JOBS_FLUTTER_AUTO_SETUP=1`；Podfile 无 TTY 时仍跳过辅助写任务，不能依赖该标记绕过外层交互保护。资源准备只允许“无 TTY + 精确 1”自动执行，TTY 回车确认及 `check-only` / `skip` 优先级保留。第一次真实 `pub get` 可能因生成文件时间戳而保留旧绝对路径；沿用两份配置备份、移出后再次官方生成及失败恢复流程，不手改生成源码。CI 由 `podfile_readiness.rb --verify-project` 硬检查当前 SDK / module 路径、registrant podspec 及 iOS engine，准备失败不进入安装；安装步骤单独固定 `JOBS_SPECS_SOURCE=cdn`，本机交互默认自动选源不变。来源：用户此次要求修复并授权 GitHub 推送、真实临时目录迁移与 [run 40280564217](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/actions/runs/40280564217)；状态：verified；创建 / 更新：2026-10-26。修复提交 `36b83b9855c00a0f13277b2670c2c31fa5c3c1de` 的完整工作流已成功，涵盖 64 个自有 Pod、主 App / 测试包、27 项宿主测试零失败与上传。实际下载产物为 167,153,753 字节，完整 SHA256 与 GitHub digest 一致；内外 ZIP 完整性、唯一主 App 身份、预期 Bundle ID、arm64 / IOSSIMULATOR、SDK 27.1、Debug 动态库与主资源均已核验。不扩展为真机或人工功能验收。
 
@@ -673,7 +684,7 @@ tags:
 - 2026-10-19 最终验证范围：三工程 Debug、arm64、iOS Simulator 的完整主工程构建均为 `BUILD SUCCEEDED`，本机证据分别为 `/tmp/jobs-micro-swift-verified.log`、`/tmp/jobs-micro-oc-new-verified.log`、`/tmp/jobs-micro-oc-old-verified.log`；15 个 Demo 页面均启动成功。三工程均通过 Bridge 允许 / 拒绝、沙箱读写 / 越界、多账户数据隔离、mPaaS 打开路由及 Native 离线包状态检测的实际交互测试。
 - 六组微应用 / PWA 页面通过实际按钮切换主题与截图复验，已修正 Swift 按钮配置背景未跟随主题及 OC 网页主题问题。两套 PWA Web 资源均在 [**Chrome**](https://www.google.com/chrome/) localhost 完成“在线注册 SW → 停止 HTTP 服务 → 普通重载并继续交互”验证；此结果只证明 Web 资源的真实 SW 离线行为，不表示 `WKWebView` 的 `file://` 模式运行了 SW。Release 构建和签名真机运行仍未验证；结论仅适用于本轮已列环境、页面与操作，不外推为全平台或所有功能保证，也不把此前 CI 成功提交的结论套用到当前未提交改动。
 
-## <span id="jobs-toc-heading-64" data-jobs-toc="v2">六十三、四工程挂载脚本的交互完整性 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-65" data-jobs-toc="v2">六十三、四工程挂载脚本的交互完整性 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 来源：用户于 2026-10-24 发现 OC 的 `pod install` 挂载脚本交互减少，明确要求覆盖 OC 新旧、Swift UIKit 与 SwiftUI 工程整改；状态：confirmed（范围与交互要求）；创建 / 更新：2026-10-24。四工程绝对路径见本笔记第一节。
 - 维护安装辅助脚本时必须逐项保护既有功能和用户选择，不能因为 Hook 标记、自动识别目录、默认离线或后台调度而静默绕过确认、安装 / 升级选择及危险操作授权。终端保留真实键盘输入；无 TTY、输入结束及取消不得默认为授权。自动化只读 / 跳过应明确可选，辅助任务失败必须如实显示，保留原 CocoaPods 安装结果。其中缺失 `dot` 仍需二次确认的旧约定已由[[#^ios-report-dot|报告脚本自动补齐 dot]]替代（superseded）。
