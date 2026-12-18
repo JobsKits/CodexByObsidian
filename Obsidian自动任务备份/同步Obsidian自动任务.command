@@ -526,7 +526,7 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
 # 将屏幕信息和日志同步输出。
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题绿色加粗，正文绿色常规字重；非彩色终端输出纯文本。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
 # 只展示提示选项；不读取答案、不改变默认值、返回码或业务环境。
 jobs_prompt_color_ready() {
@@ -722,9 +722,7 @@ jobs_prompt_tee() {
 
 jobs_intro_style() {
   local intro_color=0
-  if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-     [ -z "${NO_COLOR+x}" ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] &&
-     [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]; then
+  if [ -t 1 ] && jobs_prompt_color_ready; then
     intro_color=1
   fi
   /usr/bin/awk -v color="$intro_color" -v role="${1:-body}" '
@@ -738,7 +736,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -787,19 +785,16 @@ underline_echo() { log "\033[4m$1\033[0m"; }
 
 # 展示双向同步范围并等待用户确认。
 show_script_intro_and_wait() {
-  printf '\n============================== 脚本自述 ==============================\n' | jobs_intro_style title
-  printf '核心用途：在本机 Codex 自动任务与本目录备份间双向同步。\n' | jobs_intro_style body
-  printf '方向一：以本机自动任务为准，备份到本目录。\n' | jobs_intro_style body
-  printf '方向二：以本目录备份为准，恢复到本机自动任务。\n' | jobs_intro_style body
-  printf '冲突规则：恢复时遇到内容不同的本机文件，可保留本机或用备份覆盖；覆盖前会留快照。\n' | jobs_intro_style body
-  printf '影响范围：只处理 automations/<ID>/automation.toml，不删除文件。\n' | jobs_intro_style body
-  printf '取消方式：按 Ctrl+C 取消；日志保存在系统临时目录。\n' | jobs_intro_style body
-  printf '=======================================================================\n\n' | jobs_intro_style title
-  if [[ ! -t 0 ]]; then
-    printf '✖ 请在终端交互运行此脚本。\n' >&2
-    return 1
-  fi
-  read -r "?$(jobs_prompt_render '👉 已了解脚本用途，按回车继续；按 Ctrl+C 取消：')" _
+  print -r -- '同步 Codex 自动任务' | jobs_intro_style title
+  print -r -- '选择备份或恢复方向，预览各任务的 automation.toml 变更。' | jobs_intro_style body
+  print -r -- '不删除文件。恢复冲突时可保留本机版本，覆盖前先留快照。' | jobs_intro_style body
+  print -r -- '日志写入系统临时目录。' | jobs_intro_style body
+  [[ -t 0 ]] || { print -u2 -r -- '请在交互终端确认。'; return 1; }
+  local jobs_intro_answer=''
+  while true; do
+    IFS= read -r "jobs_intro_answer?按回车继续，Ctrl+C 取消：" || return 130
+    [[ -z "$jobs_intro_answer" ]] && break
+  done
 }
 
 # 初始化相对目标目录和本机 Codex 自动任务目录。

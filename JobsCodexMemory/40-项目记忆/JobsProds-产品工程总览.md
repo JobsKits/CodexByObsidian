@@ -6,7 +6,7 @@ repository: /Users/jobs/Documents/GitHub/JobsProds
 source: 用户2026-11-17明确要求维护产品工程总览、修改任何内容必须同步README及工程改名
 confirmation: confirmed
 created: 2026-11-17
-updated: 2026-12-15
+updated: 2026-12-18
 tags:
   - codex-memory
   - project
@@ -27,6 +27,7 @@ tags:
 - [二、当前产品与命名](#projects)
 - [三、基础工程共享依赖同任务同步](#shared-dependencies-sync)
 - [四、数据库归零入口与部署流程共用方法](#database-reset-lifecycle)
+- [五、三套管理后台工作台](#admin-workbenches)
 
 </details>
 <!-- jobs-toc:end -->
@@ -63,5 +64,11 @@ tags:
 - 独立「数据库数据归零」入口继续提供。部署、反部署与独立入口调用同一方法，归零方式由 `fzf` 方向键选择，直接归零保留独立危险确认。部署在实际部署前询问，回车跳过，任意字符加回车进入归零。反部署回车进入归零，任意字符加回车跳过并保留原数据库数据。归零完成或跳过后继续既定主流程。
 
 - <span id="repair-reset-target-binding">维修平台 PostgreSQL 归零目标绑定</span>。2026-12-12 三项目部署回归确认的工程实现，适用于 `/Users/jobs/Documents/GitHub/JobsProds/啄木鸟维修平台`。成功部署记录私有连接配置摘要，归零停机前核对回执，后端对同一份连接字节再次核验。旧回执保持正常部署与数据保留能力，归零须先通过正常部署登记。MacOS 默认反部署定位常规原点，`--lan` 定位调试原点。
+
+## 五、<span id="admin-workbenches">三套管理后台工作台</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- 用户于 2026-12-18 明确确认，创建及更新同日。适用于 `/Users/jobs/Documents/GitHub/JobsProds` 下的 JobsIM、学术服务平台、啄木鸟维修平台。三边先同步现行需求再改代码，本轮为既有业务维护。三套 Web 总控后台左侧首项为工作台，提供快捷入口、搜索与 JobsIM 服务状态。
+- JobsIM 工作台按实际服务角色分卡说明与预警，区分超载、故障和正常，显示注册总数及在线／离线人数，桌面侧栏底部菜单收放按钮位于账号头像上方。监控卡片和文字适当放大，鼠标悬停只放大当前卡片，移出即复原。官网只说明服务名称和职责，省略端口。
+- 学术后台按订单状态画环图，点击色块跳转对应状态订单。维修后台展示待办和项目编号、名称、经办人、进度、状态及计划完成日期，提前一天和逾期预警。工单分布沿用实际状态，提供一年、半年、一季度、一月、半月和一周六档。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

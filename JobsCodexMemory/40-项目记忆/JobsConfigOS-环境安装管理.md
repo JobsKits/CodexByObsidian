@@ -5,7 +5,7 @@ scope: cross-platform-environment-management
 repository: /Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS
 source: 2026-11-16 用户要求将 REA 加入新系统默认环境，并为新系统配置与 JobsMacEnvVarConfigs 增加可多选的安装／卸载面板及终端卸载入口
 created: 2026-11-16
-updated: 2026-12-16
+updated: 2026-12-18
 tags:
   - codex-memory
   - project
@@ -157,9 +157,10 @@ tags:
 
 ## 十五、<span id="jshot-20261201">终端浏览器整页截图</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- 来源为 2026-12-01、2026-12-06、2026-12-10 及 2026-12-11 用户要求，状态 confirmed，创建于 2026-12-01，更新于 2026-12-11。适用仓库为 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs`。
+- 来源为 2026-12-01、2026-12-06、2026-12-10、2026-12-11 及 2026-12-18 用户要求，状态 confirmed，创建于 2026-12-01，更新于 2026-12-18。适用仓库为 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs`。
 - 用户于 2026-12-11 明确要求按浏览器实际可打开的内容确定截图范围，接受 `file:///` 等浏览器地址和对应本地页面，覆盖浏览器呈现的完整滚动内容。此前只接受 HTTP／HTTPS 的入口限制已被此要求替代。
 - `jshot` 和 `list → 网页整页截图` 询问浏览器地址或本地文件，空输入或无法识别的格式继续询问。保存位置可以输入或拖入，回车使用当前用户的系统桌面，输出为 PNG 长图。
+- 2026-12-18 用户确认交互截图保存成功后留在 `jshot`，直接等待下一个网页或本地文件，无需回到 `list` 或重复确认首屏。
 - 用户于 2026-12-06 明确要求网址输入后使用 fzf 询问是否展开折叠内容。2026-12-11 确认「展开折叠内容」优先使用用户已经打开的 Chrome 标签页，保留登录与当前页面状态。经 Chrome 远程调试授权后展开原生 HTML `<details>` 并截图。用户同日要求远程调试尚未开启或首次连接失败时自动打开 `chrome://inspect/#remote-debugging`。交互运行每轮尝试打开一次，失败时提示手动打开，用户在 Chrome 中启用并允许连接。终端保持本轮，回车复检或重连，按 `Ctrl+C` 取消。
 - 连接后优先采用唯一的完整地址匹配。交互运行没有完整匹配或存在多个匹配时，用 fzf 选择相同主机名的现有标签页或重新查找，候选隐藏查询参数和片段的值。已选现有页面沿用实际地址和当前状态。没有完整匹配时，还可进入「从其他已打开的网页选择」，在隐藏查询参数及片段值的列表中手动选择不同主机名的 HTTP 或 HTTPS 标签页。也可显式在同一 Chrome 会话中新开输入地址，待页面跳转并就绪后回车截图。非交互运行须连接成功且存在唯一的完整匹配。独立浏览器仍可单独选择展开。配置页支持逐层返回，实际验证与随包状态以资产盘点为准。
 - 先前已同步本机命令及菜单，并用 Playwright 与本机 Chrome 验证实际桌面、中文空格路径、重问和页底懒加载。当前各入口与成品的部署及验证状态见该仓 `项目相关报告/环境安装管理资产盘点.md`。
