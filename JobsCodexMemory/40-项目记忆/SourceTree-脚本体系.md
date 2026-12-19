@@ -5,7 +5,7 @@ scope: sourcetree-scripts
 runtime: /Users/jobs/SourceTree.command
 backup: /Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree
 created: 2026-07-15
-updated: 2026-11-29
+updated: 2026-12-19
 tags:
   - codex-memory
   - project
@@ -59,6 +59,7 @@ tags:
 - MacOS 默认运行库根为 `/Users/jobs/SourceTree.command`。
 - 备灾目录：`/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree`。
 - <span id="sourcetree-runtime-actions-20261129">SourceTree 菜单只用安装器释放的 MacOS 运行库</span>。用户于 2026-11-29 确认默认发布到 `~/SourceTree.command`，动作挂载到其 `SourceTree@MacOS`。安装器只在运行库通过校验后更新当前用户 `actions.plist`，迁移时保留用户自定义字段。目标选择显示完整默认路径，已有目标的回车保留与全大写 `YES` 备份替换合为一条提示。菜单迁移保护和验证归 `jobs-macos-shell/Sourcetree脚本路径与挂载规则.md`。
+- <span id="sourcetree-flutter-setup-20261219">Sourcetree 一键配置 Flutter 项目</span>。来源为用户 2026-12-19 提供的 Finder 和 Sourcetree 菜单截图及明确要求，状态 confirmed，创建及更新均为 2026-12-19。Sourcetree 仓库右键「自定义操作」保留「🚀 一键配置 Flutter 项目」，与「打开/运行Flutter项目」相邻。配置动作传入所选工程并复用系统右键工具的项目配置窗口。窗口内选择平台并启动配置，运行入口继续负责启动应用。
 - 来源：用户于 2026-10-09 再次确认双位置维护，2026-11-29 更新 MacOS 默认位置，状态 confirmed。运行侧改动同轮同步到备灾库相同相对路径，覆盖脚本、`README.md` 和脚本行为文档。原家目录 `~/JobsCommand@SourceTree` 运行路径已被替代，保留旧数据和可回退依据。
 - 来源：用户于 2026-10-16 明确要求保留唯一仓库副本并淘汰旧库，要求记住；状态：已确认；适用范围：`JobsGenesis` 内的 SourceTree 仓库位置与父子仓关系；创建 / 更新：2026-10-16。
 - `JobsGenesis` 内唯一保留的仓库副本为 `/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree`；淘汰 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/🌲SourceTree.sh`，今后不得从备份或安装清单重新建立旧库。家目录的 MacOS 运行库按上述现行路径维护。

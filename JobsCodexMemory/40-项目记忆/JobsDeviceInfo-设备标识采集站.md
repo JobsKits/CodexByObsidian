@@ -16,7 +16,20 @@ tags:
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、项目边界](#jobs-toc-heading-2)
+- [二、已确认的采集流程](#jobs-toc-heading-3)
+- [三、验证与网络边界](#jobs-toc-heading-4)
+- [四、原生 iOS 信息页接入](#native-ios-integration)
+- [五、产品与部署分层、三维采集页](#project-layout-threejs)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -24,7 +37,7 @@ tags:
 
 > 用户最初要求将采集站放在桌面。早期目录约定已更新（superseded），现见[[40-项目记忆/JobsDeviceInfo-设备标识采集站#project-layout-threejs|产品与部署分层、三维采集页]]。电脑生成二维码，手机确认后回传，两端显示结果。
 
-## 一、项目边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、项目边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - <span id="jobsprods-location">当前项目路径</span>：`/Users/jobs/Documents/GitHub/JobsProds/JobsDeviceInfo`。来源：用户2026-11-17说明自行移入两份工程，当前目录与根README已核实；状态 confirmed／source-verified；创建／更新2026-11-17。旧 `/Users/jobs/Documents/Github/JobsDeviceInfo` 根路径为 superseded。2026-10-29 实查已是独立 Git 工作树，远端为 GitHub `JobsKits/JobsDeviceInfo` 与 Gitee `JobsGo/JobsDeviceInfo`；原始桌面交付要求保留为来源，不继续作为当前工作路径。此次只维护总览与路径记忆，未重新验证部署、远端或真机采集。
 - 目录规范（2026-10-29，用户明确要求 / 本机 verified）：六份项目 README 及 `.jobs-markdown-toc/README.md` 共七份精确接入标准过滤器，本地保留 `[toc]`、整文件暂存生成折叠目录；本机已注册上述双远端的 12 个精确 URL 变体。字节往返、临时索引、两个来源的首次克隆及真实快进拉取通过；克隆用进程内本地 bare 重定向，未向托管远端发布。源码、真实 HEAD 和暂存内容保持；首次发布仍须正常整文件暂存全部清单文档、属性和工具后检查，不把本地接入当成远端已更新。审计与备份位于 `/Users/jobs/.codex/backups/JobsDeviceInfo-toc-2026-10-29-S1byQQ`。
@@ -32,7 +45,7 @@ tags:
 - 当前 `部署/MacOS/` 内的入口为 `【MacOS】🚀部署到Cloudflare.command`（后端与网页）、`【MacOS】🌐部署Pages入口.command`（薄入口）、`【MacOS】🧪本地预览.command` 和 `打开线上采集站.webloc`。修改后端或网页先部署 Worker，再执行 Pages 入口脚本以更新本地预览默认地址；只发布 Pages 不更新原 Worker 的业务源码或网页资源。
 - 自定义域名仅绑定配置中的完整主机名；绑定前核对冲突，禁止覆盖已有 DNS 或其它 Worker。部署沿用本机既有授权，不把凭据打包。
 
-## 二、已确认的采集流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、已确认的采集流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 用户于 2026-10-28 明确要求二维码扫码、手机系统确认后自动上传后端并返显；电脑与手机共享同次短期结果。二维码使用一次性随机 fragment 凭据，不放硬件编号；手机同意后认领，各端持独立 HttpOnly Cookie。
 - 当前实现为 [**Apple Profile Service**](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/iPhoneOTAConfiguration/profile-service/profile-service.html)：手机 [**Safari**](https://www.apple.com/safari/) 下载描述文件，用户在设置中确认后系统回传。普通网页不能直接读取 UDID / IMEI；不注册 MDM，也不配置 VPN、代理或根证书。
@@ -44,7 +57,7 @@ tags:
 - 结果会话 15 分钟逻辑过期，访问时与每 15 分钟定时清理过期行；平台备份策略另计，不承诺立即物理抹除所有平台副本。
 - 本地预览 `127.0.0.1:8787` 的二维码入口转到线上同源页面后生成；不能让手机认领仅存在本地 D1 的会话。
 
-## 三、验证与网络边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、验证与网络边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 2026-10-28 已完成 11 项自动测试、55 项真实本地 HTTP / workerd / D1 / CMS 联调、Worker 发布；HTTPS 健康检查仅通过电脑现有系统代理。本地宽屏和窄屏排版已查看，不能将这些结果等同于手机 4G 直连或真机采集验收。
 - 同日用户提供手机截图并确认“手机没有 VPN、电脑开了 VPN”；手机 4G 扫码后尚未加载网页。只读复测在本机未注入显式代理时，目标域名的 IPv4 / IPv6 均在 TLS 握手时被重置，父域也一样；同一 Cloudflare IP 上官方域名可正常 TLS / HTTP 访问，经现有代理访问目标则证书校验与健康接口均成功。证据强烈指向目标域名相关的访问路径干扰，具体主体未知；二维码编码、证书签发和业务逻辑未发现同类故障。

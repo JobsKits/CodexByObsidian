@@ -5,7 +5,7 @@ scope: flutter-demo-hub
 repository: /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo
 source: 用户于 2026-11-14、2026-11-15、2026-11-16 明确提出的工程长期建设及首页骨架要求
 created: 2026-11-14
-updated: 2026-12-16
+updated: 2026-12-19
 tags:
   - codex-memory
   - project
@@ -16,7 +16,23 @@ tags:
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、确认的工程要求](#jobs-toc-heading-2)
+- [二、实现定位与边界](#jobs-toc-heading-3)
+- [三、当前实现与验证基线](#jobs-toc-heading-4)
+- [四、四库功能与 UI 蒸馏](#four-repository-curation)
+- [五、Flutter 目录以 Swift UIKit 为基准，原生能力按端实现](#flutter-swift-catalog-platform-20261130)
+- [六、GetX 基座与三种原生通道](#flutter-getx-platform-interop-20261210)
+- [七、公共目录、启动职责与主题 API](#flutter-common-bootstrap-layout-20261210)
+- [八、目录、README 与源码注释](#flutter-directory-readmes-and-sdk-comments-20261210)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -24,7 +40,7 @@ tags:
 
 > 用户希望 Flutter 工程长期平行于 OC／Swift 原生强 Demo；需求 confirmed；功能实现与编译／交互验证见下方当前基线，真实硬件验收单独记录。
 
-## 一、确认的工程要求 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、确认的工程要求 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 - <span id="network-image-placeholder-20261124">Flutter 图片透明占位</span>：用户于 2026-11-24 明确要求图片加载使用 transparent_image，状态 confirmed，适用当前 Flutter 强 Demo 工程。网络图需要透明占位时使用 `kTransparentImage`，保留各入口的加载进度、缓存和本地失败回退。具体覆盖范围和验证以工程《Flutter-App骨架资产盘点》为准。
 
@@ -74,7 +90,7 @@ tags:
   - 根 `.fvmrc` 保持 `stable`，编辑器指向 `.fvm/flutter_sdk`，CI 动态解析。项目入口 `Scripts/Tools/flutter.rb/flutter.rb` 每次查询发布并核验缓存。鸿蒙走按提交分隔的 FVM 自定义 SDK，不改默认绑定，独立验收宿主同样按此选版。保留共享 SDK 工作树改动，升级脱离业务目录，版本落后时保留工程和本地包约束。直接调用 FVM 仍复用已有缓存。
 - 动态绑定限定验收（2026-11-15，scoped-verified）：真实 stable 缓存已从 3.41.6 升级到官方清单对应的 Flutter 3.50.0／Dart3.14.0，所需平台组件获取完成；FVM use、实际版本 JSON、SDK链接及 VS Code 入口对齐。依赖按原缓存执行离线 `pub get --enforce-lockfile`，业务 `pubspec.yaml`／`pubspec.lock` 未变；生成配置随当前SDK重新解析。CI 假命令 14 项／73 断言及初始化隔离片段通过，未跑真实远端CI或重新构建业务App；旧数字缓存保留。原项目声明3.50.0而链接指向3.47.7的日志不一致已修正，运行前体检已有频道支持，无需改OS菜单源码。
 
-## 二、实现定位与边界 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、实现定位与边界 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 - 主入口 `lib/main.dart`，目录框架 `lib/demo_hub`，唯一 Demo 目录 `lib/demos`，公共基础包 `JobsByPubs/JobsDemoFoundationByPub`。实际 Demo 与专属依赖位于 `Demo@名字` 目录。
 - <span id="ios-native-build-cache-20261116">iOS直编的缓存与产物边界</span>：2026-11-16本机实际验证，状态 scoped-verified。优先沿用当前SDK官方Flutter构建流程；需要直接xcodebuild限制jobs时，先读当前工具的`fetchDependenciesAndGenerateXcodebuildArgs`，保留其Swift Package缓存参数。本次SDK使用`-clonedSourcePackagesDirPath <项目>/build/ios/SourcePackages`；漏传会在已有checkout情况下重新等待远程SPM解析，不能将等待冒称实际编译。直接Xcode构建的最新App可能在`build/ios/Debug-iphonesimulator/Runner.app`，而`build/ios/iphonesimulator/Runner.app`仍是旧Flutter副本；冻结／安装前核对实际Kernel、责任源码SHA及资源，不能只依路径名称认定最新。上述为当前SDK事实，频道升级后重查，不把本机绝对路径写入分发依赖。
@@ -82,7 +98,7 @@ tags:
 - 原生实际入口清单为 `docs/native_feature_inventory.json`，对照见 `docs/原生功能对照.md`；385 个跨工程注册条目含大量重复及条件编译，不等于385种独立能力。ARKit、BLE、直播、Widget、Runtime、播放器及Unity有实际原生实现，平台条件、编译通过与实体设备验收分开记录，不用说明页替代设备功能。
 - 2026-11-14 已验基线 Flutter 3.50.0／Dart3.14.0；当时数字版本配置与 CI 对齐的记录由上面的动态 stable 策略替代，不据历史记录恢复固定绑定。Material／Cupertino新独立包与历史GetX类型体系需成组迁移，不能局部替换造成Theme或Navigator类型分裂。
 
-## 三、当前实现与验证基线 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、当前实现与验证基线 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 - 创建／更新：2026-11-14；来源为本任务用户要求继续完成及实际本机验证，状态 implemented-and-scoped-verified。仓库 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo`。
 - 首页281个功能入口：189个旧能力／配置、14个平行交互、7个算法基础、16个数据／微应用、7个补充实验、34个UI、13个平台、1个真实iOS双引擎往返。原生385条注册记录对应245个独立类型，完整映射保存在工程JSON与对照文档。
@@ -130,6 +146,7 @@ tags:
 ## 八、<span id="flutter-directory-readmes-and-sdk-comments-20261210">目录、README 与源码注释</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 - <span id="demo-sections-20261212">Demo 按首页 Section 归档</span>。用户于 2026-12-12 明确要求，状态 confirmed。Flutter 的 `lib/pages/demos` 中每个首页 Section 对应 `Section@…`，内部保留独立 Demo 目录和说明。JobsBaseConfig 直属子仓及外部 OC 新工程按各自首页的实际 Section 组织，跨组共享实现保有唯一源码入口。Flutter「Builder教学」使用独立 `main()`、单点演示和通俗中文注释，说明参数、执行时机与通知来源。入口与实测范围见工程资产盘点。
+- <span id="flutter-native-scroll-20261219">Flutter 原生滚动组件独立子组</span>。用户于 2026-12-19 明确要求，状态 confirmed，创建及更新均为 2026-12-19。适用 Flutter 强 Demo 工程。SingleChildScrollView 等 Flutter SDK 滚动组件的教学集中在「Flutter 专属 Demo → 原生滚动组件」，源码归 lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件。首页和源码目录保持同一层级，实际教学内容与验证见项目资产盘点。
 - 来源为用户 2026-12-10 明确要求，创建及更新日期 2026-12-10，状态 confirmed。适用本工程及 Jobs 自维护 Flutter 工程的目录说明和源码注释。
 - 本工程公共目录改用 `lib/commons/`，Core 移入并添加 `index.dart`，各公共分组由 `lib/commons/index.dart` 汇总，资源对象按职责归纳。业务 Demo 归 `lib/pages/demos/`，继续保留独立 `main()`，目录组织与演示登记代码归 `lib/pages/demo_hub/`。
 - 每个自维护目录有 `README.md`，说明用途、文件归属和现有内容，结构或职责变化时同轮更新。自维护 Dart 文件在结构指令后简明说明文件用途。关键 Flutter SDK API 在代码旁讲清它做什么、何时执行、为什么在这里调用，按实际用法补充参数、返回值和生命周期。第三方及生成代码排除。文件顺序按 [[10-用户画像/长期偏好#dart-source-layout|Dart 文件顺序、参数与键值排版]] 执行。

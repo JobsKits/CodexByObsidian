@@ -15,11 +15,25 @@ tags:
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、多选按键与分卷识别](#release-selection)
+- [二、附件传输与限流恢复](#download-rate-limits)
+- [三、下载锁与异常退出](#download-locks)
+- [四、下载进度与下载后合并](#download-progress-and-merge)
+- [五、验证范围](#validation)
+- [六、每个版本仓库的双端下载入口](#per-repository-platform-downloaders)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
-## 🔥 <font id=前言>前言</font>
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
 > 记录 `/Users/jobs/Documents/Github/WindowsOS` 的 Release 下载入口交互约定与有限验证，不推广为其它脚本的默认行为。
 

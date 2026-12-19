@@ -16,7 +16,17 @@ tags:
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、交付位置与双端范围](#project-scope)
+- [二、网页与终端的人工交接](#browser-terminal-handoff)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 

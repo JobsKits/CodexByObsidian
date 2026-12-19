@@ -20,7 +20,7 @@ repositories:
   - /Users/jobs/Desktop/JobsLanguageLearning
   - /Users/jobs/Desktop/JobsMosaicLab
 created: 2026-07-15
-updated: 2026-12-17
+updated: 2026-12-19
 tags:
   - codex-memory
   - project
@@ -919,7 +919,10 @@ tags:
 - 2026-12-01 用户进一步确认：两站的父仓 README 项目表只保留项目名和本地目录／README 两列。GitHub 页面只包含本站内容，Gitee 页面只包含本站内容，由 Git 过滤器生成。对外用 OC 的 `main`、`byPods` 分支名。新增工程按真实运行平台交付自动巡检和 WebSocket 联调，并按证据记录目标与验证范围。
 
 - 用户于 2026-12-01 明确要求维护 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 根 README 的直属子仓清单，显示名称取本地目录 `@` 后的项目名，链接使用 GitHub 或 Gitee 的实际仓库地址。状态 confirmed，创建及更新日期 2026-12-01。维护时核对父仓登记和实际子仓远端。Gitee 的 OC 仓库默认分支为 `byPods`，本父仓目录链接到 `main`。
-- 当前实现由父仓 README 内的两列地址提供映射。本地 `main` 采用 GitHub 主链接，父仓专用 Gitee 发布入口用 Git 过滤器生成对应提交，沿用一个本地开发分支。独立测试仓验证首次发布、重复运行、后续快进和远端独立改动保护。两平台父仓及 12 个子仓的 `main` 已由只读查询核对，真实远端尚未发布。操作见父仓 `.jobs-readme-links/README.md`。
+- 当前实现由父仓 README 内的两列地址提供映射。本地 `main` 采用 GitHub 主链接，父仓专用 Gitee 发布入口用 Git 过滤器生成对应提交，沿用一个本地开发分支。独立测试仓验证首次发布、重复运行、后续快进和远端独立改动保护。两平台父仓及 12 个子仓的 `main` 已由只读查询核对，真实远端尚未发布。操作见父仓 `Scripts/ReadmeLinks.mjs/README.md`。
+- 2026-12-19 用户确认（confirmed）。`/Users/jobs/Documents/GitHub/JobsBaseConfig` 各子仓根 README 以 JobsOCBaseConfigDemo 和 JobsSwiftBaseConfigDemo 为样本，开头依次为标题、徽标、封面图和独占行 `[toc]`。各端介绍同一套项目能力，写清本端的入口、运行方法、主要模块和实际差异。每个子仓单列持续集成 [**GitHub Actions**](https://docs.github.com/actions) 章节，逐仓依据工作流说明触发条件、检查内容和产物。
+- 2026-12-19 用户补充确认（confirmed）。父仓和直属子仓根 README 的徽标在同一行用空格分隔，交给阅读器按宽度换行，不插入 `<br>`。工程信息用 `- ` 无序列表逐项展开。正文不放资产盘点、目录结构、Git 历史与统计边界，独立报告仍在项目报告目录维护。SwiftUI 前言简述项目用途和上手示例，不写历史记录、盘点或验证批次。
+- 父仓和子仓都遵循 [[30-工作流决策/工作流决策#十五、Markdown 动态目录过滤器|Markdown 动态目录过滤器]] 规则。用户再次明确覆盖 `/Users/jobs/Documents/GitHub` 中自维护且包含有效 `[toc]` 的 Markdown。工作区保留标签，Git 暂存时生成可折叠目录，检出时还原。父仓双站发布须保留各站链接并按该站正文更新目录。
 
 ## <span id="jobsasyncuikit-plan-20261203">JobsAsyncUIKit 三端规划</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

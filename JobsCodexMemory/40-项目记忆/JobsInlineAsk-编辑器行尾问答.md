@@ -15,16 +15,25 @@ tags:
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#jobs-toc-heading-1)
+- [当前交付](#jobs-toc-heading-2)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
-## 🔥 <font id=前言>前言</font>
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
 - 用户确认的工程要求（2026-12-15，confirmed）为在 [**Visual Studio Code**](https://code.visualstudio.com) 写行尾注释提问。双问号（全角或半角）解释整行，名称加单问号如 `//trOr？` 只问该名称。答案应能回填到注释中，并提供接入和 README 说明。
 - 用户已把项目迁至 `JobsProds/JobsInlineAsk`，要求 MacOS 和 WindowsOS 均支持双击安装，问号附近应能看到请求进度。示例 `// AdaptiveTheme??` 问指定名称。之前的 outputs 交付目录和 1.0.0 单平台安装说明已被[[40-项目记忆/JobsInlineAsk-编辑器行尾问答#当前交付|当前交付]]取代（2026-12-15，confirmed，旧位置 superseded）。修改时同步[[40-项目记忆/JobsProds-产品工程总览#root-readme-sync|产品总览]]。
 
-## 当前交付
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">当前交付</span><!-- jobs-toc:heading-end -->
 
 - 2026-12-15，scoped-verified。版本 `JobsKits.jobs-inline-ask@1.0.1`，源码在 `代码/项目代码/VSCode`。双端入口位于 `部署`，共用 `部署/公共组件/JobsInlineAsk` 内的 VSIX 与发布清单。MacOS 已安装，隔离宿主实测名称提问、接受和撤销。WindowsOS 脚本在 MacOS 的 PowerShell 上隔离验证，原生双击待核。既有窗口升级后需重载，旧标记可手动「解释当前行」。
 - 复用 CLI 登录，工作区授权由用户选择。按名称提问优先取工作区内定义，缺少定义时提示推测。显示请求秒数，预览后按 Tab 写入，Esc 取消。具体边界见工程资产盘点。该条只适用此插件，不作为其他工程自动发送源码的授权。

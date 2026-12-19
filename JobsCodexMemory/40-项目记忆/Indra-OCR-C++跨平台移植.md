@@ -16,7 +16,18 @@ tags:
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、已确认目标与边界](#confirmed-scope)
+- [二、评估状态](#verification)
+- [三、Rust实现与验证基线](#rust-implementation)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
