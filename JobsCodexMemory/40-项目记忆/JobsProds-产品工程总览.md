@@ -36,7 +36,7 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：43（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：44（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 目录根为 `/Users/jobs/Documents/GitHub/JobsProds`，总览入口为该目录的 `README.md`，本地执行规约为 `AGENTS.md`。工程按一级产品目录计数，客户端、后端和独立子仓归入所属产品。
 
@@ -52,7 +52,8 @@ tags:
 ## 二、<span id="projects">当前产品与命名</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - <span id="jobsprods-parent-20261222">JobsProds 父仓与 JobsKits 展示</span>。2026-12-22 用户明确调整产品集合组织方式，confirmed，当日创建与更新。`/Users/jobs/Documents/GitHub/JobsProds` 以父 Git 和子模块统一管理 12 个一级工程，保留独立仓库与版本。语言学习内的三项 Python 工具保持二级关系。既有子仓变更与父仓 gitlink 分开核对。父仓本地初始化不代表有远端、已发布或已授权推送。
-- <span id="jobskits-home-20261222">JobsKits 项目首页</span>。2026-12-22 用户指定，confirmed，当日创建与更新。`/Users/jobs/Documents/GitHub/JobsKits` 对应 JobsKits/JobsKits.github.io，`官网/index.html` 和 `官网/Catalog.js` 负责 Three.js 首页与项目清单。按 JobsProds 整体展示各子项目，覆盖 JobsBaseConfig 各子仓、独立 OC 新工程与 JobsGenesis 各级工程。OC 新旧分别指向 JobsOCBaseConfigDemo 的 byPods 和 main。重点展示 SourceTree、JobsMacEnvVarConfigs、[[40-项目记忆/JobsConfigOS-环境安装管理#setup-site-20261222|新系统配置]]、JobsPythonTools.py、OS@Extension 和 JobsDocs。项目源码与官网分别链接，官网可访问性按发布时核验。
+- <span id="jobskits-home-20261222">JobsKits 项目首页</span>。2026-12-22 用户指定，confirmed，当日创建与更新。`/Users/jobs/Documents/GitHub/JobsKits` 对应 JobsKits/JobsKits.github.io，`官网/index.html` 和 `官网/Catalog.js` 负责 Three.js 首页与项目清单。按 JobsProds 整体展示各子项目，覆盖 JobsBaseConfig 各子仓、独立 OC 新工程与 JobsGenesis 各级工程。OC 新旧分别指向 JobsOCBaseConfigDemo 的 byPods 和 main。重点展示 SourceTree、JobsMacEnvVarConfigs、[[40-项目记忆/JobsConfigOS-环境安装管理#setup-site-20261222|新系统配置]]、JobsPythonTools.py、OS@Extension 和 JobsDocs。项目源码与官网分别链接。2026-12-22 线上实测，首页构建时通过 `--probe` 把子站可用状态写入发布包的 `Catalog.js`。子站首次上线后，按授权重新运行首页的 `deploy.yaml`，再从精选卡片验证。
+- <span id="jobsgo-home-20261222">JobsGo 个人项目入口</span>。2026-12-22 用户指定，confirmed，当日创建与更新。项目 `/Users/jobs/Documents/GitHub/JobsGo` 对应 `JobsKits/JobsGo`，用作个人项目展示，参考 [[40-项目记忆/JobsProds-产品工程总览#jobskits-home-20261222|JobsKits 官网]]，同时维护仓库侧栏 About。区分仓库 README、仓库 About 和账户个人资料页。同日核实账户名为 JobsKits，个人资料页自动展示需同名公开仓库 `JobsKits/JobsKits`。
 
 - <span id="independent-20261221">一级工程与依赖布局</span>。用户 2026-12-21 确认，状态 confirmed，取代原计数和内挂管理方式。JobsProds 下 12 个独立工程为语言学习（单机版）、JobsDeviceInfo、JobsInlineAsk、学术服务平台（陈泉羽）、啄木鸟维修平台（李林哲）、JobsIM、JobsIMKits、JobsMobileDB、JobsRelayKits、JobsRemote、JobsRemoteKits 及 JobsOCR。2026-12-21 用户修订，原 OCR 目录名与嵌套布局 superseded。JobsOCR 在 `代码/项目代码/Core/` 维护 Rust 内核，平台与语言接入层和 Core 平级。JobsRemote 将 iOS、Android、HarmonyOS、WindowsOS、MacOS、AlibabaCloudLinux、Debian、RockyLinux、Ubuntu 与 Web 分设目录，复用协作页。没有 Git 的项目由用户手动建仓。用户同日确认，`/Users/jobs/Documents/GitHub/JobsProds` 全部层级的 `项目相关报告/` 在 Finder 隐藏且由 Git 忽略，含示例、内嵌依赖和历史快照。保留本地原件，构建与分发不依赖本地报告。JobsIM 的 `代码/项目依赖/` 下放 JobsIMKits、JobsMobileDB、JobsRelayKits、JobsRemoteKits。JobsRemote 内同步 JobsRemoteKits。修改任一端时平行同步其他对应副本。基础版不启用远控，标准版再接入。接入示例覆盖 12 个工程的全部适用平台，JobsIMKits 另含 React Native 组件与独立示例，详见[[30-工作流决策/软件项目开发与交付规范#modules-20261221|示例与依赖同步]]。
 

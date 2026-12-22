@@ -96,7 +96,7 @@ tags:
 
 ## 五、<span id="multi-platform-bootstrap">新系统配置多平台目录</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- <span id="setup-site-20261222">新系统配置官网</span>。2026-12-22 用户明确要求新增官网，confirmed，当日创建与更新。`/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/🆕新系统配置/官网/index.html` 属于 JobsConfigOS 仓库。三维预览按八个平台切换安装计划，网站只展示预览命令。发布目标为 https://jobskits.github.io/JobsConfigOS/ ，由 JobsConfigOS 独立发布，区分本地可用、Pages 已启用与线上部署结果。
+- <span id="setup-site-20261222">新系统配置官网</span>。2026-12-22 用户明确要求新增官网，confirmed，当日创建与更新。`/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/🆕新系统配置/官网/index.html` 属于 JobsConfigOS 仓库。三维预览按八个平台切换安装计划，网站只展示预览命令。[新系统配置官网](https://jobskits.github.io/JobsConfigOS/)由 JobsConfigOS 独立发布。2026-12-22 经用户授权启用 Pages，发布源为 GitHub Actions，已核验线上七个公开文件与总首页入口。
 
 - 来源：用户于2026-11-17明确要求将原 `【MacOS】🆕新系统配置.command` 目录改为 `【MacOS】🆕新系统配置`，内按操作系统分目录，并以学术服务平台 `部署/` 的平台集合为范围；状态 confirmed。新根名称保留用户指定的 MacOS 前缀，不把它解释为只支持 MacOS。
 - 平台集合为 MacOS、WindowsOS、Ubuntu、Debian、RockyLinux、Alpine、AlibabaCloudLinux、FreeBSD；学术项目的 Windows 目录在这里用 WindowsOS 命名。该要求覆盖系统环境初始化，不表示在配置仓复制业务部署，也不将 Apple 专属能力假装为跨平台可用。
