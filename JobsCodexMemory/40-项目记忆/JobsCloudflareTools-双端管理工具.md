@@ -32,6 +32,8 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：29（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 来源：用户于 2026-11-05 明确要求把 Cloudflare 命令行封装为日后可以重复使用的双端脚本工具；本文记录确认的项目边界，不把临时故障判断写成长期事实。
 
 ## 一、<span id="project-scope">交付位置与双端范围</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

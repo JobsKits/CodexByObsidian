@@ -2,11 +2,11 @@
 type: project-memory
 status: active
 confirmation: confirmed
-scope: JobsDocs 博客自动构建、HTML 内嵌展示与音乐交互
+scope: JobsDocs 博客自动构建、HTML 内嵌展示、音乐交互与 GitHub Pages
 repository: /Users/jobs/Documents/Github/JobsDocs
 source: 2026-10-08 当前会话用户明确要求“始终要自动构建”；现有工作流文件核验
 created: 2026-10-08
-updated: 2026-11-15
+updated: 2026-12-20
 tags:
   - codex-memory
   - project
@@ -27,6 +27,7 @@ tags:
 - [二、已确认约束](#jobs-toc-heading-3)
 - [三、同步与核验](#jobs-toc-heading-4)
 - [四、站内 HTML 与音乐交互](#html-and-music)
+- [五、JobsDocs 与区块链的 GitHub Pages 发布](#jobsdocs-github-pages)
 
 </details>
 <!-- jobs-toc:end -->
@@ -35,12 +36,14 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 记录 JobsDocs 博客的自动构建、产物回写、HTML 内容展示与背景音乐交互约束。
+> 当前总行数：36（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+> 记录 JobsDocs 博客构建、产物回写、页面展示、音乐交互和 GitHub Pages 发布约定。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、项目边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 仓库路径：`/Users/jobs/Documents/Github/JobsDocs`；远端为 [**GitHub**](https://github.com) 的 `JobsKits/JobsDocs`。
-- 适用范围：`.github/workflows/deploy-blog.yml` 与 `blog/` 的自动生成和产物回写；不外推到 iOS、IM 或其它项目的构建策略。
+- 适用范围：`.github/workflows/deploy-blog.yml`、`blog/` 的自动生成与产物回写以及区块链专题发布；不外推到 iOS、IM 或其它项目的构建策略。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、已确认约束 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -61,5 +64,13 @@ tags:
 - README 配套 HTML 可在说明页内嵌；站内入口继续定位对应小窗，保留重新运行、独立窗口及网页自身全屏能力。
 - 背景音乐的手动暂停优先于自动播放重试；鼠标移动、普通点击、滚动、文档切换和页面恢复不能解除暂停，只有用户主动播放才恢复。当前实现保留暂停、进度、音量及静音状态，不能通过重复叠加自动播放脚本绕过用户选择。
 - 本地构建与浏览器验证不等于线上已更新；仍遵守用户未授权时不提交、不推送的边界，并保留自动构建和产物回写。
+
+## 五、<span id="jobsdocs-github-pages">JobsDocs 与区块链的 GitHub Pages 发布</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 来源为 2026-12-20 用户明确要求「JobsDocs 和 区块链 都要用GitHub Pages」，确认状态为 `confirmed`。适用于 JobsKits/JobsDocs。
+
+- [**JobsDocs**](https://jobskits.github.io/JobsDocs/) 和[**区块链学习手册**](https://jobskits.github.io/JobsDocs/blockchain/) 共用 `gh-pages` 根目录。现有 `main` 的博客构建回写和 Cloudflare 流程保留。
+
+- 区块链主文保留可独立阅读的案例与判断，专题拆入同目录。网页生成器在 `区块链.md/.web/`，从已提交的 Hugo 产物和经目录过滤器处理的专题生成静态站。公开发布仅推静态产物，后续推送按当次授权执行。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

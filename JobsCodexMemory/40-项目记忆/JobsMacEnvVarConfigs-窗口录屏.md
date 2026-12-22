@@ -33,6 +33,8 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：55（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 保存已确认的终端录屏方向、源码归属、依赖门禁和交付验证边界。
 
 ## 一、<span id="scope">已确认方向</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

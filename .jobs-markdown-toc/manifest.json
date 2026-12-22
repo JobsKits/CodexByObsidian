@@ -53,5 +53,12 @@
     "JobsCodexMemory/40-项目记忆/WindowsOS-Release按需下载.md",
     "JobsCodexMemory/40-项目记忆/学术服务小程序.md",
     "JobsCodexMemory/40-项目记忆/设备环境测试工具.md"
+  ],
+  "countOnly": [
+    "JobsCodexMemory/40-项目记忆/ChatGPT-手机配对与本机代理.md",
+    "JobsCodexMemory/40-项目记忆/JobsEnglishWordBook-分级英语词典.md",
+    "JobsCodexMemory/40-项目记忆/JobsHotspot-双端热点工具.md",
+    "JobsCodexMemory/40-项目记忆/JobsKanjiByJap-日语汉字点读.md",
+    "JobsCodexMemory/40-项目记忆/JobsNetScoper-接入拓扑.md"
   ]
 }

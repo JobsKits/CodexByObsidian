@@ -32,6 +32,8 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：25（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 保存用户已确认的输入校验边界和本仓入口映射，避免后续恢复隐式默认目录。
 
 ## 一、<span id="manual-target-validation">手动目标与持续校验</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

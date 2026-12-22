@@ -5,7 +5,7 @@ scope: cross-platform-environment-management
 repository: /Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS
 source: 2026-11-16 用户要求将 REA 加入新系统默认环境，并为新系统配置与 JobsMacEnvVarConfigs 增加可多选的安装／卸载面板及终端卸载入口
 created: 2026-11-16
-updated: 2026-12-18
+updated: 2026-12-22
 tags:
   - codex-memory
   - project
@@ -45,6 +45,8 @@ tags:
 ---
 
 ## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：93（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 保存本项目已确认的入口边界和当前交付基线；后续修改继续同步各仓根目录 `项目相关报告/` 下的资产表。
 
@@ -93,6 +95,8 @@ tags:
 
 
 ## 五、<span id="multi-platform-bootstrap">新系统配置多平台目录</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- <span id="setup-site-20261222">新系统配置官网</span>。2026-12-22 用户明确要求新增官网，confirmed，当日创建与更新。`/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/🆕新系统配置/官网/index.html` 属于 JobsConfigOS 仓库。三维预览按八个平台切换安装计划，网站只展示预览命令。发布目标为 https://jobskits.github.io/JobsConfigOS/ ，由 JobsConfigOS 独立发布，区分本地可用、Pages 已启用与线上部署结果。
 
 - 来源：用户于2026-11-17明确要求将原 `【MacOS】🆕新系统配置.command` 目录改为 `【MacOS】🆕新系统配置`，内按操作系统分目录，并以学术服务平台 `部署/` 的平台集合为范围；状态 confirmed。新根名称保留用户指定的 MacOS 前缀，不把它解释为只支持 MacOS。
 - 平台集合为 MacOS、WindowsOS、Ubuntu、Debian、RockyLinux、Alpine、AlibabaCloudLinux、FreeBSD；学术项目的 Windows 目录在这里用 WindowsOS 命名。该要求覆盖系统环境初始化，不表示在配置仓复制业务部署，也不将 Apple 专属能力假装为跨平台可用。

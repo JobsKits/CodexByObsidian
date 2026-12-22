@@ -20,7 +20,7 @@ repositories:
   - /Users/jobs/Desktop/JobsLanguageLearning
   - /Users/jobs/Desktop/JobsMosaicLab
 created: 2026-07-15
-updated: 2026-12-19
+updated: 2026-12-22
 tags:
   - codex-memory
   - project
@@ -135,6 +135,8 @@ tags:
 ---
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：557（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > Swift 与 Objective-C 新旧仓库的固定映射与共享处理边界。
 
@@ -594,7 +596,8 @@ tags:
 - 同日删除权限纠正（2026-10-07，confirmed）：用户明确要求“只要是远端，我都要允许删除”。本工程本地 hook 放行所有远端引用的原生删除，包含分支、标签与多引用删除；纯删除不依赖工作区快照脚本，切换旧分支后也可执行。普通推送继续检查快照与目标。先前只允许删除 `byPods` 的本地限制已取代（`superseded`），不再按远端名、分支名或快照启用状态限制用户删除。远端实际操作仍由用户执行，Codex 不自动清理 `main` 或其它远端记录。
 - 本工程不使用“逐层空白提交并Push”通用动作去整合全部远端；使用 Sourcetree 原生推送窗口或明确 ref 映射。双远端推同一最终提交的旧要求在本工程内已被取代（`superseded`），其它仓库继续遵循 [[SourceTree-脚本体系#七、逐层空白提交推送的递归范围|SourceTree 通用双线路策略]]。
 - 2026-10-16 严格分支管理确认：旧工程工作分支 `main`，新工程工作分支 `byPods`；仅新工程允许现有发布分支 `Gitee@snapshot` 例外，不是额外开发分支。它复用已提交文件树、保留独立快照父链，远端目标仍是 `byPods`；不得套用通用 Gitee 目标 `gitee` 命名，也不新建同名远端分支或其它辅助本地分支。既有其它分支只读核验并报告，不擅自删除、改名或重写。规则归 `/Users/jobs/.agents/skills/jobs-git-repository/SKILL.md` 的“OC 双工作目录与 Gitee 独立快照例外”专节。
-- 清空前同一 Gitee 远端还承载 OC 老工程的 `main`，不得由 Codex 默认列入清理范围。同日用户明确选择网页清空整个 Gitee 代码库并自行执行（2026-10-07，confirmed），该范围包含旧 `main`；重建时只推独立快照到 `byPods`，不自动把 GitHub 的 `main` 回推 Gitee。只读核对已确认 GitHub 的 `main` 与清空前 Gitee 的 `main` 提交相同，GitHub 原历史继续保留。操作已执行不等于服务端已成功恢复为空库，仍须核验实际结果。零点只切断以前历史，后续图像版本仍会累积容量。
+- 清空前同一 Gitee 远端还承载 OC 老工程的 `main`，不得由 Codex 默认列入清理范围。同日用户明确选择网页清空整个 Gitee 代码库并自行执行（2026-10-07，confirmed），该范围包含旧 `main`；重建时只推独立快照到 `byPods`，不自动把 GitHub 的 `main` 回推 Gitee。只读核对已确认 GitHub 的 `main` 与清空前 Gitee 的 `main` 提交相同，GitHub 原历史继续保留。操作已执行不等于服务端已成功恢复为空库，仍须核验实际结果。零点只切断以前历史，后续图像版本仍会累积容量。 其中仅重建 `byPods` 的范围已由[[#^oc-gitee-20261219|双分支重建决定]]取代（superseded）。
+- 2026-12-19 用户明确确认（confirmed，创建及更新于当日），Gitee `JobsGo/JobsOCBaseConfigDemo` 以老工程 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo` 的 `main` 和新工程 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods` 的 `byPods` 各自当前文件树重建独立首次提交。全新克隆已核验两条历史分别起于 `1087b367df43`、`6ba9416f3595`，默认分支 `byPods`。GitHub 与本地开发分支保留原历史。新工程沿用 `Gitee@snapshot`，老工程本地 `main` 与 `码云/main` 历史已分离，不能直接把开发历史强推回去。父仓 `JobsBaseConfig` 的子模块指针需单独核对。本次 GC 与重建授权仅限本次，未授权自动更新父仓或以后重写历史。 ^oc-gitee-20261219
 
 ## <span id="jobs-toc-heading-59" data-jobs-toc="v2">五十七、马赛克实验室 App 与后续双语言 Pod 规划 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -804,6 +807,7 @@ tags:
 
 - 来源：用户2026-11-16新增并确认；状态 confirmed；适用本笔记第一节OC两工程／Swift UIKit／SwiftUI及相邻Flutter工程；创建／更新2026-11-16。五端首页统一“功能实验室”，保留原生项目来源副标题、Flutter补来源。SwiftUI核查缺首页浮钟时补齐，不能把缺失作为永久差异。
 - <span id="home-clock-action-20261213">跨端浮钟手势</span>。用户 2026-12-13 明确要求，状态 confirmed，创建／更新 2026-12-13。覆盖 `JobsBaseConfig` 下的 12 个子 Git 工程和同级 `JobsOCBaseConfigDemo@ByPods`，包括 OC 新旧工程。Demo 首页浮钟短按进入「世界时钟」次级页面，页面标题相对整页居中。原地长按直接关闭，沿用设置开关重新显示。已有的长按拖动吸边继续保留，拖动或取消不触发关闭和跳转。旧确认弹窗和仅能拖动的方案均已 superseded。各端实现及实测范围见对应资产盘点。
+- <span id="duo-home-layout-20261222">iPhone Duo 首页适配</span>。用户于 2026-12-22 明确要求，状态 confirmed，创建／更新 2026-12-22。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 下各项目的 iOS 端和 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`。已有的旋转计时按钮默认跟随当前窗口右下安全区。左上浮钟默认露出导航栏和菜单。折展、旋转及窗口变化后重新定位，保留用户主动拖动和吸边手势。实际验证范围以各项目资产表为准。
 - 时间按钮按真实字体／语言／DynamicType与安全区自适应并留内边距，短按push世界时钟、长按拖动并沿既有四边吸附；原短按提示和长按确认隐藏明确 superseded，显隐仍从设置恢复。先前全屏拖动、计时／布局／主题语言更新保持落点等约束继续有效。
 - 世界页当前设备时区独立置顶，其余按同一瞬间有效UTC偏移各一知名代表（巴黎／纽约优先，含30／45分钟），显示城市、时区、UTC偏移、当地日期／星期／时分秒，使用系统规则处理DST，前台可见才每秒刷新，后台／离开停、返回立即校时。格式开关默认关即24小时，开为12小时，记住选择、立即刷新全部行并保留滚动；大写AM／PM，午夜12 AM、正午12 PM。格式仅世界页，首页仍24小时。
 - 用户同日追加：四原生当前时区向Flutter学习，放在格式开关下方的独立强调色卡片，突出当前时间并保留城市、IANA、UTC偏移、日期和星期；秒更新不能重建整个列表或丢失滚动。原生开关左标题须反映当前制式：ON显示12小时制、OFF显示24小时制；旧固定“12小时制”标题在四原生范围内 superseded，Flutter固定标签不据此一并改动。
@@ -919,7 +923,7 @@ tags:
 - 2026-12-01 用户进一步确认：两站的父仓 README 项目表只保留项目名和本地目录／README 两列。GitHub 页面只包含本站内容，Gitee 页面只包含本站内容，由 Git 过滤器生成。对外用 OC 的 `main`、`byPods` 分支名。新增工程按真实运行平台交付自动巡检和 WebSocket 联调，并按证据记录目标与验证范围。
 
 - 用户于 2026-12-01 明确要求维护 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 根 README 的直属子仓清单，显示名称取本地目录 `@` 后的项目名，链接使用 GitHub 或 Gitee 的实际仓库地址。状态 confirmed，创建及更新日期 2026-12-01。维护时核对父仓登记和实际子仓远端。Gitee 的 OC 仓库默认分支为 `byPods`，本父仓目录链接到 `main`。
-- 当前实现由父仓 README 内的两列地址提供映射。本地 `main` 采用 GitHub 主链接，父仓专用 Gitee 发布入口用 Git 过滤器生成对应提交，沿用一个本地开发分支。独立测试仓验证首次发布、重复运行、后续快进和远端独立改动保护。两平台父仓及 12 个子仓的 `main` 已由只读查询核对，真实远端尚未发布。操作见父仓 `Scripts/ReadmeLinks.mjs/README.md`。
+- 当前实现由父仓 README 内的两列地址提供映射。本地 `main` 采用 GitHub 主链接，父仓专用 Gitee 发布入口用 Git 过滤器生成对应提交，沿用一个本地开发分支。独立测试仓验证首次发布、重复运行、后续快进和远端独立改动保护。两平台父仓及 12 个子仓的 `main` 已由只读查询核对，真实远端尚未发布。操作见父仓 `.Scripts/ReadmeLinks.mjs/README.md`。
 - 2026-12-19 用户确认（confirmed）。`/Users/jobs/Documents/GitHub/JobsBaseConfig` 各子仓根 README 以 JobsOCBaseConfigDemo 和 JobsSwiftBaseConfigDemo 为样本，开头依次为标题、徽标、封面图和独占行 `[toc]`。各端介绍同一套项目能力，写清本端的入口、运行方法、主要模块和实际差异。每个子仓单列持续集成 [**GitHub Actions**](https://docs.github.com/actions) 章节，逐仓依据工作流说明触发条件、检查内容和产物。
 - 2026-12-19 用户补充确认（confirmed）。父仓和直属子仓根 README 的徽标在同一行用空格分隔，交给阅读器按宽度换行，不插入 `<br>`。工程信息用 `- ` 无序列表逐项展开。正文不放资产盘点、目录结构、Git 历史与统计边界，独立报告仍在项目报告目录维护。SwiftUI 前言简述项目用途和上手示例，不写历史记录、盘点或验证批次。
 - 父仓和子仓都遵循 [[30-工作流决策/工作流决策#十五、Markdown 动态目录过滤器|Markdown 动态目录过滤器]] 规则。用户再次明确覆盖 `/Users/jobs/Documents/GitHub` 中自维护且包含有效 `[toc]` 的 Markdown。工作区保留标签，Git 暂存时生成可折叠目录，检出时还原。父仓双站发布须保留各站链接并按该站正文更新目录。
@@ -955,7 +959,7 @@ tags:
 
 ## <span id="jobsbaseconfig-project-codex-skills-20261207">JobsBaseConfig 子仓脚本与项目级 Codex Skills</span>
 
-- 来源为用户于 2026-12-07 的明确要求，状态 confirmed。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的 12 个直属 Git 子仓。父仓及各子仓的工程级脚本归入各自根目录 `Scripts/`。项目级安装入口为 `Scripts/ScriptsByAI.command/ScriptsByAI.command`，可独立执行，并可由自维护 Podfile 在常规安装收尾调用。移动后同步引用、工程和工作流。
+- 来源为用户于 2026-12-07 的明确要求，状态 confirmed。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的 12 个直属 Git 子仓。子仓工程级脚本仍在各自根目录 `Scripts/`。用户于 2026-12-22 确认，父仓原可见路径约定 superseded，仅该父仓使用 `.官网/`、`.项目相关报告/`、`.Scripts/` 和 `.子Git配置.md`，突出各直属子工程。项目级安装入口为 `Scripts/ScriptsByAI.command/ScriptsByAI.command`，可独立执行，并可由自维护 Podfile 在常规安装收尾调用。移动后同步引用、工程和工作流。
 - 安装源为 [JobsSkills](https://github.com/JobsKits/JobsSkills) 默认分支。安装目标选 Codex，全体子仓启用 `jobs-github-actions`、`jobs-git-repository`、`jobs-markdown-docs`、`jobs-macos-shell`，各仓再依所用语言和平台选装，iOS CocoaPods 场景加入 `jobs-podspec`。分别验证 `npx` 和它实际启动的 `skills` CLI。项目级安装产物由各仓 Git 忽略。
 
 - 2026-12-07 追加确认：本范围内仓库根目录禁止保留指向 `Scripts/` 的历史软链接。Xcode、Finder 及 CI 调用同步指向现行脚本。Android Java／Kotlin、HarmonyOS ArkTS／仓颉四个设备巡检入口统一使用原生 zsh `.command`，保留原 CLI 参数与产物格式。状态 confirmed。上述约束替代本节早期保留根目录兼容链接的做法。

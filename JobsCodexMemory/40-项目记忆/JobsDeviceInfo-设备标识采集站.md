@@ -3,9 +3,9 @@ type: project-memory
 status: active
 scope: JobsDeviceInfo
 repository: /Users/jobs/Documents/GitHub/JobsProds/JobsDeviceInfo
-source: 2026-10-28 至 2026-12-14 用户要求、历史线上核验与本机工程验证
+source: 2026-10-28 至 2026-12-21 用户要求、历史线上核验与本机工程验证
 created: 2026-10-28
-updated: 2026-12-14
+updated: 2026-12-21
 tags:
   - codex-memory
   - project
@@ -34,6 +34,8 @@ tags:
 ---
 
 ## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：56（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 用户最初要求将采集站放在桌面。早期目录约定已更新（superseded），现见[[40-项目记忆/JobsDeviceInfo-设备标识采集站#project-layout-threejs|产品与部署分层、三维采集页]]。电脑生成二维码，手机确认后回传，两端显示结果。
 
@@ -85,7 +87,8 @@ tags:
 ## 五、<span id="project-layout-threejs">产品与部署分层、三维采集页</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 2026-12-14 用户明确要求（confirmed，适用 JobsDeviceInfo，创建与更新于当日）参照 JobsIM 将产品代码和部署代码分开存放，现有采集页引入 Three.js，表现细节由实现方设计。
-- 本机工程核验（scoped-verified，2026-12-14）前端在 `代码/项目代码/前端/Web/JavaScript/`，后端、迁移与资料在 `代码/项目代码/后端/Worker/`。MacOS 入口位于 `部署/MacOS/`，云端配置与 Pages 转发在 `部署/Cloudflare/`。`工具/` 生成网页，`测试/`、`需求/` 分列，根目录共用依赖声明和锁。旧扁平路径及七份目录文档计数已被本节取代（superseded）。
-- 三维手机仅接收页面状态，支持旋转、暂停、复位和静态回退。新码认领前仅检查连接，避免展示上次设备信息。当前本地基线为 38 项自动测试、109 项回环联调、10 组浏览器流程、两种构建和 17 份目录文档验证通过。本轮未发布，历史线上与真机结论不外推至新版。
+- 用户于 2026-12-21 确认（confirmed，创建和更新于当日），JobsDeviceInfo 不建独立官网，不启用 GitHub Pages。线上采集站沿用 Cloudflare Pages、Worker 与 D1。根 `README.md` 前言直接展示完整线上地址，`部署/README.md` 前言按黑色圆点逐行列出地址和使用要点，并专节解释跨设备配对、会话存储和系统回调需要服务端。网页构建统一归 `代码/项目代码/前端/Web/JavaScript/构建/`。
+- 本机工程核验（scoped-verified，2026-12-14）前端在 `代码/项目代码/前端/Web/JavaScript/`，后端、迁移与资料在 `代码/项目代码/后端/Worker/`。MacOS 入口位于 `部署/MacOS/`，云端配置与 Pages 转发在 `部署/Cloudflare/`。原 `工具/` 生成网页（2026-12-21 已迁移，superseded），`测试/`、`需求/` 分列，根目录共用依赖声明和锁。旧扁平路径及七份目录文档计数已被本节取代（superseded）。
+- 三维手机仅接收页面状态，支持旋转、暂停、复位和静态回退。新码认领前仅检查连接，避免展示上次设备信息。2026-12-14 本地基线为 38 项自动测试、109 项回环联调、10 组浏览器流程、两种构建和 17 份目录文档验证通过。本轮未发布，历史线上与真机结论不外推至新版。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

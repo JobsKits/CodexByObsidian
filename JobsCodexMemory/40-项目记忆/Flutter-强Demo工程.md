@@ -5,7 +5,7 @@ scope: flutter-demo-hub
 repository: /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo
 source: 用户于 2026-11-14、2026-11-15、2026-11-16 明确提出的工程长期建设及首页骨架要求
 created: 2026-11-14
-updated: 2026-12-19
+updated: 2026-12-20
 tags:
   - codex-memory
   - project
@@ -37,6 +37,8 @@ tags:
 ---
 
 ## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：97（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 用户希望 Flutter 工程长期平行于 OC／Swift 原生强 Demo；需求 confirmed；功能实现与编译／交互验证见下方当前基线，真实硬件验收单独记录。
 
@@ -72,7 +74,7 @@ tags:
 - <span id="refresh-interaction-20261116">Jobs刷新与加载合同</span>：来源为用户2026-11-16明确追加，状态 confirmed；创建／更新2026-11-16，范围为本工程公共Jobs刷新与分页包。参考OC的MJRefresh体验及Swift JobsByPods四边封装，横纵两端均可刷新／加载，按实际AxisDirection处理reverse／RTL并允许两端角色互换；达阈值松手请求、执行互斥、列表有界跟手、运行留区和完成回弹。上次刷新与上次加载分别显示，仅成功完成后推进，失败保留旧值、首次明确无记录，稳定业务键隔离且可跨启动恢复。有效用户触发带声音和触觉，各有默认开启的全局持久开关，自动首屏／静默预取不反复反馈，覆盖／后台／销毁停止。实际实现、音频资源与通道验证查当前资产表；模拟器与单元测试不代表真机听感／触感。
 - <span id="demo-theme-entry-20261116">Demo公共动作与首页视觉</span>：来源为用户2026-11-16确认，状态 superseded（右上动作约定，见下条）；创建／更新2026-11-16。每个Flutter Demo右上有唯一动作入口，纯主题页切白天／黑夜，已有业务动作汇入同一菜单且保留回调／禁用／返回；全局设置仍支持跟随系统，独立源码main与首页进入共用。先同步需求和资产再改代码；不通过第二导航栏或修改外源页面实现。首页Section／Cell与OC新旧、SwiftUI共同向Swift UIKit卡片的层级、留白和文字靠齐，保留稳定ID、折叠／拖排／置顶／最近。浮钟不得遮开屏，按当前路由、前台及真正完成的转场恢复，长按全屏拖动范围不缩减；原生同一约束见[[40-项目记忆/Jobs-iOS-仓库族#native-home-behavior-20261116|首页行为合同]]。
 
-- <span id="demo-teaching-catalog-20261121">三组 Demo 与说明页</span>：来源为用户 2026-11-21 明确要求，状态 confirmed，创建／更新 2026-11-21，范围为当前 Flutter 强 Demo 工程。功能实验室主目录依次提供 Flutter 原生控件、Jobs 封装控件、功能 Demo。前两组每个 Demo 聚焦一个控件，实际构造参数以中文备注解释，外层保持轻量，样例使用本地数据。状态管理归功能组，项目使用的各状态工具分别演示，只有此类教学按需使用网络示例。所有 Demo 接入主目录并保留实际源码独立 main，尺寸和字号走公共比例尺。头部导入区下说明与 App 可滚动说明页共用内容。右上从右至左为直接切换全局明暗主题、问号打开独立说明页，业务动作如有位于两者左侧。旧右上唯一动作合同更新为此条，实现和验证见工程「项目相关报告/Demo源码目录整理.md」对应章节。
+- <span id="demo-teaching-catalog-20261121">三组 Demo 与说明页</span>：来源为用户 2026-11-21 明确要求，状态 confirmed，创建／更新 2026-11-21，范围为当前 Flutter 强 Demo 工程。早期三组目录与右上操作排列已由[首页分组与 Demo 风格预览](#flutter-section-preview-20261220)更新，控件教学和说明页要求继续保留。前两组每个 Demo 聚焦一个控件，实际构造参数以中文备注解释，外层保持轻量，样例使用本地数据。状态管理归功能组，项目使用的各状态工具分别演示，只有此类教学按需使用网络示例。所有 Demo 接入主目录并保留实际源码独立 main，尺寸和字号走公共比例尺。头部导入区下说明与 App 可滚动说明页共用内容。右上从右至左为直接切换全局明暗主题、问号打开独立说明页，业务动作如有位于两者左侧。旧右上唯一动作合同更新为此条，实现和验证见工程「项目相关报告/Demo源码目录整理.md」对应章节。
   2026-11-22 用户补充确认：原生组包含 `CustomPaint / CustomPainter` 自绘示例，Demo 内须明确解释名称相近的画布 Widget 与绘制委托的分工。覆盖入口及验收见工程的三组教学资产。
 
 - 公共能力按用途拆到 `JobsByPubs`，类似 iOS 的 JobsByPods；不要把业务 Demo 全堆进公共包。
@@ -147,6 +149,7 @@ tags:
 
 - <span id="demo-sections-20261212">Demo 按首页 Section 归档</span>。用户于 2026-12-12 明确要求，状态 confirmed。Flutter 的 `lib/pages/demos` 中每个首页 Section 对应 `Section@…`，内部保留独立 Demo 目录和说明。JobsBaseConfig 直属子仓及外部 OC 新工程按各自首页的实际 Section 组织，跨组共享实现保有唯一源码入口。Flutter「Builder教学」使用独立 `main()`、单点演示和通俗中文注释，说明参数、执行时机与通知来源。入口与实测范围见工程资产盘点。
 - <span id="flutter-native-scroll-20261219">Flutter 原生滚动组件独立子组</span>。用户于 2026-12-19 明确要求，状态 confirmed，创建及更新均为 2026-12-19。适用 Flutter 强 Demo 工程。SingleChildScrollView 等 Flutter SDK 滚动组件的教学集中在「Flutter 专属 Demo → 原生滚动组件」，源码归 lib/pages/demos/Section@Flutter专属Demo/Section@原生滚动组件。首页和源码目录保持同一层级，实际教学内容与验证见项目资产盘点。
+- <span id="flutter-section-preview-20261220">首页分组与 Demo 风格预览</span>。用户于 2026-12-20 明确要求，状态 confirmed，创建及更新均为 2026-12-20。适用 Flutter 强 Demo 工程。「Jobs 封装控件」在首页独立成组。「Flutter 专属 Demo」只显示其余 13 个组名，点组名进入二级示例列表。每个具体 Demo 右上提供切换入口，复用从底部弹出的面板。「Android风格」和「iOS风格」同组各占一行，「取消」单独成组。可反复切换。iOS 真机和模拟器默认 iOS 风格，Android 真机和模拟器以及鸿蒙默认 Android 风格。实现和验证见工程「项目相关报告/Flutter-App骨架资产盘点.md」。
 - 来源为用户 2026-12-10 明确要求，创建及更新日期 2026-12-10，状态 confirmed。适用本工程及 Jobs 自维护 Flutter 工程的目录说明和源码注释。
 - 本工程公共目录改用 `lib/commons/`，Core 移入并添加 `index.dart`，各公共分组由 `lib/commons/index.dart` 汇总，资源对象按职责归纳。业务 Demo 归 `lib/pages/demos/`，继续保留独立 `main()`，目录组织与演示登记代码归 `lib/pages/demo_hub/`。
 - 每个自维护目录有 `README.md`，说明用途、文件归属和现有内容，结构或职责变化时同轮更新。自维护 Dart 文件在结构指令后简明说明文件用途。关键 Flutter SDK API 在代码旁讲清它做什么、何时执行、为什么在这里调用，按实际用法补充参数、返回值和生命周期。第三方及生成代码排除。文件顺序按 [[10-用户画像/长期偏好#dart-source-layout|Dart 文件顺序、参数与键值排版]] 执行。

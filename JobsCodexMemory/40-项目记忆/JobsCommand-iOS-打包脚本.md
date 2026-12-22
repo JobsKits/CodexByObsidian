@@ -35,6 +35,8 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：34（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 记录 `【MacOS】📦双击自动生成ipa文件.command` 的现有边界、确认方向和后续升级约束；规划项不能表述为已经落盘。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、项目边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

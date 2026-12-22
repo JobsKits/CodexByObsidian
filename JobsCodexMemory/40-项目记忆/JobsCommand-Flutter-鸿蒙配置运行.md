@@ -30,6 +30,8 @@ confirmation: confirmed
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：34（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 用户要求在已有 [**Flutter**](https://flutter.dev/) 配置运行入口之外，额外提供独立鸿蒙入口。参考源码为 `OS@Extension/MacOS@Extension/JobsHarmonySimulatorCreator`，原 Flutter 包及其已有未提交修改保留。
 
 ## 一、<span id="paths">工程与固定边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

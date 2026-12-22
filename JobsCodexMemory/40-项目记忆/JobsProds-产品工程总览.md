@@ -6,7 +6,7 @@ repository: /Users/jobs/Documents/GitHub/JobsProds
 source: 用户2026-11-17明确要求维护产品工程总览、修改任何内容必须同步README及工程改名
 confirmation: confirmed
 created: 2026-11-17
-updated: 2026-12-18
+updated: 2026-12-22
 tags:
   - codex-memory
   - project
@@ -36,6 +36,8 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：43（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 目录根为 `/Users/jobs/Documents/GitHub/JobsProds`，总览入口为该目录的 `README.md`，本地执行规约为 `AGENTS.md`。工程按一级产品目录计数，客户端、后端和独立子仓归入所属产品。
 
 ## 一、<span id="root-readme-sync">任何修改必须同步根总览</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -45,7 +47,21 @@ tags:
 - 核对工程数量、名称、路径、用途、版本／实施标段、当前能力与完成度及文档入口，保持相对链接有效；保留无关正文及用户已有改动。
 - 用户明确要求总览体现JobsIM包含的版本；依据其当前唯一需求区分客户端版本与产品实施标段，并说明当前完成度，不沿用旧分档记忆替代项目现行需求。
 
+- <span id="root-readme-platforms">产品支持平台</span>。用户于 2026-12-21 明确要求（confirmed，当日创建与更新），JobsProds 下每个一级工程的根 README 前言须准确列出所支持的平台。按实际客户端、组件宿主和部署入口核对，区分已有实现、仅编译、实测及规划。
+
 ## 二、<span id="projects">当前产品与命名</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- <span id="jobsprods-parent-20261222">JobsProds 父仓与 JobsKits 展示</span>。2026-12-22 用户明确调整产品集合组织方式，confirmed，当日创建与更新。`/Users/jobs/Documents/GitHub/JobsProds` 以父 Git 和子模块统一管理 12 个一级工程，保留独立仓库与版本。语言学习内的三项 Python 工具保持二级关系。既有子仓变更与父仓 gitlink 分开核对。父仓本地初始化不代表有远端、已发布或已授权推送。
+- <span id="jobskits-home-20261222">JobsKits 项目首页</span>。2026-12-22 用户指定，confirmed，当日创建与更新。`/Users/jobs/Documents/GitHub/JobsKits` 对应 JobsKits/JobsKits.github.io，`官网/index.html` 和 `官网/Catalog.js` 负责 Three.js 首页与项目清单。按 JobsProds 整体展示各子项目，覆盖 JobsBaseConfig 各子仓、独立 OC 新工程与 JobsGenesis 各级工程。OC 新旧分别指向 JobsOCBaseConfigDemo 的 byPods 和 main。重点展示 SourceTree、JobsMacEnvVarConfigs、[[40-项目记忆/JobsConfigOS-环境安装管理#setup-site-20261222|新系统配置]]、JobsPythonTools.py、OS@Extension 和 JobsDocs。项目源码与官网分别链接，官网可访问性按发布时核验。
+
+- <span id="independent-20261221">一级工程与依赖布局</span>。用户 2026-12-21 确认，状态 confirmed，取代原计数和内挂管理方式。JobsProds 下 12 个独立工程为语言学习（单机版）、JobsDeviceInfo、JobsInlineAsk、学术服务平台（陈泉羽）、啄木鸟维修平台（李林哲）、JobsIM、JobsIMKits、JobsMobileDB、JobsRelayKits、JobsRemote、JobsRemoteKits 及 JobsOCR。2026-12-21 用户修订，原 OCR 目录名与嵌套布局 superseded。JobsOCR 在 `代码/项目代码/Core/` 维护 Rust 内核，平台与语言接入层和 Core 平级。JobsRemote 将 iOS、Android、HarmonyOS、WindowsOS、MacOS、AlibabaCloudLinux、Debian、RockyLinux、Ubuntu 与 Web 分设目录，复用协作页。没有 Git 的项目由用户手动建仓。用户同日确认，`/Users/jobs/Documents/GitHub/JobsProds` 全部层级的 `项目相关报告/` 在 Finder 隐藏且由 Git 忽略，含示例、内嵌依赖和历史快照。保留本地原件，构建与分发不依赖本地报告。JobsIM 的 `代码/项目依赖/` 下放 JobsIMKits、JobsMobileDB、JobsRelayKits、JobsRemoteKits。JobsRemote 内同步 JobsRemoteKits。修改任一端时平行同步其他对应副本。基础版不启用远控，标准版再接入。接入示例覆盖 12 个工程的全部适用平台，JobsIMKits 另含 React Native 组件与独立示例，详见[[30-工作流决策/软件项目开发与交付规范#modules-20261221|示例与依赖同步]]。
+
+- <span id="website-scores">七个项目官网的百分制评分</span>。用户于 2026-12-22 明确要求（confirmed，当日创建与更新），适用于 JobsIM、JobsIMKits、JobsMobileDB、JobsRelayKits、JobsRemote、JobsRemoteKits 和 JobsOCR。各站同时给出满分 100 的总分、各分项得分与满分、对应依据和失分原因，让读者能够逐项复算。
+
+- <span id="jobsrelaykits-20261220">JobsRelayKits 独立网络中间件</span>。来源为用户 2026-12-20 原始需求、正式命名与首版范围选择，状态 confirmed，创建和更新于当日。适用 `/Users/jobs/Documents/GitHub/JobsProds/JobsRelayKits`。先将需求与架构写入[首版 TODO](<../../../../../JobsProds/JobsRelayKits/TODO/TODO.md>)，最后写代码。服务端采用 [**C++**](https://isocpp.org/) 和 [**Rust**](https://www.rust-lang.org/)，借鉴 [**Tailscale**](https://github.com/tailscale/tailscale) 和 [**coturn**](https://github.com/coturn/coturn)。首版同时做标准中继和私有组网，包含设备身份、虚拟地址、路由、访问策略。兼容 [**WireGuard**](https://www.wireguard.com/) 和 [**Headscale**](https://headscale.net/)。各端脚本先准备环境、下载和更新依赖，再按本机调试或服务器线上模式部署。独立交付前做回归纠错并将与 Tailscale、coturn 的三方评测及评分结论放在 JobsRelayKits 官网。JobsRemoteKits 长期负责网络质量检测、直连与中继自动选路、切网与重连、码率／分辨率／帧率调整和统一网络接入。 2026-12-20 用户要求按计划进入开发，首轮实现与实测边界见[本机回归](<../../../../../JobsProds/JobsRelayKits/项目相关报告/首轮实测/README.md>)。同日用户确认继续打磨生产能力，先做本机实测和异地验收工具。[生产准备](<../../../../../JobsProds/JobsRelayKits/项目相关报告/生产准备/README.md>)已验证独立设备离线授权、双端测试票、恢复和监测，公网、跨系统原生部署与多机验证仍待完成，之后再接入 JobsRemote。 用户于 2026-12-20 明确生产成熟度目标为 95 分以上，优先补齐能力和验收。按[首版目标](<../../../../../JobsProds/JobsRelayKits/TODO/TODO.md>)分别核对核心功能、网络可靠性、安全与权限、跨平台、性能与稳定性、独立部署与维护。官网功能评测单列，后续证据见[多节点回归](<../../../../../JobsProds/JobsRelayKits/项目相关报告/多节点回归/README.md>)及[负载与权限回归](<../../../../../JobsProds/JobsRelayKits/项目相关报告/负载与权限回归/README.md>)。
+- <span id="jobsrelaykits-deployment-20261220">JobsIM 标准版 → JobsRemote → JobsRelayKits</span>。用户 2026-12-20 确认的[部署目录与成功记录](<../../../../../JobsProds/JobsRelayKits/部署/模块路径与成功记录/README.md>)，状态 confirmed，创建和更新于当日。先完成 JobsRelayKits，再开发并接入 JobsRemote，最后在 JobsIM 标准版接入 JobsRemote。基础版保持独立。JobsRemote 单独部署仅在需要中继时询问 JobsRelayKits。JobsIM 标准版接入后，本机调试、服务器线上均先问 JobsRemote，再问 JobsRelayKits 两个独立根目录。每项须回车确认复用有效记录，拖入或输入可替换该项，无可用记录时留在当前题循环。整次部署成功后才保存，路径校验或子模块成功不写。失败或取消保留上次成功记录，首次失败不建记录文件。
+
+- <span id="jobsremote-product-kits-20261220">JobsRemote 与 JobsRemoteKits</span>。用户 2026-12-20 确认，状态 confirmed，创建和更新于当日。适用 `/Users/jobs/Documents/GitHub/JobsProds/JobsRemote`。[独立产品](<../../../../../JobsProds/JobsRemote/README.md>)面向用户，独立的 [JobsRemoteKits](<../../../../../JobsProds/JobsRemoteKits/README.md>)面向开发者。先推进此产品线，JobsIM 进入标准版再接。需求、阶段及十端清单在 [TODO](<../../../../../JobsProds/JobsRemote/TODO/TODO.md>)。参考 TailRemote 的窄接口、原生采集和浏览器观看。Rust 与 C++ 为首轮技术选型，后续按实测评估。Swift 复用 JobsByPods。先验核心回归和压测，保留组件内独立 Demo，再分别接入 JobsBaseConfig 十二个子仓及 JobsOCBaseConfigDemo@ByPods。两个官网使用 Three.js，按新手、快速判断与专业读者分层。当前七个一级产品工程，另计 JobsMobileDB 共八条产品线。
 
 用户于 2026-12-15 告知已将[[40-项目记忆/JobsInlineAsk-编辑器行尾问答|Jobs Inline Ask]]移入本目录。一级产品工程核对为六项。根 README 将位于 JobsIM 内的 JobsMobileDB 另计为一条产品线，合计七条产品线（confirmed／scoped-verified）。
 

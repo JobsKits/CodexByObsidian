@@ -507,6 +507,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -792,7 +794,7 @@ show_script_intro_and_wait() {
   [[ -t 0 ]] || { print -u2 -r -- '请在交互终端确认。'; return 1; }
   local jobs_intro_answer=''
   while true; do
-    IFS= read -r "jobs_intro_answer?按回车继续，Ctrl+C 取消：" || return 130
+    IFS= read -r "jobs_intro_answer?$(jobs_prompt_render '按回车继续，Ctrl+C 取消：')" || return 130
     [[ -z "$jobs_intro_answer" ]] && break
   done
 }
@@ -831,7 +833,7 @@ choose_sync_direction() {
   printf '1、以本机为准 → 同步到本文件夹\n'
   printf '2、以本文件夹为准 → 同步到本机\n'
   local direction
-  read -r 'direction?请选择同步方向（1/2，其他输入取消）：'
+  read -r "direction?$(jobs_prompt_render '请选择同步方向（1/2，其他输入取消）：')"
   case "$direction" in
     1)
       sync_local_to_backup
@@ -905,7 +907,7 @@ sync_backup_to_local() {
     printf '1、保留本机记录\n'
     printf '2、使用备份覆盖本机（覆盖前会保存本机快照）\n'
     printf 'q、取消剩余恢复\n'
-    read -r 'choice?请选择（1/2/q）：'
+    read -r "choice?$(jobs_prompt_render '请选择（1/2/q）：')"
     case "$choice" in
       1)
         kept=$(( kept + 1 ))

@@ -37,6 +37,8 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：41（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 记录两台 Mac 之间共用一套 Codex / WorkBuddy 配置的边界与同步方向。目的是让同一份规范在两台机器上语义一致，同时避免把宿主编译产物当成规范源码。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、设备分工与唯一源头 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

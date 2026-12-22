@@ -9,6 +9,10 @@ updated: 2026-10-01
 
 # <span id="前言">JobsEnglishWordBook 分级英语词典</span>
 
+## 🔥 前言
+
+> 当前总行数：27（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 - 用户于 2026-10-01 确认英语词本统一命名为 `JobsEnglishWordBook`，目录、包名、脚本、界面与打包名称同步。
 
 ## 一、已确认需求 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

@@ -9,6 +9,10 @@ updated: 2026-10-01
 
 # <span id="前言">JobsKanjiByJap 日语汉字点读</span>
 
+## 🔥 前言
+
+> 当前总行数：32（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 - 用户于 2026-10-01 明确将工程统一更名为 `JobsKanjiByJap`，目录、源码包 `jobs_kanji_by_jap`、界面、配置和双平台产物同步；远端不改。
 
 ## 一、已确认需求 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

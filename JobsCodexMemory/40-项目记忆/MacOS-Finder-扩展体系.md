@@ -4,7 +4,7 @@ status: active
 scope: macos-finder-extensions
 repository: /Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension
 created: 2026-09-13
-updated: 2026-12-19
+updated: 2026-12-22
 tags:
   - codex-memory
   - project
@@ -71,7 +71,30 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：480（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 记录 `MacOS@Extension` 中 Finder 右键功能的工程粒度、安装选择和文档表达约束。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、功能与工程边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- <span id="finder-git-app-20261221">Finder 应用包的 Git 范围</span>（2026-12-21 创建及更新，用户确认，confirmed，适用于 `JobsGenesis/OS@Extension/MacOS@Extension`）。允许提交工程内的 `*.app`，包括管理面板和各功能启动器。根 `.gitignore` 统一放行，原逐项列举和六条功能内的反向排除已被取代。`work/`、`build/` 和 `DerivedData/` 内的临时应用包仍按产物处理。允许提交不代表授权暂存、提交或推送。
+
+- <span id="manager-projects-20261221">双端管理面板独立工程</span>（2026-12-21 创建及更新，用户明确要求，confirmed，适用 OS@Extension）。MacOS@Extension 和 WindowsOS@Extension 各设「管理面板」独立目录，集中管理工程、可编辑的实际界面源码和可双击成品。Mac 保留独立 .xcodeproj，支持在 Xcode 内编译、运行与测试，并保留命令入口。Windows 交付 GUI .exe 和对应源码。更新界面时同轮核对成品、旧入口、官网、资产盘点与安装副本的差异，避免只更新脚本。参见 OS@Extension 的「管理面板日志资产盘点」。
+
+- <span id="finder-menu-layout-20261221">Finder 一级顺序与组内编辑</span>（2026-12-21 创建及更新，用户明确要求，confirmed，适用 OS@Extension）。同类一级项默认连续且保持相对位置，新建、打开、修复、清理（含删除）均保留原层级，不添加归类子菜单。安装面板各组的行序应与菜单对应。组尾「✍️ 编辑／✅ 完成」用紧凑的等宽按钮和不同前景图。编辑时用浅绿上移、浅黄下移替换末端选择状态和圆框。按整组首尾判断，首行不能上移、末行不能下移，中间行都能双向移动。允许单步和组内拖放插入跨过原有默认类别，不跨组，保存后不能因过滤、勾选或重开而跳动。非编辑时已选文案蓝色，未选灰色。「自动滚动」紧跟实时日志标题。总管理面板应双向支持卸载与独立清理。清除构建产物时可切换页签并提交卸载，卸载运行中也可点击「清除构建产物」。已提交的操作保留原范围，避免重复执行。清理期间禁止安装或更新，保留构建目录及登记、运行引用检查。核对 OS@Extension 的「右键菜单顺序资产盘点」与「管理面板日志资产盘点」。
+
+- <span id="project-language-menus-20261221">七种语言的项目右键工具</span>（2026-12-21 创建及更新，用户明确要求，confirmed，适用 OS@Extension）。Rust、Java、Go、C++、C、Ruby、Python 在 macOS 与 Windows 沿用 Flutter 的项目菜单交互，按命令拆分为可独立启用的功能。只在对应项目文件夹上显示，执行前检查相关工具链。功能变动同轮更新官网。范围限于 OS@Extension，具体识别条件与验收边界见「编程语言开发辅助工具资产盘点」。
+
+- <span id="flutter-pub-project-20261221">Flutter 右键全工程拉取</span>（2026-12-21 创建及更新，用户确认，confirmed）。macOS 与 Windows 的“拉取 Flutter Pub 依赖”覆盖所选工程主包、独立子包和示例，工作区由根统一解析。各包按现有 SDK、版本约束与覆盖设置优先取最新兼容版本，再拉取依赖。避免只恢复根包而让独立子包继续引用已清掉的缓存。保留私有源与路径依赖，不额外清理或修改版本约束，跳过第三方、生成物、链接与鸿蒙兼容模板。适用范围限于显式拉取入口，构建、体检和一键配置沿用原策略。
+
+- <span id="git-init-menu-20261221">文件夹右键建仓与重试推送</span>（2026-12-21 创建，2026-12-22 更新，用户明确要求，confirmed）。`OS@Extension` 的 macOS、Windows 两端按右键目标本层判断，父仓库不可代替目标。没有 `.git` 文件或目录时提供「新建Git本地仓并同步」「仅创建GitHub远程仓库」「创建GitHub仓库并同步」。第一项接受带或不带 `.git` 的 GitHub HTTPS 地址，空或无效持续重问。用户于 2026-12-22 确认，后两项通过 GitHub API 新建的仓库一律公开（Public），不改变既有仓库的可见性。核对公开状态和仓库地址后才继续。在仓库名提示中展示所选文件夹名，直接回车采用此名，也可手填，非法或重名时重问，纯创建显示地址后等回车打开网页。首次同步在暂存前启用 [[#git-filter-menu-20261221|Markdown 过滤器]]，暂存普通文件、根 `.gitignore`、`.github/` 与所需的四个过滤器文件，继续排除其余顶层隐藏项及被 Git 忽略的文件，提交说明和分支名默认 `first commit`、`main`，回车确认推送并设置上游，三个有推送的入口均在成功后询问是否打开远端，回车打开，非空跳过。仅有效工作树根在「Git操作」中提供「仅push」，兼容子模块和 worktree 的 `.git` 指针文件。实时查远端分支，用 fzf 单选，只有查到零分支才问名字，默认 `main`。上传显示文件计数、百分比及速率。用户于 2026-12-22 确认三个推送入口失败后，在原终端按一次空回车只重试一次推送，可持续至成功。保留 Git 诊断，复核原仓库、分支、提交和目标地址，发生变化则停止。可主动取消。不得自动重推、强推、重复建仓或提交。仅推送入口查询失败时，回车仅重查分支。详见 `项目相关报告/右键真实目标资产盘点.md#git-installation`。
+  - superseded（2026-12-22）。此前默认新建私有仓库的做法由 [[#git-init-menu-20261221|公开建仓规则]] 取代。
+  - superseded（2026-12-22）。此前首次暂存排除根 `.gitignore` 与 `.github/` 的做法由 [[#git-init-menu-20261221|当前首次暂存规则]] 取代。
+  - superseded（2026-12-21）。旧名称「仅创建GitHub仓库」与仓库名留空重问的规则已由 [[#git-init-menu-20261221|当前建仓规则]] 取代。
+
+- <span id="git-filter-menu-20261221">右键配置 Git 过滤器</span>（2026-12-21 创建，2026-12-22 更新，用户明确要求，confirmed）。适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension` 的 macOS 与 Windows。单独提供「配置 Git 过滤器」，自述写清两项作用。整文件暂存时把独占行 `[toc]` 生成可折叠目录，检出写回时还原标签，双向按本地标签形态更新已有的 [[30-工作流决策/工作流决策#markdown-effective-lines|前言有效行数]]。已有配置先询问覆盖或取消，默认取消，原样输入大写 `YES` 才更新本工具配置。遇到冲突保护原配置。普通目录只预置，不代建仓。手动建仓后在首次暂存前再运行，已有仓库仅配置本仓，不改全局、不代暂存或提交推送。两项会初始化本地仓库的右键操作在首次暂存前启用并核验过滤器，过滤器所需文件为 `.gitattributes` 以及 `.jobs-markdown-toc/` 下的转换工具、清单、说明。预置时包含 `.github/` 的 Markdown。首次建仓后按 [[#git-init-menu-20261221|首次暂存规则]] 生成同一份工作区与提交清单，排除被忽略的本地报告等路径，不删除本地文件。
+
+- <span id="finder-terminal-delivery-20261220">Finder 右键脚本的着色验收</span>（用户于 2026-12-20 通过实际右键抽查确认，confirmed，创建于 2026-12-20，更新于 2026-12-21）。适用 `JobsGenesis/OS@Extension`。涉及启动器或临时副本时，核对独立入口、聚合菜单、已安装资源和本次实际生成的脚本。覆盖真实登录环境和继承禁色的情况，区分源码、伪终端验色及真实菜单触发的证据。具体结果见 `项目相关报告/右键脚本终端输出资产盘点.md#finder-flutter-terminal-20261220`。用户于 2026-12-21 按终端截图确认「拉取 Flutter Pub 依赖」的显示约定。成功步骤、完整的 Flutter 版本 JSON 和 `Dart SDK version` 整行用绿色，正在执行的步骤用黄色，失败结果用红色，工程目录和 Flutter 命令的实际路径用蓝色。此约定限定在该菜单，不固定 SDK 版本或本机路径。
 
 - <span id="folder-readme-20261215">文件夹右键打开 README.md</span>（2026-12-15 创建及更新，用户明确要求，confirmed）。适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`。右键目标文件夹时只打开该文件夹直属的 `README.md`，只检查一层，不递归。双端功能标识为 `open-readme`。macOS 实测 FinderSync 直接打开「文稿」下的文件会遇到 `-54 / permErr`，临时目录测试未覆盖该权限场景。1.1 改由配套宿主复核文件身份并交给默认应用，在「文稿」下的真实工程通过 Finder 和 Typora 验证。实现与验收见 `项目相关报告/右键真实目标资产盘点.md#open-readme`。
 
@@ -96,7 +119,7 @@ tags:
 
 - <span id="terminal-run-project-heading-20261130">从终端运行时先标明项目</span>（2026-11-30 用户明确要求，confirmed，适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension` 的双端项目运行入口）。终端自述开头醒目显示本次实际运行的项目，所有项目类型与独立、聚合入口同步。单个 Dart Demo 的项目名称来自所属工程。
 
-- <span id="run-ios-simulator-confirmation-20261130">从运行菜单新建 iOS 模拟器的确认</span>（2026-11-30 用户明确要求，confirmed，2026-12-02 根据原生 Swift 工程截图确认同样适用于原生 iOS 工程右键工具）。MacOS RN 与原生 iOS 工程的新建模拟器流程中，fzf 列表去掉「取消本轮」，按 `Esc` 或 `Ctrl+C` 取消，子层按 `←` 返回。最终创建确认前在 fzf 上方以绿色显示已选机型和系统。Flutter 于 2026-12-13 改用[[#flutter-simulator-naming-20261213|命名后直接创建]]。实现与验证见项目资产盘点。
+- <span id="run-ios-simulator-confirmation-20261130">从运行菜单新建 iOS 模拟器的确认</span>（2026-11-30 用户明确要求，confirmed，2026-12-02 根据原生 Swift 工程截图确认同样适用于原生 iOS 工程右键工具）。MacOS RN 与原生 iOS 工程的新建模拟器流程中，fzf 列表去掉「取消本轮」，按 `Esc` 或 `Ctrl+C` 取消，子层按 `←` 返回。最终创建确认前在 fzf 上方以绿色显示已选机型和系统。各端现行操作见[[#flutter-simulator-naming-20261213|命名与创建确认]]。实现与验证见项目资产盘点。
 
 - <span id="native-ios-project-tools-20261130">原生 iOS 工程右键开发工具</span>（来源：用户于 2026-11-30 在当前任务明确要求，confirmed，创建／更新：2026-11-30，范围：`/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension`）。Swift、Objective-C、SwiftUI 的原生 iOS 工程目录提供 MacOS 专属菜单，含 Pod 安装、更新、当前项目构建产物清理、创建模拟器、终端运行及打包。运行时选择真机或模拟器，模拟器可复用或新建。打包默认选真机，无可用真机时走模拟器，须经健康体检的 fzf 明确选定具体设备。产物目录可手输或拖入，回车默认系统桌面。此条更新[原 iOS 菜单范围](#ios-tools-and-installer-groups)，实现及验证状态查项目 `项目相关报告/iOS开发辅助工具资产盘点.md`。
 
@@ -115,7 +138,6 @@ tags:
 
 **现行 Git 归属（2026-10-20）：** 十个工程统一由本仓直接跟踪，详见[单仓管理](#single-repository)。第四、七、八节关于独立子仓、远端、gitlink 和缺失下载补齐的历史状态已被该决策替代（`superseded`）；工程独立安装单元及产品行为继续有效。
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、功能与工程边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - <span id="extension-folder-labels-20261214">双端右键目录与安装面板</span>（2026-12-14 创建／更新，用户明确要求，confirmed）。在 `JobsGenesis/OS@Extension` 中，两个平台的一级功能目录以平台前缀加该端安装面板的中文功能名命名。省略前导装饰图标，目录分隔符使用全角字符。改名同步清单、总面板、独立包和资源定位，保持原功能标识。Windows 新增独立的桌面空白处「更新开发环境（update）」并接入安装面板。进度要求见[[40-项目记忆/JobsConfigOS-环境安装管理#update-download-progress-20261214|三处 update 的下载进度]]。
 
@@ -125,11 +147,13 @@ tags:
 
 - <span id="finder-live-derived-data-20261125">Finder 运行中清理 DerivedData</span>（用户 2026-11-25 明确要求，confirmed；限定 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension/MacOS@Extension`）：Finder 右键磁盘清理允许在 Xcode 和 iOS 模拟器保持打开时清理已确认的 DerivedData，沿用目录身份和内容清单复核。进程检查只在最终选中其他组时触发，跳过其他组仍可处理已选 DerivedData。终端 `clean` 与 Windows 右键沿用各自流程。实际 Finder 安装状态和限定验证见 JobsGenesis 根的 `项目相关报告/磁盘空间信息资产盘点.md`。
 
+- <span id="clean-protect-pub-20261221">磁盘清理保留 Dart 依赖</span>（用户在 Flutter 工程依赖丢失排查后明确同意，confirmed，创建及更新于 2026-12-21）。适用于 `JobsGenesis/OS@Extension` 的双端右键和 `JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的终端 `clean`。普通清理、全选和只读预览排除 Pub 公共包和哈希，保护工程 `.dart_tool`。已有 Pub 删除能力仅保留在单独的深度清理选项，默认跳过，显式选择后再确认。实现与平台差异见 `JobsGenesis/项目相关报告/磁盘空间信息资产盘点.md#pub-clean-20261221`。
+
 - <span id="portable-clean-20261218">清理脚本私有路径与自述</span>（用户 2026-12-18 明确要求，confirmed，当日创建及更新）。适用本仓双端右键清理和 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsConfigOS/【MacOS】🌍JobsMacEnvVarConfigs` 的终端入口。个人工程和工具路径由单个函数检查并收集，缺失跳过，可屏蔽唯一调用。保留 Finder 当次动态磁盘容量，绿色短自述优先列清理对象及影响。启动等待遵循[[10-用户画像/长期偏好#script-confirmation-case|空回车约定]]，各阶段选择与风险确认另行保留。
 
 - <span id="macos-clean-live-xcode-parity-20261205">两处 macOS 清理与运行中的 Xcode</span>（2026-12-05，用户确认）：Finder「磁盘剩余」和终端 `clean` 的清理功能保持对称。Xcode 六组均可在 Xcode 与 iOS 模拟器保持打开时选择并清理。已运行或状态转换中的设备保留，停止中的设备待稳定后另行选择，清理流程不主动结束上述应用或设备。开发范围覆盖 iOS、Android、Flutter、React Native 的派生构建与可重建依赖。以此覆盖前两条历史记录中终端预扫要求退出、Finder 只允许 DerivedData 的旧范围。
 
-  - 2026-12-11 用户确认 Finder「清理磁盘」的开发构建产物和可重建依赖阶段直接回车扫描。非空输入后回车跳过，清理前仍需选择并核对实际清单。适用项目 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension` 的 macOS Finder 分支。源码和已安装联合 App 的脚本通过隔离终端回归，签名与原扩展登记核对通过。
+  - 2026-12-11 用户确认 Finder「清理磁盘」的开发构建产物和可重建依赖阶段直接回车扫描。非空输入跳过的规则于 2026-12-21 增加[[#clean-protect-pub-20261221|独立 Pub 深度清理]]例外，清理前仍需选择并核对实际清单。适用项目 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension` 的 macOS Finder 分支。源码和已安装联合 App 的脚本通过隔离终端回归，签名与原扩展登记核对通过。
 
 - <span id="clean-confirmation-left-return-20261123">清理确认页用左方向键返回重选</span>（用户于 2026-11-23 明确要求，需求 confirmed）。双端右键清理及对应 MacOS 终端 clean 在选完并展示实际范围后，按 `←` 回到相应选择列表，重新核对和确认后才执行。既有确认与取消键沿用所在平台流程。入口和验证查 JobsGenesis 根的 `项目相关报告/磁盘空间信息资产盘点.md`。
 
@@ -236,6 +260,8 @@ tags:
 - <span id="codegraph-terminal-status-20261119">CodeGraph 最终状态与上游来源</span>（来源：用户 2026-11-19 根据实际右键输出明确要求；需求 confirmed；右键入口为双端 `codegraph-bootstrap`）：同步前核对项目身份，更新后核验索引且只展示一次最终状态。Finder 使用系统解析器分层展示，预检与最终原始 JSON 在纯文本日志中有独立标记。双端右键和 [[CodeGraph-安装与codemap命令|MacOS 独立安装器]]均在终端与日志记录 [**CodeGraph 上游仓库**](https://github.com/colbymchenry/codegraph)。Finder 在可着色交互终端中为 URL 加绿色下划线，体检健康 `✔` 为绿色、非阻断诊断 `⚠` 为黄色、真正失败 `✖` 为红色；纯文本模式不输出 ANSI。前一版已完成本机登记核验，本次更新通过隔离回归、Finder Debug 构建和临时项目真实 CLI 验证，已安装扩展与 Explorer 原生验收见项目资产盘点。
 
 ## <span id="jobs-toc-heading-7" data-jobs-toc="v2">六、Windows 平行工程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- <span id="os-extension-parity-macos-20261221">双端菜单回归以 macOS 为基准</span>（2026-12-21，用户明确指定，confirmed，适用 `OS@Extension`）。本机主要在 Mac 上改动，后续每次核对 Windows 时，对照 Mac 实际功能清单逐项检查管理开关、显示条件、顺序、命令、工具链和随包资源，说明系统自带及平台专属差异。源码及隔离验证与 Windows 虚拟机验收分开记录。用户于 2026-12-22 看过实拍后明确要求，两端管理面板的每个安装项名称前都必须有可见图标，逐项检查，不能只看组头。管理面板还需对照 macOS 检查 Windows 的字体、图标、布局与交互，并按[[30-工作流决策/软件项目开发与交付规范#paired-gui-screenshots-20261221|双端 GUI 实测截图与文档]]留图。本轮 Windows 的独立 Android / OpenHarmony 清理已按 Mac 范围对齐，Flutter 全量清理由独立菜单开关控制，取代 2026-10-24 的 Windows 清理限制记录。
 
 - 目录层级决策：来源为用户于 2026-10-20 将两端工程移入 `OS@Extension`，并明确选择“仅分类目录，JobsGenesis 直接管理两端”；状态：已确认；适用仓库：`/Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension`、`/Users/jobs/Documents/Github/JobsGenesis/OS@Extension/WindowsOS@Extension`；创建 / 更新：2026-10-20。`OS@Extension` 不建立独立 Git，顶层 `.gitmodules` 使用 `path = OS@Extension/MacOS@Extension` / `OS@Extension/WindowsOS@Extension`；section 名、两端远端、分支和原 gitlink 提交号保留。两端 `.git` 指向 `../../.git/modules/<原 section 名>`，实际元数据继续归顶层 `JobsGenesis/.git/modules/`。旧的顶层直属工作目录位置已替代（superseded）；下列适用路径按新位置维护，macOS 内部仍按第十节十工程单仓约束，不恢复历史子 Git。
 - 命名决策：来源为用户于 2026-10-20 明确要求“改为 WindowsOS@Extension，关联性的都改”；状态：已确认；适用仓库：`/Users/jobs/Documents/Github/JobsGenesis/OS@Extension/WindowsOS@Extension`；创建 / 更新：2026-10-20。旧目录名 `Windows@Extension` 已替代（superseded），下列适用路径按现名维护。父仓 `.gitmodules` 的 section / path、本地注册、gitlink 及 `.git/modules/WindowsOS@Extension` 已同步；源码头、两端文档、下载清单和 SourceTree 收藏路径一并更新。远端真实仓名仍为 `WindowsOS_Extension`；原有提交、分支、远端与未提交内容保留，未创建提交或推送。
@@ -486,7 +512,7 @@ tags:
   - 2026-12-17 用户确认，所有平台横向拼接、分行后各自平分整行宽度、终端可见时要先启动才显示进度、阶段详情左对齐及运行时显示暂停双竖线的旧行为已 superseded，现行约定见[配置窗口](#flutter-setup-selected-platforms)。
   - 用户于 2026-12-16 追加确认，配置窗口内 fzf 首项为返回且无筛选时默认定位第二项，需主动确认。退到当前步骤根层外时提示按回车重进菜单，保留同一会话及已完成步骤。Esc 或 Ctrl+C 仍可取消。配置后直接构建运行、整组进度联动滚动、项目名另占一行、未开始阶段显示占位文字、根层返回结束任务等旧行为已 superseded，现行约定见[配置窗口](#flutter-setup-selected-platforms)。
   - 2026-12-13 的标题旁项目名、单／多平台中央路线与流动绿线、运行中按电源键取消等旧约定已 superseded，现行规则见[本节 2026-12-16 更新](#flutter-setup-selected-platforms)。
-- <span id="flutter-simulator-naming-20261213">Flutter 运行与双击初始化模拟器命名</span>（2026-12-13，用户明确要求，confirmed）。右键「从终端运行 Flutter 项目」、`JobsCommand@iOS/【MacOS】其他/【MacOS】📱双击初始化iOS模拟器.command` 和 `JobsCommand@Flutter` 的 MacOS、WindowsOS 运行目录均适用。新建 iOS（仅 MacOS）、Android、鸿蒙模拟器，选定机型和系统后直接询问可选名称，空回车用默认名，提交有效名称即创建并启动，取消最终创建确认菜单。已有实例不重命名。该约定不改变 RN、原生 iOS 工程和桌面独立菜单。运行器的 SDK 下载上下文说明用绿色，URL 用蓝色。
+- <span id="flutter-simulator-naming-20261213">模拟器命名与创建</span>（2026-12-13 建立，2026-12-20 用户按实测截图更新，confirmed）。新规则取代提交名称就创建的旧流程。覆盖右键的桌面、Flutter、前端和原生入口，以及 iOS 其他、Flutter 双端运行和 Sourcetree 运行态与备份态。新建 iOS（仅 MacOS）、Android、鸿蒙模拟器依次选择机型、系统，输入名称或回车用默认名。绿色清单显示机型、系统、模拟器名，黄色显示提示和备注，最终确认后再创建和启动。按 ← 逐页返回，最远退到绿色自述等空回车。打开已有设备统一用“🚀双击打开已实例化的…模拟器”，保留原实例名称。运行器的 SDK 下载上下文说明用绿色，URL 用蓝色。
   - 选择 Android 时应在配置流程中准备 VS Code／Flutter 创建模拟器需要的命令行工具、Emulator 与兼容系统镜像。健康组件应复用，缺项再下载，设备实例留给实际创建动作。
   - HarmonyOS 可从尚未初始化的平台开始，用独立适配 Flutter 及项目所需工具准备该工程。用户的主线 Flutter／FVM 绑定应保留，各平台按本轮选择执行。2026-12-12 用户确认：鸿蒙 SDK 与工程不兼容时，在当前配置终端按回车进入 fzf 选择。候选限于不高于官方稳定版、符合项目 Flutter／Dart 要求的鸿蒙正式版；选择后优先用 FVM，回退至当前用户的全局鸿蒙 SDK，安装后同轮重新核验并继续。<span id="harmony-highest-stable-20261212">无兼容正式版时，fzf 首项推荐独立安装鸿蒙支持的最高 Flutter 正式版</span>，回车安装后复检。保留工程要求和主线绑定，仍有版本差距时说明 SDK 已就绪和工程待适配，继续其他平台。来源为本次 Flutter 工程文件夹右键截图与用户后续补充。[双端资产与验证](../../../../OS@Extension/项目相关报告/Flutter-Demo独立运行资产盘点.md#flutter-project-setup)
 
@@ -502,7 +528,7 @@ tags:
 - 来源：用户于 2026-10-28 根据 Finder 截图明确要求；状态：需求已确认；创建 / 更新：2026-10-28；适用范围：`/Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension/JobsFlutterTools` 的“拉取Flutter第三方依赖”。项目没有锚定可用 Flutter SDK 时，先在当前终端进入已有“安装/切换Flutter SDK版本”流程，完成绑定并复检项目 Flutter 与实际 Dart 可运行后，自动继续本次 `pub get`；健康绑定直接拉取。准备取消、失败或复检失败均不得拉取，不回退全局 SDK；不将此自动准备行为扩大到其它体检、清理、打包或 Windows 入口。
   - 实现 / 验证：`DispatchFlutterTools.zsh` 提前交 `InspectFlutterProject.zsh`；版本管理器在串接时区分取消与完成。20 组 / 126 条隔离断言及现有分发 8 组 / 26 条、原生切回 59 组 / 423 条通过。仅更新当前登记 `work/JobsFlutterToolsDerivedData` App 的三份脚本资源并重新签名，签名深验、资源字节比对与已装资源 20 组复测通过，菜单配置哈希保持一致；未在用户项目安装 SDK / 拉取依赖，真实 Finder 点击交互待用户验收。
 
-- 来源：用户于 2026-10-24 通过安装面板截图明确要求；状态：需求已确认，源码与隔离验证完成；适用仓库为本笔记登记路径。菜单与安装面板中的中文平台名统一使用 `OpenHarmony`，运行入口为“从终端运行 Flutter 项目”，完整清理入口为“清理当前 Flutter 项目构建产物”。“清理 Android / OpenHarmony 构建产物”允许 Flutter 根目录、Android 原生根目录、OpenHarmony 原生根目录及其内部空白菜单；仅该清理项扩展为空白菜单，通用终端与代码地图范围不变。Terminal 宿主强制 `--android-openharmony`，Flutter 只清已识别的两平台产物及对应 `build/app`、`build/ohos`，保留 iOS、桌面、`.dart_tool`；完整 Flutter 清理仍由 Flutter 子菜单承担。此范围替代下文旧“Flutter 根目录隐藏通用清理”约定（`superseded`）。Windows 本轮只同步已有菜单命名，清理仍限 Flutter / Android，不虚增平台能力；未重新安装扩展、执行真实清理或提交推送。
+- 来源：用户于 2026-10-24 通过安装面板截图明确要求；状态：需求已确认，源码与隔离验证完成；适用仓库为本笔记登记路径。菜单与安装面板中的中文平台名统一使用 `OpenHarmony`，运行入口为“从终端运行 Flutter 项目”，完整清理入口为“清理当前 Flutter 项目构建产物”。“清理 Android / OpenHarmony 构建产物”允许 Flutter 根目录、Android 原生根目录、OpenHarmony 原生根目录及其内部空白菜单；仅该清理项扩展为空白菜单，通用终端与代码地图范围不变。Terminal 宿主强制 `--android-openharmony`，Flutter 只清已识别的两平台产物及对应 `build/app`、`build/ohos`，保留 iOS、桌面、`.dart_tool`；完整 Flutter 清理仍由 Flutter 子菜单承担。此范围替代下文旧“Flutter 根目录隐藏通用清理”约定（`superseded`）。Windows 当时只同步已有菜单命名，清理仍限 Flutter / Android（已于 2026-12-21 由[[#os-extension-parity-macos-20261221|双端回归]]取代），不虚增平台能力；未重新安装扩展、执行真实清理或提交推送。
 
 - 来源：用户于 2026-10-24 根据总安装窗口截图，明确要求把二级子菜单功能显示为独立安装选项，并补充 WindowsOS 侧同步；状态：需求已确认。适用仓库：`/Users/jobs/Documents/Github/JobsGenesis/OS@Extension` 双平台。macOS Flutter 为十九个可执行叶子动作（打包三平台、体检两类、修复四项、清理两项及开发辅助），总面板为五十项 / 十二个安装单元；Windows 按已实现的十四个 Flutter 动作展开，总面板二十九项 / 十六个包，平台能力不强行虚增。分组及全局全选 / 全不选、空选不能提交继续保留。
   - 实现约束：勾选须实际过滤菜单与点击 / 宿主派发，空父菜单隐藏，同一包只安装一次；本次选了 Flutter 时精确替换该包动作，防止旧全选配置并回，未选整个 Flutter 包时保留原安装。macOS 配置为当前真实用户应用支持目录的 `JobsFinderExtensions/flutter-tools-features.conf`，缺失兼容全开，空或损坏关闭；旧聚合打包请求仅全部三平台启用时允许。独立 macOS Flutter 安装全开，卸载清配置，注册成功后才发布总面板选择。窗口按控件选两列 / 三列，超高仅中间区滚动且底栏固定；此为新功能颗粒度的布局事实，替代此前固定不滚动描述（`superseded`，仅本安装器）。
@@ -515,7 +541,8 @@ tags:
 - Flutter 开发、SDK、依赖、打包、体检、修复和清理统一放入“Flutter开发相关辅助工具”；后续 Flutter 功能继续加入该包的固定动作表及子菜单，不再新增外层 Flutter 专属入口。七个旧 Flutter 工程保留兼容源码，安装入口转交统一包；Terminal 旧 pub-get 动作标识保留兼容，菜单不再单独加入。
 - 来源：用户于 2026-10-23 指定 `JobsCommand@Flutter` 的 `import =＞package` 工具，确认它属于 Flutter 修复，要求 README 直接说明核心功能并去除历史修复 / 升级描述；状态：需求已确认。macOS 入口归入统一包的“Flutter项目修复”，仅精确 Flutter 根文件夹及其内部空白菜单显示。新增动作使用 `repair-package-imports`；已有 `repair-imports` 是中文 URI 编码修复，必须保留，不能混用或替代。相对 import 转换是静态操作，无需 FVM / Flutter SDK；包内自包含资源与独立主脚本同步，安装后不依赖外部源码目录。适用目录为 `JobsCommand@Flutter/Flutter@MacOS/小工具/【MacOS】⚙️import =＞package💣.command/` 与 `OS@Extension/MacOS@Extension/JobsFlutterTools`（均位于本仓族根 `/Users/jobs/Documents/Github/JobsGenesis/`）。
 - 此修复按引用文件位置解析，只转换真实指向本项目 `lib/` 的普通 Dart `import`（含条件 URI）；保护已有协议、注释 / 字符串、`export` / `part`、生成 / 第三方 / 链接。真实终端先预览，输入 `YES` 才备份写入；`--check` / `--dry-run` 全程只读。日志与原文备份在系统临时目录 `jobs-flutter-imports.XXXXXX/`，源码写入前复检内容、身份和清单，取消 / EOF 不写源码。2026-10-23 已通过 18 组隔离业务回归（含目录名与开关同名时仍需终端确认）、150 条真实 Swift 菜单 / 传输断言与独立 39 条终端检查；Debug 构建、深度签名和三份脚本字节对账通过，在既有 `work/JobsFlutterToolsDerivedData` 更新启用并刷新 Finder。原始需求的 README 已重写为实际功能示例与操作边界；未运行用户工程修复、提交或推送，真实 Finder 画面未单独复核。
-- 外层“清理 Flutter 构建产物”与原内层维护仅部分重叠：前者是无需 SDK 的静态白名单产物删除，后者有项目 FVM 的 `clean + pub get`、依赖和共享缓存维护。不能仅隐藏前者而丢掉其能力。现归入“Flutter清理维护工具”子菜单中的“清理当前项目构建产物”和“依赖与缓存维护”；新 `clean-build-artifacts` 在 FVM 门禁之前分发，旧 `maintenance` 动作保留。
+- 原“Flutter清理维护工具”下两项的显示层级已由[Flutter清理维护](#flutter-maintenance-direct-20261221)取代（superseded）。保留无需 SDK 的静态白名单清理兼容动作 `clean-build-artifacts` 和旧 `maintenance` 调用能力。
+- <span id="flutter-maintenance-direct-20261221">Flutter清理维护与项目锁文件</span>（2026-12-21，用户截图及连续补充，confirmed，适用于 `OS@Extension`）。右键 Flutter 项目，在“Flutter开发相关辅助工具 → Flutter清理维护”内直列各操作，撤掉“依赖与缓存维护”中间层。前两项是“清空全局缓存（flutter pub cache clean）”“清理构建产物（flutter clean）”。iOS、Android、鸿蒙、Web、macOS、Windows、Linux 分端清理。单独保留清理后拉取、刷新和升级，明确提供“修复全局缓存（flutter pub cache repair）”。共享缓存加括号说明，项目和 FVM SDK 路径用蓝色下划线，维护选择用经过调用链体检的 fzf。清空全局缓存与拉取 Flutter Pub 依赖先处理项目根 `pubspec.lock`，空回车保留，任意字符（含空格）再回车删除。用户要求点击 Finder 组名保持展开，验收须在真实 Finder 点击核对。用户同日明确将仅处理 Finder 中 Jobs 组名左键点击的辅助程序融入原有右键菜单内部，不另设独立入口。
 - 产物清理沿用 Terminal 原完整脚本并在统一包内自包含打包，两份逐字节一致；先预览，精确输入 `CLEAN` 才删除。Flutter 根目录隐藏通用外层清理，即使同层含原生工程标记也不回退成原生入口；单独选中已识别的原生 iOS / Android / 鸿蒙平台工程仍按平台处理。共享缓存、源码、锁文件、Pods 和 FVM SDK 的原保护边界保留。
 - 识别一致性覆盖块映射、单行 flow、引号和无 `lib/` 的合法 Flutter 声明；清单损坏、超限、重复或误导项拒绝。2026-10-23 已通过真实 Swift 菜单 / 传输、清理白名单、无 FVM 分发及安装映射隔离回归；两包在原 `work/*DerivedData` 路径重建成功、深度签名与打包脚本字节核对通过，精确路径登记为启用并刷新 Finder。真实右键可见性尚未单独复核，UI 验收时 Finder 窗口持续发生用户变更；未执行用户工程清理、提交或推送。
 
@@ -596,6 +623,8 @@ tags:
 
 
 ## 二十八、<span id="desktop-order-ide-scope-maintenance">桌面固定顺序、动态隐藏动作与 IDE 打开约束</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- <span id="project-simulators-20261220">单选项目的模拟器入口</span>（用户于 2026-12-20 通过 Finder 截图和文字指定，confirmed，创建和更新于 2026-12-20，适用 `OS@Extension`）。单选项目根文件夹时，模拟器动作与对应的「开发相关辅助工具」同级。Android 依次为「新建Android模拟器」「Android模拟器检测与修复」，鸿蒙依次为「新建鸿蒙模拟器」「鸿蒙模拟器检测与修复」。Flutter 原按平台穿插新建和修复，macOS 排列已由[[#finder-menu-layout-20261221|一级顺序与组内编辑]]替代（superseded）。沿用桌面开关及业务。Windows 同步适用项，省略 iOS。旧「仅桌面空白」约束在这三类单选根目录上被替代（superseded），桌面空白同样遵循新顺序，普通目录空白、文件和多选不新增入口。 同日用户从桌面抽查新建 iOS 模拟器时指出首屏无色。Finder 的桌面与项目入口须一起验收，按实际菜单标题、绿色自述、红色粗体确认与读入前复位逐项检查。仅菜单可见不足以证明终端正确。当前五项在 Terminal.app 沿用窗口调色板，已安装资源通过伪终端测试，窗口目视待核。
 
 - 来源：用户于 2026-10-26 连续通过桌面与空 work 文件夹截图明确要求，并指定 MacOS / WindowsOS 同步；状态：产品约束 confirmed；适用仓库 `/Users/jobs/Documents/Github/JobsGenesis/OS@Extension`；创建 / 更新：2026-10-26。
 - 两端隐藏文件菜单必须同时变化 emoji 与下一步动作：当前隐藏时“👁️ 显示文件”，当前显示时“🙈 隐藏文件”。不再把两种动作写在同一菜单标题内；读取异常则状态不可用并置灰，不能猜测。菜单只读状态，用户点击后才改变当前用户全局文件管理器显示偏好；不改文件属性。此条替代第二十二节及旧菜单图标快照的固定“显示 / 隐藏文件”标题（superseded）；安装面板可保留功能总称。

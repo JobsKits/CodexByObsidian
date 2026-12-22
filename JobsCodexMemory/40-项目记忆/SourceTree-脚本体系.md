@@ -5,7 +5,7 @@ scope: sourcetree-scripts
 runtime: /Users/jobs/SourceTree.command
 backup: /Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree
 created: 2026-07-15
-updated: 2026-12-19
+updated: 2026-12-20
 tags:
   - codex-memory
   - project
@@ -50,16 +50,18 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：150（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > SourceTree 脚本、同名 README 和脚本行为文档的双位置维护边界。
 
-2026-10-23 用户确认平台划分；2026-11-19 确认命名收口：两根中的原动作包位于 `SourceTree@MacOS/`，Windows 对应实现位于 `SourceTree@WindowsOS/`。本文历史路径记录保留其当时事实，但后续实际寻址使用新目录。带 ASCII 冒号的 Flutter 运行包已改为全角 `：`；菜单按新路径迁移并保留用户标题。详见 [[JobsGenesis-脚本双端目录]]。
-
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、必须同步的位置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+2026-10-23 用户确认平台划分；2026-11-19 确认命名收口：两根中的原动作包位于 `SourceTree@MacOS/`，Windows 对应实现位于 `SourceTree@WindowsOS/`。本文历史路径记录保留其当时事实，但后续实际寻址使用新目录。带 ASCII 冒号的 Flutter 运行包已改为全角 `：`；菜单按新路径迁移并保留用户标题。详见 [[JobsGenesis-脚本双端目录]]。
 
 - MacOS 默认运行库根为 `/Users/jobs/SourceTree.command`。
 - 备灾目录：`/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree`。
 - <span id="sourcetree-runtime-actions-20261129">SourceTree 菜单只用安装器释放的 MacOS 运行库</span>。用户于 2026-11-29 确认默认发布到 `~/SourceTree.command`，动作挂载到其 `SourceTree@MacOS`。安装器只在运行库通过校验后更新当前用户 `actions.plist`，迁移时保留用户自定义字段。目标选择显示完整默认路径，已有目标的回车保留与全大写 `YES` 备份替换合为一条提示。菜单迁移保护和验证归 `jobs-macos-shell/Sourcetree脚本路径与挂载规则.md`。
-- <span id="sourcetree-flutter-setup-20261219">Sourcetree 一键配置 Flutter 项目</span>。来源为用户 2026-12-19 提供的 Finder 和 Sourcetree 菜单截图及明确要求，状态 confirmed，创建及更新均为 2026-12-19。Sourcetree 仓库右键「自定义操作」保留「🚀 一键配置 Flutter 项目」，与「打开/运行Flutter项目」相邻。配置动作传入所选工程并复用系统右键工具的项目配置窗口。窗口内选择平台并启动配置，运行入口继续负责启动应用。
+- <span id="sourcetree-flutter-setup-20261219">Sourcetree 一键配置 Flutter 项目</span>。来源为用户 2026-12-19 提供的 Finder 和 Sourcetree 菜单截图及明确要求，状态 confirmed，2026-12-19 创建，2026-12-20 按用户截图及补充要求更新。Sourcetree 仓库右键「自定义操作」保留「🚀 一键配置 Flutter 项目」，与「打开/运行Flutter项目」相邻。配置动作传入所选工程并复用系统右键工具的项目配置窗口。窗口内选择平台并启动配置，运行入口继续负责启动应用。 macOS 两个入口每次新开都按[[40-项目记忆/MacOS-Finder-扩展体系#flutter-setup-selected-platforms|可用平台规则]]预选 Android、iOS、MacOS、Web。菜单回执保持纯文本，禁色变量不能传入独立配置终端。验收要检查已安装窗口、实际勾选和下方终端的绿色自述、红色粗体确认提示。
 - 来源：用户于 2026-10-09 再次确认双位置维护，2026-11-29 更新 MacOS 默认位置，状态 confirmed。运行侧改动同轮同步到备灾库相同相对路径，覆盖脚本、`README.md` 和脚本行为文档。原家目录 `~/JobsCommand@SourceTree` 运行路径已被替代，保留旧数据和可回退依据。
 - 来源：用户于 2026-10-16 明确要求保留唯一仓库副本并淘汰旧库，要求记住；状态：已确认；适用范围：`JobsGenesis` 内的 SourceTree 仓库位置与父子仓关系；创建 / 更新：2026-10-16。
 - `JobsGenesis` 内唯一保留的仓库副本为 `/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree`；淘汰 `/Users/jobs/Documents/Github/JobsGenesis/JobsConfigOS/🌲SourceTree.sh`，今后不得从备份或安装清单重新建立旧库。家目录的 MacOS 运行库按上述现行路径维护。
@@ -244,6 +246,8 @@ tags:
 - 六子仓均已通过修改后的脚本修复；父仓与六子仓的真实双向过滤、独立临时索引 add、原始目录 check 与 `commit -a --dry-run` 通过，原始业务 index、HEAD 和受控正文逐字节保持。Mac 新定向 17 项、原路径 18 项和 Windows 模块 13 项真实 Git 隔离回归通过。双位置 9 个修改文件同步核验，现有菜单目标与 `$REPO` 保持有效；未创建提交或推送，Windows 原生控制台与 WinPS 5.1 实机另验。
 
 ## 二十、<span id="terminal-style-template">终端临时配色与现行范本</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- <span id="sourcetree-menu-colors">macOS 菜单脚本彩色输出</span>。用户于 2026-12-19 确认截图内 37 个菜单动作要有彩色打印并能正常运行。范围限 Sourcetree 的 MacOS 动作。2026-12-20 核验，Apple Terminal 可能在脚本启动前已有 `NO_COLOR=1`。当前动作默认仅在可交互的 Apple Terminal 中为本次运行处理该值，保留纯文本模式和重定向，Sourcetree 输出窗以彩色图标区分提示，文件日志不写 ANSI。验收时检查终端承接脚本本身及自动化被拒后的备用启动，不能只看转交退出码。状态 confirmed，验证 scoped-verified。
 
 - 来源：用户于 2026-11-15 要求修复打开远程仓库地址及全域同源保护，并明确固化可复用范本；状态：需求 confirmed／限定验证 scoped-verified；适用范围：`/Users/jobs/Documents/GitHub/JobsGenesis` 及 `/Users/jobs/JobsCommand@SourceTree`。标准实现归现行 `jobs-macos-shell`，生产脚本内嵌完整保护，不能运行时依赖 Skill 路径。
 - 设置核验与退出阶段有界识别帧外回车／方向键；核验失败后重新查询当前19项颜色，只撤回匹配本轮目标的项，恢复成功用纯文本继续，业务只执行一次并保留真实退出码。当前等于原色不重复写回，后续改色保留；查询持续失败保留人工恢复入口与具体阶段／颜色项原因。原用户旧恢复脚本未执行，不能把隔离会话通过当作原TTY重跑通过。

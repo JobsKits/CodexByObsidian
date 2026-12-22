@@ -754,6 +754,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -1636,7 +1638,7 @@ show_script_intro_and_wait() {
   [[ -t 0 ]] || { print -u2 -r -- '请在交互终端确认。'; return 1; }
   local jobs_intro_answer=''
   while true; do
-    IFS= read -r "jobs_intro_answer?按回车继续，Ctrl+C 取消：" || return 130
+    IFS= read -r "jobs_intro_answer?$(jobs_prompt_render '按回车继续，Ctrl+C 取消：')" || return 130
     [[ -z "$jobs_intro_answer" ]] && break
   done
 }
@@ -1725,7 +1727,7 @@ sync_vault_memory() {
     "${SOURCE_DIR}/" "${TARGET_DIR}/" 2>&1 | tee -a "$LOG_FILE"
   local exit_code=${pipestatus[1]}
   if (( exit_code != 0 )); then
-    printf '✖ 同步失败，rsync 退出码：%s；日志：%s\n' "$exit_code" "$LOG_FILE" | tee -a "$LOG_FILE" >&2
+    printf '✖ 同步失败，rsync 退出码：%s；日志：%s\n' "$exit_code" "$LOG_FILE" | jobs_prompt_tee "$LOG_FILE" >&2
     return "$exit_code"
   fi
   success_echo "同步完成；未删除目标端独有文件。日志：$LOG_FILE"

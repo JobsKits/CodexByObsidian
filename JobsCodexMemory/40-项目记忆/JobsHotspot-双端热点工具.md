@@ -12,6 +12,10 @@ tags:
 
 # JobsHotspot 双端热点工具
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：24（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 ## 一、<span id="project-scope">已确认范围</span>
 
 - 状态 confirmed，来源为用户2026-11-05明确需求：用 Python 写独立 MacOS／WindowsOS GUI，把实体以太网／USB 网络输入通过电脑 Wi-Fi 输出为热点；仅 Wi-Fi 入网、无 Wi-Fi 模块或其它不可用情况应显示图文诊断并禁用开启。

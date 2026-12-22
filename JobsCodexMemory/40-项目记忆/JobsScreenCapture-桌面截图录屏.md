@@ -30,6 +30,8 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：22（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 适用 JobsPythonTools 内的 MacOS／WindowsOS Python 桌面工具。来源为 2026-12-10 同一项目对话，状态 confirmed。
 
 ## 一、<span id="capture-flow">交付与选区流程</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

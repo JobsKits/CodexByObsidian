@@ -33,6 +33,8 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：36（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 记录用户确认的工程拆分与桌面交互边界，不保存聊天、凭据或个人用量。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、项目归属 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

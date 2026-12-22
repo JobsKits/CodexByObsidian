@@ -5,7 +5,7 @@ scope: JobsGenesis-platform-scripts
 repository: /Users/jobs/Documents/Github/JobsGenesis
 source: 2026-10-23 用户明确要求五个脚本仓按平台划分；2026-11-19 确认目录命名收口
 created: 2026-10-23
-updated: 2026-11-29
+updated: 2026-12-20
 tags:
   - codex-memory
   - project
@@ -42,6 +42,8 @@ tags:
 ---
 
 ## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：93（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 用户确认的脚本平台边界；后续维护按实际平台目录定位，避免恢复成混排布局。
 
@@ -89,7 +91,8 @@ tags:
 ## 六、<span id="ssh-cli-python-gui">SSH 终端与 Python GUI 分工</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 来源：用户于 2026-11-04 连续明确调整；状态：confirmed；创建 / 更新：2026-11-04；适用范围：`/Users/jobs/Documents/Github/JobsGenesis/JobsCommand@Gits` 和 `/Users/jobs/Documents/Github/JobsGenesis/JobsPythonTools.py` 的个人 SSH 工具。
-- `JobsCommand@Gits` 维护 MacOS / WindowsOS 平行黑窗终端脚本，算法用 fzf，邮箱为唯一必需文字输入；旧“默认读取 Git / 不内置邮箱”约定为 superseded，用户随后明确指定默认 `295060456@qq.com`，仍允许编辑。名称统一去掉算法括号段，只保留“⚙️双击为私人账户生成 SSH 密钥”。
+- `JobsCommand@Gits` 维护 MacOS / WindowsOS 平行黑窗终端脚本，算法用 fzf，邮箱为唯一必需文字输入；旧“默认读取 Git / 不内置邮箱”约定为 superseded，用户于 2026-12-20 更新个人 SSH 默认邮箱为 `lg295060456@gmail.com`，仍允许编辑。名称统一去掉算法括号段，只保留“⚙️双击为私人账户生成 SSH 密钥”。
+- 来源为用户 2026-12-20 明确要求，状态 confirmed，创建及更新于 2026-12-20。Gits 的 MacOS／WindowsOS 私人 SSH 脚本、iOS 同功能入口及 `JobsSSHKeyMgr` 选择相同算法时，如已有密钥的公钥、私钥内嵌或 `ssh-agent` 备注与输入邮箱不同，应让用户选择同步更新邮箱并验证指纹保持不变，或另存新密钥并保留旧密钥。返回或取消不改密钥，不能因同步失败自动改走新建。
 - 图形版单独进入 `JobsPythonTools.py/JobsSSHKeyMgr.py/`，沿用兄弟 Python 工具的外层入口与内层工程格式，自包含实现双端同等业务，不依赖另一个仓库的本机位置。生成、配置、agent、登记及验证自动衔接，既有密钥不覆盖，授权不足如实显示待完成。
 - GUI 按钮两列布局；旧主窗口红底白字退出按钮已 superseded，用户改为 GitHub Token 网页（固定 `https://github.com/settings/tokens`，不使用 `settings/apps`），系统窗口关闭仍可退出，后续公钥显示方式改为主界面内嵌面板，不再提供独立弹窗关闭。默认邮箱可编辑，提供算法、GitHub 公钥网页与本机密钥文件夹入口。十语言和白天 / 黑夜 / 跟随系统主题遵循 [[10-用户画像/长期偏好#gui-i18n-theme-baseline|GUI 全局基础能力]]，语言另保留跟随系统。
 - 用户确认图形版新名称为 `JobsSSHKeyMgr`，目录 / 模块 / 构建名对应统一；旧 QSettings 域仅作为已保存偏好兼容项保留。原“独立公钥窗口”已于 2026-11-05 被用户新要求替代（superseded）：公钥面板常驻一级页面“执行结果”下方，显示完整内容、路径及可反复使用的复制按钮；不再弹出独立窗口，只展示 `.pub`，不展示私钥正文。ED25519 标为推荐并给出算法区别说明，RSA 4096 用于不支持 ED25519 的旧系统兼容。
