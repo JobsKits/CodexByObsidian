@@ -6,7 +6,7 @@ repository: /Users/jobs/Documents/GitHub/JobsProds
 source: 用户2026-11-17明确要求维护产品工程总览、修改任何内容必须同步README及工程改名
 confirmation: confirmed
 created: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-23
 tags:
   - codex-memory
   - project
@@ -36,7 +36,7 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：44（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 目录根为 `/Users/jobs/Documents/GitHub/JobsProds`，总览入口为该目录的 `README.md`，本地执行规约为 `AGENTS.md`。工程按一级产品目录计数，客户端、后端和独立子仓归入所属产品。
 
@@ -50,6 +50,9 @@ tags:
 - <span id="root-readme-platforms">产品支持平台</span>。用户于 2026-12-21 明确要求（confirmed，当日创建与更新），JobsProds 下每个一级工程的根 README 前言须准确列出所支持的平台。按实际客户端、组件宿主和部署入口核对，区分已有实现、仅编译、实测及规划。
 
 ## 二、<span id="projects">当前产品与命名</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- <span id="jobsim-editions-20261223">JobsIM 分期、官网与本地提交</span>。用户于 2026-12-23 明确要求，confirmed，当日创建与更新。适用于 `/Users/jobs/Documents/GitHub/JobsProds` 下 JobsIM 同一产品和远端。基础版 `JobsIM@1` 仍在测试收尾，标准版 `JobsIM@2` 从基础版切出并开始开发。进阶版 `JobsIM@3` 待启动时从标准版切出。本机分支依次为 `main`、`standard` 和预留名 `advanced`。两期并存时父仓 12 个产品、13 个一级子模块。
+- 低期修复逐级合入已启动的高期，高期独有业务不向下合并。产品官网始终唯一，各目录同步最前一期的进度，先按需求逐期展示继承、增量和验证状态。Codex 负责核对所属分支并本地提交 JobsIM 改动及对应父仓指针，推送由 Jobs 本人执行。细则见各期 `.agents/skills/jobsim-project/SKILL.md`。
 
 - <span id="jobsprods-parent-20261222">JobsProds 父仓与 JobsKits 展示</span>。2026-12-22 用户明确调整产品集合组织方式，confirmed，当日创建与更新。`/Users/jobs/Documents/GitHub/JobsProds` 以父 Git 和子模块统一管理 12 个一级工程，保留独立仓库与版本。语言学习内的三项 Python 工具保持二级关系。既有子仓变更与父仓 gitlink 分开核对。父仓本地初始化不代表有远端、已发布或已授权推送。
 - <span id="jobskits-home-20261222">JobsKits 项目首页</span>。2026-12-22 用户指定，confirmed，当日创建与更新。`/Users/jobs/Documents/GitHub/JobsKits` 对应 JobsKits/JobsKits.github.io，`官网/index.html` 和 `官网/Catalog.js` 负责 Three.js 首页与项目清单。按 JobsProds 整体展示各子项目，覆盖 JobsBaseConfig 各子仓、独立 OC 新工程与 JobsGenesis 各级工程。OC 新旧分别指向 JobsOCBaseConfigDemo 的 byPods 和 main。重点展示 SourceTree、JobsMacEnvVarConfigs、[[40-项目记忆/JobsConfigOS-环境安装管理#setup-site-20261222|新系统配置]]、JobsPythonTools.py、OS@Extension 和 JobsDocs。项目源码与官网分别链接。2026-12-22 线上实测，首页构建时通过 `--probe` 把子站可用状态写入发布包的 `Catalog.js`。子站首次上线后，按授权重新运行首页的 `deploy.yaml`，再从精选卡片验证。
