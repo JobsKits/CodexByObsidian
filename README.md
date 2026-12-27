@@ -20,7 +20,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：33（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：34（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+[**CodexByObsidian 官网**](https://jobskits.github.io/CodexByObsidian/) · [本地打开官网](./.官网/index.html)
 
 [目录结构](#repository-layout) · [同步脚本流程](#repository-script-flows)
 
