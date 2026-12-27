@@ -5,7 +5,7 @@ scope: indra-ocr-port
 repository: /Users/jobs/Documents/GitHub/OCR
 source: 2026-11-16 用户明确改用Rust重写、指定OCR工程与JobsBaseConfig各宿主集成、独立Demo验收及README致谢
 created: 2026-11-16
-updated: 2026-11-18
+updated: 2026-12-27
 tags:
   - codex-memory
   - project
@@ -33,11 +33,13 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：38（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：39（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 保存已确认的项目目标与源码定位，评估建议和实际实现必须分开。
 
 ## 一、<span id="confirmed-scope">已确认目标与边界</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- 2026-12-27 用户确认的产品根与跨仓维护方式见 [[40-项目记忆/JobsProds-产品工程总览#jobsocr-ai-sync|JobsOCR 双向同步]]，早期种子目录仅作历史记录。
 
 - <span id="core-seed-layout-20261117">OCR仅作为源码核心种子</span>：来源：用户2026-11-17明确纠正项目定位，状态 confirmed；适用 `/Users/jobs/Documents/GitHub/OCR`。它不是传统前后端软件工程，不套用从零到一的需求／代码／部署／交付目录模板。核心唯一入口为 `JobsOCR/`，内含算法、C头、tests、Models、许可与可复用Apple图片桥；核心README集中原理、参数、代码地图、限制和Apple原生离线OCR详细对比，根README负责各端使用／源码接入。禁止将自建`.a/.o`等库或SDK包作为开源分发物；宿主使用时在仓外编译，模型保留独立许可。此前“交付/Apple源码SDK包为默认入口”的目录／交付形态仅此部分 superseded，五外部宿主原有自包含源码不变。用户同日要求核对后合并并删除临时归档：独有MacOS示例源码归JobsOCR/Examples/MacOS，ORT来源／旋转夹具／历史证据保全至本工程；5候选43清单文件与真实宿主及后继提交核对、328保全文件逐字节检查后，已整体删除同级OCR-本地归档-20261117。当前实现和验证查本仓 `项目相关报告/README.md`；目录整理快照的7算法文件与模型SHA保持，21契约、新位置扫描CLI35行及中文图禁网进程已验（scoped-verified），不外推全部宿主或随后并行算法已重验。用户同日确认另一聊天正在优化算法，并要求最终合成同一个OCR工程；共用当前JobsOCR源码，禁止另建第二套核心／恢复旧目录，最终算法以合并回归为准；同日合并核对的8个src摘要与30核心契约／8图端到端／35行扫描已验版本一致，模型不变，Mac示例4组纯契约通过，各消费App本轮重建另验。Apple Vision同样离线；可证实亮点为开放可修改管线／跨平台合同，不宣称重写必然更准或全面更快。
 

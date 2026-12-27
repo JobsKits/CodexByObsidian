@@ -5,7 +5,7 @@ scope: JobsGenesis-platform-scripts
 repository: /Users/jobs/Documents/Github/JobsGenesis
 source: 2026-10-23 用户明确要求五个脚本仓按平台划分；2026-11-19 确认目录命名收口
 created: 2026-10-23
-updated: 2026-12-20
+updated: 2026-12-27
 tags:
   - codex-memory
   - project
@@ -35,6 +35,7 @@ tags:
 - [十、脚本规范统一与源码迁移](#script-unification-20261117)
 - [十一、父子 Git 仓库管理收口为双端 Python GUI](#nested-git-gui-20261118)
   - [隐藏 Git 管理源码](#nested-git-gui-hidden-source-20261119)
+- [十二、Quicktype 双端部署](#quicktype-deployment)
 
 </details>
 <!-- jobs-toc:end -->
@@ -43,7 +44,7 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：93（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：94（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 用户确认的脚本平台边界；后续维护按实际平台目录定位，避免恢复成混排布局。
 
@@ -170,5 +171,9 @@ tags:
 ### <span id="nested-git-gui-hidden-source-20261119">隐藏 Git 管理源码</span>
 
 - 来源：用户于 2026-11-19 明确要求 Git 仓库管理源码仅用于溯源且应隐藏；状态：confirmed（需求）／scoped-verified（本机 MacOS 属性与两仓源码回归）；适用范围仍仅限 JobsGenesis 与其子仓 JobsConfigOS 两个实际 Git 根。两仓的 <code>Git仓库管理/</code> 已改为 <code>.Git仓库管理/</code>；根 <code>【MacOS】🧩Git仓库管理.command</code> 与 <code>【Windows】🧩Git仓库管理.cmd</code> 保持可见，并以相对路径启动隐藏源码。当前 MacOS 目录同时带 hidden 文件系统标志；WindowsOS 启动器进入前执行 <code>attrib +h</code>，资源管理器实机隐藏效果待在 WindowsOS 上运行一次入口后核验。本次不改变 Git 面板业务能力、Git 工作区状态或远程仓库。
+
+## 十二、<span id="quicktype-deployment">Quicktype 双端部署</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+用户于 2026-12-26 明确要求在 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsCommand@Others` 提供 MacOS 与 WindowsOS 两端的 Quicktype 部署脚本。脚本包可随机器和启动目录迁移，用 fzf 选择本地或 GitHub Pages。用户于 2026-12-27 确认按 `Others@MacOS/【MacOS】Quicktype.command/` 和 `Others@WindowsOS/【WindowsOS】Quicktype.ps1/` 分别包裹部署与反部署目录。双端部署目录的网页统一为 `官网/index.html`，与 `Release/JobsQuicktype.mjs/` 的构建输出同步。状态 confirmed，创建于 2026-12-26，更新于 2026-12-27。未指定固定发布仓库，开发脚本不等于授权实际建仓、提交或发布。验证范围见子仓 `.项目相关报告/Quicktype资产盘点.md`。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

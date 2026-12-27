@@ -4,7 +4,7 @@ status: active
 scope: macos-finder-extensions
 repository: /Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension
 created: 2026-09-13
-updated: 2026-12-22
+updated: 2026-12-24
 tags:
   - codex-memory
   - project
@@ -71,7 +71,7 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：482（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：483（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 记录 `MacOS@Extension` 中 Finder 右键功能的工程粒度、安装选择和文档表达约束。
 
@@ -86,6 +86,8 @@ tags:
 - <span id="project-language-menus-20261221">七种语言的项目右键工具</span>（2026-12-21 创建及更新，用户明确要求，confirmed，适用 OS@Extension）。Rust、Java、Go、C++、C、Ruby、Python 在 macOS 与 Windows 沿用 Flutter 的项目菜单交互，按命令拆分为可独立启用的功能。只在对应项目文件夹上显示，执行前检查相关工具链。功能变动同轮更新官网。范围限于 OS@Extension，具体识别条件与验收边界见「编程语言开发辅助工具资产盘点」。
 
 - <span id="flutter-pub-project-20261221">Flutter 右键全工程拉取</span>（2026-12-21 创建及更新，用户确认，confirmed）。macOS 与 Windows 的“拉取 Flutter Pub 依赖”覆盖所选工程主包、独立子包和示例，工作区由根统一解析。各包按现有 SDK、版本约束与覆盖设置优先取最新兼容版本，再拉取依赖。避免只恢复根包而让独立子包继续引用已清掉的缓存。保留私有源与路径依赖，不额外清理或修改版本约束，跳过第三方、生成物、链接与鸿蒙兼容模板。适用范围限于显式拉取入口，构建、体检和一键配置沿用原策略。
+
+- <span id="git-add-to-parent-20261224">右键加入父仓库</span>（2026-12-24 创建及更新，用户明确要求，confirmed）。适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension` 双端。Git 分组的「加入父仓库」只在目标本身是 Git 仓库时提供。上层已有仓库时把当前仓库加入最近的父仓。没有父仓时，询问是否将直接上一级建为父仓，默认否。
 
 - <span id="git-actions-20261222">已有仓库的远端补录与提交菜单</span>（2026-12-22，用户明确要求，confirmed）。适用于 `OS@Extension` 的 macOS 和 Windows。在已初始化但没有远端的仓库选择「打开 Git 远程地址」或「复制 Git 远程地址」时，终端先问地址，直接回车再问是否创建远端。再按回车同意，沿用 [[#git-init-menu-20261221|公开建仓与默认仓库名]]，写回 `origin` 后继续打开或复制。仅补远端不提交、不推送。两端「Git操作」与安装面板同步提供「仅add」「add+commit」「add+commit+push」「commit+push」。三个提交入口均询问提交说明，回车留空，允许无改动提交。「commit+push」沿用暂存区，不自动 add。变更时同步说明、流程图与官网，单列 VMware Windows 功能和安装面板实测结果。
   - superseded（2026-12-22）。原「在终端创建空白 Commit 并 Push」由 [[#git-actions-20261222|commit+push]] 取代，取消固定空白提交。
