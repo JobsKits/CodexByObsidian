@@ -143,7 +143,7 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：575（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：576（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > Swift 与 Objective-C 新旧仓库的固定映射与共享处理边界。
 
@@ -605,10 +605,11 @@ tags:
 - 同日使用流程补充（2026-10-07，confirmed）：开发、提交与拉取 GitHub 都保持检出 `byPods`；Sourcetree 推 Gitee 只在窗口选择快照源分支，无须检出快照。仅删除本地 remote-tracking 记录不等于服务器删除成功。
 - 同日删除权限纠正（2026-10-07，confirmed）：用户明确要求“只要是远端，我都要允许删除”。本工程本地 hook 放行所有远端引用的原生删除，包含分支、标签与多引用删除；纯删除不依赖工作区快照脚本，切换旧分支后也可执行。普通推送继续检查快照与目标。先前只允许删除 `byPods` 的本地限制已取代（`superseded`），不再按远端名、分支名或快照启用状态限制用户删除。远端实际操作仍由用户执行，Codex 不自动清理 `main` 或其它远端记录。
 - 本工程不使用“逐层空白提交并Push”通用动作去整合全部远端；使用 Sourcetree 原生推送窗口或明确 ref 映射。双远端推同一最终提交的旧要求在本工程内已被取代（`superseded`），其它仓库继续遵循 [[SourceTree-脚本体系#七、逐层空白提交推送的递归范围|SourceTree 通用双线路策略]]。
-- 2026-10-16 严格分支管理确认：旧工程工作分支 `main`，新工程工作分支 `byPods`；仅新工程允许现有发布分支 `Gitee@snapshot` 例外，不是额外开发分支。它复用已提交文件树、保留独立快照父链，远端目标仍是 `byPods`；不得套用通用 Gitee 目标 `gitee` 命名，也不新建同名远端分支或其它辅助本地分支。既有其它分支只读核验并报告，不擅自删除、改名或重写。规则归 `/Users/jobs/.agents/skills/jobs-git-repository/SKILL.md` 的“OC 双工作目录与 Gitee 独立快照例外”专节。
+- 2026-10-16 严格分支管理确认：旧工程工作分支 `main`，新工程工作分支 `byPods`；当时仅新工程允许发布分支 `Gitee@snapshot`，这一范围已由[[#^oc-main-auto-snapshot|老工程发布约定]]取代（superseded）。新工程继续使用原有发布分支。它复用已提交文件树、保留独立快照父链，远端目标仍是 `byPods`；不得套用通用 Gitee 目标 `gitee` 命名，也不新建同名远端分支或其它辅助本地分支。既有其它分支只读核验并报告，不擅自删除、改名或重写。规则归 `/Users/jobs/.agents/skills/jobs-git-repository/SKILL.md` 的“OC 双工作目录与 Gitee 独立快照例外”专节。
 - 清空前同一 Gitee 远端还承载 OC 老工程的 `main`，不得由 Codex 默认列入清理范围。同日用户明确选择网页清空整个 Gitee 代码库并自行执行（2026-10-07，confirmed），该范围包含旧 `main`；重建时只推独立快照到 `byPods`，不自动把 GitHub 的 `main` 回推 Gitee。只读核对已确认 GitHub 的 `main` 与清空前 Gitee 的 `main` 提交相同，GitHub 原历史继续保留。操作已执行不等于服务端已成功恢复为空库，仍须核验实际结果。零点只切断以前历史，后续图像版本仍会累积容量。 其中仅重建 `byPods` 的范围已由[[#^oc-gitee-20261219|双分支重建决定]]取代（superseded）。
 - 2026-12-19 用户明确确认（confirmed，创建及更新于当日），Gitee `JobsGo/JobsOCBaseConfigDemo` 以老工程 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo` 的 `main` 和新工程 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods` 的 `byPods` 各自当前文件树重建独立首次提交。全新克隆已核验两条历史分别起于 `1087b367df43`、`6ba9416f3595`，默认分支 `byPods`。GitHub 与本地开发分支保留原历史。新工程沿用 `Gitee@snapshot`，老工程本地 `main` 与 `码云/main` 历史已分离，不能直接把开发历史强推回去。父仓 `JobsBaseConfig` 的子模块指针需单独核对。本次 GC 与重建授权仅限本次，未授权自动更新父仓或以后重写历史。 ^oc-gitee-20261219
 - 2026-12-22 创建并更新（用户授权本次续接，confirmed，远端实测 verified）。OC 老工程本地 `main` 与 `码云/main` 没有共同祖先。以码云当前快照为唯一父提交，复用本地已提交文件树，普通推送到 `码云/main`，不带标签。本次 `1087b367df43` 续接到 `2a698b361df5`，与开发提交 `45cf451016f5` 文件树一致。码云父仓 `JobsBaseConfig` 的 `692433c400f4` 把子模块固定在开发提交，按该提交单独克隆返回 `not our ref`，按快照提交克隆成功。递归克隆依赖所选平台确实能取到的提交号，文件树相同仍须验证。同日用户另行授权修复父仓。码云 `JobsBaseConfig` 的 `b0ace9323b67` 仅将 OC 指针换成 `2a698b361df5`，GitHub `692433c400f4` 保留 `45cf451016f5`。双方全新递归浅克隆均检出 12 个子模块，仅 OC 提交号不同，文件树相同。后续同步父仓应从码云当前父提交续接，保留平台对应指针，避免直接推送或合并另一端 `main`。未改 `byPods`，本次授权不延续。 ^oc-gitee-main-gitlink
+- 2026-12-27 用户确认并要求参照新工程配置老工程，创建及更新于当日，confirmed / 本机安装与演练 verified。`/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo` 在 `main` 开发，拉取和推送 `GitHub/main` 保留完整历史。本地 `Gitee@snapshot` 跟踪 `码云/main`，从码云既有快照续接。此条取代旧规则中“仅新工程允许快照”的限制。`Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】gitee_snapshot.command/` 提供安装、检查、手动补同步及撤回。四个本地 Git 钩子在提交、合并或改写后只同步已提交的文件树，同树跳过，推送前核对分支及历史。Sourcetree 推送到码云只选 `Gitee@snapshot → main`，取消标签，不检出快照开发，不合并双端历史，不强推。新工程仍是 `Gitee@snapshot → 码云/byPods`。首次克隆另装本仓钩子，不自动推送或更新父仓指针。首次安装复用 `446e2d228357`，与 `16b52d83f6fe` 同树，双端实际 Git 预演及隔离仓推送验证通过。 ^oc-main-auto-snapshot
 
 ## <span id="jobs-toc-heading-59" data-jobs-toc="v2">五十七、马赛克实验室 App 与后续双语言 Pod 规划 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
