@@ -143,7 +143,7 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：576（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：577（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > Swift 与 Objective-C 新旧仓库的固定映射与共享处理边界。
 
@@ -950,6 +950,7 @@ tags:
 ## <span id="jobsbaseconfig-site-preferences">JobsBaseConfig 各级官网主题与语言</span>
 
 - 用户于 2026-12-27 明确要求，状态 confirmed，创建及更新同日。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 父仓及所有子 Git 仓库的官网。参照 JobsIM，顶栏并排提供主题和语言切换，工程首页、组件目录、单组件子站及可单独打开的接入说明均须覆盖。按官网专项与 GUI 规则核对三态主题、十种语言和跟随系统。同改模板和导出清单，复查双击本地页面、刷新恢复、窄屏与实际导出物。
+- 用户于 2026-12-27 确认，状态 confirmed，创建及更新同日。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的 12 个直属子仓及单独检出的 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`，OC 的 main 与 byPods 分开维护，共 13 个工程官网。参照 Swift UIKit，使用 Three.js 在顶部轮播旁和正文交互体验区各提供一台可独立操作的手机，按各自工程的实际运行界面和行为逐项对齐。顶部操作留在机内。
 
 ## <span id="jobsbaseconfig-platform-readme-20261201">JobsBaseConfig 父仓项目目录按平台链接</span>
 
