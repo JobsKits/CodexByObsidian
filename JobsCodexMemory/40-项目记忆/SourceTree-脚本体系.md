@@ -5,7 +5,7 @@ scope: sourcetree-scripts
 runtime: /Users/jobs/SourceTree.command
 backup: /Users/jobs/Documents/Github/JobsGenesis/JobsCommand@SourceTree
 created: 2026-07-15
-updated: 2026-12-20
+updated: 2026-12-27
 tags:
   - codex-memory
   - project
@@ -50,7 +50,7 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：150（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：151（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > SourceTree 脚本、同名 README 和脚本行为文档的双位置维护边界。
 
@@ -204,6 +204,7 @@ tags:
 - 来源：用户于 2026-11-05 提供打开动作的真实失败日志；状态：根因复现及修复 scoped-verified。zsh 默认 `FUNCTION_ARGZERO` 会把函数内 `$0` 改为函数名，文本启动时 `%x` 又可能只剩 `zsh`；两个 MacOS 入口在文件作用域同时记录源文件和调用路径，用原始入口名查找真实副本。无法定位直接失败，转交 Terminal 前再校验文件，避免虚构 `仓库/resolve_script_path`，同时保证打开 / 复制模式正确。两入口、README 和原有测试按运行态 → 备灾态同步，35 组隔离回归、双位置语法与内容核对通过；当前菜单与两份模板一致，参数 `$REPO`、目标存在且可执行。此次未改菜单或重启正在使用的 Sourcetree，真实点击及浏览器后续仍由原入口执行；没有修改业务仓、提交或推送。
 - 来源：用户于 2026-11-05 在实际成功打开后明确要求“不需要脱敏，完全显示”；状态：confirmed；适用范围：MacOS 的获取 / 打开远程地址两个动作。fzf 候选、终端与本地日志完整显示原始远程 URL，不再遮盖 SSH 用户名、用户信息、查询参数或片段；该项目决策替代这两个入口原有的显示脱敏规则。网页目标仍按现有克隆地址转换规则生成，剪贴板保留原值；不把此要求推广成其它脚本或系统日志的全局规则。
 
+- <span id="sourcetree-project-website">Sourcetree 打开项目官网</span>。2026-12-27 用户明确要求并补充，状态 confirmed，创建与更新同日。仓库右键自定义操作每次询问打开本地或已部署的远程官网，默认本地，用系统默认浏览器打开所选工作树根目录的 `.官网/index.html`，兼容 `官网/index.html`。两者都有时隐藏目录优先。没有根首页或取消时不打开。仅选远程才解析并检查 GitHub Pages，保留 OC main 与 byPods 的 README 分支地址和 JobsIMKits、JobsMobileDB 的父站子路径。原先仅认普通目录并直接访问远程的规则已替代（superseded）。目录范围见[[30-工作流决策/软件项目开发与交付规范#hidden-website-20261227|GitHub 工作区官网目录]]。
 - <span id="remote-open-keyboard-cancel-20261127">macOS 打开远程仓库地址的退出方式</span>。用户于 2026-11-27 确认，`🌍打开远程仓库地址` 的 fzf 列表只列实际远程地址，移除「× 取消本轮」操作行。回车确认地址，`Esc` 可退出。适用于 macOS 当前菜单及其运行和备灾副本，状态 confirmed。
 
 ## 十六、<span id="remote-alias-push">远端改名与逐层推送</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -230,7 +231,7 @@ tags:
 
 - 来源：用户于 2026-11-05 要求将无法 Push 的情况归纳到 SourceTree 脚本，覆盖可能情况并提供通解，明确授权用新脚本解决当前 OC 老工程 GitHub main 非快进并实战验收；状态：需求 confirmed／下列范围 scoped-verified；创建／更新：2026-11-05。
 - 双端新增独立“📥修复Git无法Push”动作，macOS 入口为 `SourceTree@MacOS/【MacOS@SourceTree】📥修复Git无法Push.command/`，Windows 入口为 `SourceTree@WindowsOS/` 下的同名 `.cmd` 包及 `JobsGitPushRepair` 模块。只处理当前仓库、已有工作分支和选定线路，不调用会暂存并递归父子仓的逐层 Push 全流程。Sourcetree 转独立终端形成计划并确认，明确参数可自动化；只诊断不 fetch／merge／push。
-- 通用处理是预检、精确获取真实推送端、快进或保留双方历史合并、普通推送与服务端 OID 核验。保护脏工作区、隐藏索引标志、未完成操作、锁、ignored 文件与路径祖先；新增路径按共同祖先计算，避免本地文件迁入同名目录时误报。并发更新有限重试，推送应答丢失先核验。成功后仅明确同端点 fetch 映射下 CAS 刷新跟踪引用，不改上游。OC main／byPods 与 Gitee 快照例外继续遵守原职责。
+- 通用处理是预检、精确获取真实推送端、快进或保留双方历史合并、普通推送与服务端 OID 核验。保护脏工作区、隐藏索引标志、未完成操作、锁、ignored 文件与路径祖先；新增路径按共同祖先计算，避免本地文件迁入同名目录时误报。并发更新有限重试，推送应答丢失先核验。成功后仅明确同端点 fetch 映射下 CAS 刷新跟踪引用，不改上游。OC main／byPods 与 Gitee 快照例外继续遵守原职责。2026-12-27 用户确认 [[Jobs-iOS-仓库族#^jobsbaseconfig-gitee-publish|JobsBaseConfig 父仓的码云发布]] 优先从工具栏推送 Gitee@snapshot 到码云 main。本动作作为备用入口，已安装时复用同一快照并核对回执。失败时停止，不回退通用合并。
 - 覆盖鉴权、网络、权限、保护规则、敏感内容、大文件／LFS／配额、hook、对象／存储、签名、冲突与未知故障分流；服务端限制和冲突语义不承诺自动解除。不强推、不重写历史、不自动暂存／stash／删锁、不关闭信任验证或绕过 hook、不改全局代理。未知项保留脱敏错误与非零结果，按证据扩展。
 - MacOS 32 项真入口隔离回归及 fzf／PTY 返回、无匹配返回、默认取消和 Tab 选择通过；WindowsOS 70 项模块隔离回归及 HTTP 上下文检查通过，Windows 原生菜单未实机验收。菜单安装器 9 项／120 断言通过，真实 MacOS 菜单已重启核对，动作总数现为 33、主入口 36，替代第十七节此前 32／35 的数量基线；原分类与保留用户标题规则不变。
 - 实战还观察到 `github-actions[bot]` 在成功推送后追加协议关系图提交；这是新的远端提交，已验证用同一入口再次快进接收、再做普通推送／核验，不擅自关闭机器人或修改 workflow。该观察只解释本轮具体远端领先，不承诺后台后续永不更新。

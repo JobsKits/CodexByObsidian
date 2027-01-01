@@ -36,6 +36,7 @@ tags:
 - [十一、父子 Git 仓库管理收口为双端 Python GUI](#nested-git-gui-20261118)
   - [隐藏 Git 管理源码](#nested-git-gui-hidden-source-20261119)
 - [十二、Quicktype 双端部署](#quicktype-deployment)
+- [十三、各仓官网与第三方软件目录](#project-sites-20261227)
 
 </details>
 <!-- jobs-toc:end -->
@@ -44,7 +45,7 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：94（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：96（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 用户确认的脚本平台边界；后续维护按实际平台目录定位，避免恢复成混排布局。
 
@@ -174,6 +175,12 @@ tags:
 
 ## 十二、<span id="quicktype-deployment">Quicktype 双端部署</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-用户于 2026-12-26 明确要求在 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsCommand@Others` 提供 MacOS 与 WindowsOS 两端的 Quicktype 部署脚本。脚本包可随机器和启动目录迁移，用 fzf 选择本地或 GitHub Pages。用户于 2026-12-27 确认按 `Others@MacOS/【MacOS】Quicktype.command/` 和 `Others@WindowsOS/【WindowsOS】Quicktype.ps1/` 分别包裹部署与反部署目录。双端部署目录的网页统一为 `官网/index.html`，与 `Release/JobsQuicktype.mjs/` 的构建输出同步。状态 confirmed，创建于 2026-12-26，更新于 2026-12-27。未指定固定发布仓库，开发脚本不等于授权实际建仓、提交或发布。验证范围见子仓 `.项目相关报告/Quicktype资产盘点.md`。
+用户于 2026-12-26 明确要求在 `/Users/jobs/Documents/GitHub/JobsGenesis/JobsCommand@Others` 提供 MacOS 与 WindowsOS 两端的 Quicktype 部署脚本。脚本包可随机器和启动目录迁移，用 fzf 选择本地或 GitHub Pages。用户于 2026-12-27 确认按 `Others@MacOS/【MacOS】Quicktype.command/` 和 `Others@WindowsOS/【WindowsOS】Quicktype.ps1/` 分别包裹部署与反部署目录。双端部署目录的网页按[[30-工作流决策/软件项目开发与交付规范#hidden-website-20261227|GitHub 工作区官网目录]]统一为 `.官网/index.html`，与 `Release/JobsQuicktype.mjs/` 的构建输出同步。状态 confirmed，创建于 2026-12-26，更新于 2026-12-27。未指定固定发布仓库，开发脚本不等于授权实际建仓、提交或发布。验证范围见子仓 `.项目相关报告/Quicktype资产盘点.md`。
+
+## 十三、<span id="project-sites-20261227">各仓官网与第三方软件目录</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+2026-12-27 用户确认，适用 JobsGenesis 下每个父仓与子仓。各仓维护独立官网，项目根 README.md 提供可点击的网址。本次授权各仓发布官网与 README，后续推送仍按当次授权。状态 confirmed，创建与更新同日。
+
+[JobsGenesis 总览](https://jobskits.github.io/JobsGenesis/portal/)与[配置总览](https://jobskits.github.io/JobsConfigOS/portal/)保留原有根站。新增站点读取各仓 `.官网/`，由 Git 属性与公开文件清单筛选发布。JobsSkills 仍只维护现行工作树。[JobsSoftware](https://jobskits.github.io/JobsSoftware.MacOS/#software)按同级 `3rd/` 实际项目逐项介绍用途、安装与使用，提供可点击的上游 GitHub 链接，不引入第三方源码。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

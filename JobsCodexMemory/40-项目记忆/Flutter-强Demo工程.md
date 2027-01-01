@@ -5,7 +5,7 @@ scope: flutter-demo-hub
 repository: /Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsFlutterBaseConfigDemo
 source: 用户于 2026-11-14、2026-11-15、2026-11-16 明确提出的工程长期建设及首页骨架要求
 created: 2026-11-14
-updated: 2026-12-20
+updated: 2026-12-28
 tags:
   - codex-memory
   - project
@@ -38,7 +38,7 @@ tags:
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：97（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：98（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 用户希望 Flutter 工程长期平行于 OC／Swift 原生强 Demo；需求 confirmed；功能实现与编译／交互验证见下方当前基线，真实硬件验收单独记录。
 
@@ -77,6 +77,7 @@ tags:
 - <span id="demo-teaching-catalog-20261121">三组 Demo 与说明页</span>：来源为用户 2026-11-21 明确要求，状态 confirmed，创建／更新 2026-11-21，范围为当前 Flutter 强 Demo 工程。早期三组目录与右上操作排列已由[首页分组与 Demo 风格预览](#flutter-section-preview-20261220)更新，控件教学和说明页要求继续保留。前两组每个 Demo 聚焦一个控件，实际构造参数以中文备注解释，外层保持轻量，样例使用本地数据。状态管理归功能组，项目使用的各状态工具分别演示，只有此类教学按需使用网络示例。所有 Demo 接入主目录并保留实际源码独立 main，尺寸和字号走公共比例尺。头部导入区下说明与 App 可滚动说明页共用内容。右上从右至左为直接切换全局明暗主题、问号打开独立说明页，业务动作如有位于两者左侧。旧右上唯一动作合同更新为此条，实现和验证见工程「项目相关报告/Demo源码目录整理.md」对应章节。
   2026-11-22 用户补充确认：原生组包含 `CustomPaint / CustomPainter` 自绘示例，Demo 内须明确解释名称相近的画布 Widget 与绘制委托的分工。覆盖入口及验收见工程的三组教学资产。
 
+- <span id="flutter-pub-score-license-20261228">Flutter 组件官网与评分</span>。来源为用户 2026-12-28 关于 JobsByPubs 的明确要求与授权答复，状态 confirmed，创建及更新同日。JobsByPubs 下所有包均保留能独立运行的 `example/`，缺失时补齐并同步官网。JobsAdvancedList 的 Three.js 操作对照真实消息页。所有 Flutter 组件官网的交互集中在页首，代码区保留折叠和复制，去掉重复的「体验调用」和弹窗。逐包处理工程评分里可直接补齐的缺项，按实际证据同步 README 和官网。用户确认本批 10 个自维护包沿用 MIT 模板，署名 2026 Jobs，限于 jobs_adaptive_ui、jobs_advanced_list、jobs_contact_index、jobs_flutter_utils、jobs_getx、jobs_interactive_geometry、jobs_media_grid、jobs_media_source_sheet、jobs_profile_interactions、jobs_runners，不外推到其他组件或第三方资源。
 - 公共能力按用途拆到 `JobsByPubs`，类似 iOS 的 JobsByPods；不要把业务 Demo 全堆进公共包。
 - <span id="flutter-ui-platform-mapping-20261208">Material 与 Cupertino 双向 UI 自适应</span>。用户于 2026-12-08 明确提出，需求状态 confirmed。适用当前 Flutter 基础工程及其公共包。将无参数的 `.ui` 适配入口和两套 UI 的完整覆盖目标归入 `JobsByPubs`。组件可从 Material 或 Cupertino 写起，由设备平台决定呈现，在 iOS 使用 Cupertino 风格，在 Android 使用 Material 风格，共用业务状态和回调。本条登记需求，具体组件对端实现及验收以实际交付为准。
   2026-12-09 更新（source-implemented／scoped-verified）。首版公共包为 `JobsByPubs/JobsAdaptiveUIByPub`，目录入口 ID 为 `adaptive-ui`。两端适配保留原业务状态和回调，App 壳只处理自身及明确支持的入口。以主工程锁定的两个 UI 包为基线，89／249 个公开可实例化 Widget 类型可调用 `.ui`，其中有兼容保留及变体限制。公共包 70 项和主工程专项 14 项 Widget 测试通过。独立 Demo 在 iOS／Android 模拟器运行，Android 核对切换源码、草稿、开关和弹窗。全量覆盖目标仍保留，具体边界与验证见工程资产盘点。
@@ -97,7 +98,7 @@ tags:
 - 主入口 `lib/main.dart`，目录框架 `lib/demo_hub`，唯一 Demo 目录 `lib/demos`，公共基础包 `JobsByPubs/JobsDemoFoundationByPub`。实际 Demo 与专属依赖位于 `Demo@名字` 目录。
 - <span id="ios-native-build-cache-20261116">iOS直编的缓存与产物边界</span>：2026-11-16本机实际验证，状态 scoped-verified。优先沿用当前SDK官方Flutter构建流程；需要直接xcodebuild限制jobs时，先读当前工具的`fetchDependenciesAndGenerateXcodebuildArgs`，保留其Swift Package缓存参数。本次SDK使用`-clonedSourcePackagesDirPath <项目>/build/ios/SourcePackages`；漏传会在已有checkout情况下重新等待远程SPM解析，不能将等待冒称实际编译。直接Xcode构建的最新App可能在`build/ios/Debug-iphonesimulator/Runner.app`，而`build/ios/iphonesimulator/Runner.app`仍是旧Flutter副本；冻结／安装前核对实际Kernel、责任源码SHA及资源，不能只依路径名称认定最新。上述为当前SDK事实，频道升级后重查，不把本机绝对路径写入分发依赖。
 - 原 `main.dart` 异形按钮已完整保留到 `lib/demos/异形按钮/异形按钮.dart`，回归测试引用功能文件而不是假定它仍是默认入口。
-- 原生实际入口清单为 `docs/native_feature_inventory.json`，对照见 `docs/原生功能对照.md`；385 个跨工程注册条目含大量重复及条件编译，不等于385种独立能力。ARKit、BLE、直播、Widget、Runtime、播放器及Unity有实际原生实现，平台条件、编译通过与实体设备验收分开记录，不用说明页替代设备功能。
+- <span id="flutter-feature-parity">功能对照资料</span>。按用户 2026-12-28 的归档要求，入口为 `.项目相关报告/README.md#feature-parity`。原生实际入口清单为 `.项目相关报告/native_feature_inventory.json`，对照见 `.项目相关报告/原生功能对照.md`。同日经 `test/native_inventory_test.dart` 核验，清单含 384 条跨工程登记，含重复及条件编译条目。2026-11-14 的 385 条为历史基线。ARKit、BLE、直播、Widget、Runtime、播放器及Unity有实际原生实现，平台条件、编译通过与实体设备验收分开记录，不用说明页替代设备功能。
 - 2026-11-14 已验基线 Flutter 3.50.0／Dart3.14.0；当时数字版本配置与 CI 对齐的记录由上面的动态 stable 策略替代，不据历史记录恢复固定绑定。Material／Cupertino新独立包与历史GetX类型体系需成组迁移，不能局部替换造成Theme或Navigator类型分裂。
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、当前实现与验证基线 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->

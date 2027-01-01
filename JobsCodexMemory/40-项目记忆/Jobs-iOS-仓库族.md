@@ -21,8 +21,11 @@ repositories:
   - /Users/jobs/Desktop/JobsMosaicLab
   - /Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsVue3BaseConfigDemo
   - /Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsJavaScriptBaseConfigDemo
+  - /Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsMacOSSwiftBaseConfigDemo
+  - /Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsMacOSSwiftUIBaseConfigDemo
+  - /Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsMacOSOCBaseConfigDemo
 created: 2026-07-15
-updated: 2026-12-27
+updated: 2026-12-31
 tags:
   - codex-memory
   - project
@@ -133,6 +136,7 @@ tags:
 - [JobsBaseConfig 父仓项目目录按平台链接](#jobsbaseconfig-platform-readme-20261201)
 - [JobsAsyncUIKit 三端规划](#jobsasyncuikit-plan-20261203)
 - [OC 新工程与 Swift 工程的本地 Swift Package 入口](#jobsby-pods-local-spm-20261207)
+- [JobsBaseConfig 的三个原生 MacOS 桌面靶场](#jobsbaseconfig-macos-labs)
 - [JobsBaseConfig 子仓脚本与项目级 Codex Skills](#jobsbaseconfig-project-codex-skills-20261207)
 - [Swift UIKit 官网按变更增量同步](#swift-site-sync-20261226)
 
@@ -143,7 +147,7 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：577（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：591（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > Swift 与 Objective-C 新旧仓库的固定映射与共享处理边界。
 
@@ -158,7 +162,8 @@ tags:
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、项目关系 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - OC 新项目由老项目升级而来，把主工程中的部分能力拆分为本地 Pods，大多数能在老项目主工程中找到来源或对应功能。
-- 用户于 2026-12-27 明确要求 iOS 的 OC `main` 和 `byPods` 两个分支都接入 [**Bazel**](https://bazel.build/)。`main` 由主 target 集成自建组件，`byPods` 用本地 Pod 管理对应组件。用户要求与 Swift UIKit 的 Bazel 升级节奏同步，第二轮先对照 Swift 对话汇报两支方案，再落盘。保留原工作区和两种源码归属，统一一键入口。宿主由 Bazel 调度 Xcode，另以 objc_library 渐进接入原生组件、缓存、独立示例与聚焦/完整工程视图。状态 confirmed，创建与更新于 2026-12-27。 ^oc-bazel-goal
+- 用户于 2026-12-27 确认 OC 双分支接入 [**Bazel**](https://bazel.build/)，2026-12-31 明确要求对齐 Swift UIKit 的模块目录与构建方式。状态 confirmed，创建于 2026-12-27，更新于 2026-12-31。上方路径表中的 OC 老工程 `main` 与同级新工程 `byPods` 均以 `JobsModules` 取代原根目录 `JobsByPods`。本笔记两套 OC 的旧组件根路径约定均已 superseded，历史快照保留原名。两个工作目录、分支名、Pod 名和 `Scripts/ScriptsByPods` 保持原状。老工程仍用主 target 集成，自建组件在 `//JobsModules:组件名` 下提供根目标别名。新工程在该包定义目标，保留本地 Pod、单包 SwiftPM、`JobsAllPods` 和根目标别名。两仓用 `./build-ios.command` 统一入口。完整宿主仍由 Xcode 工作区构建，Bazel 另提供独立批编、原生 objc_library、测试、头像示例及聚焦和全量验证工程。改目录时同步实际消费方、生成器、官网与 CI。详见各自的资产盘点。 ^oc-bazel-goal
+- 2026-12-31 用户提出将上方仓库表中的 Android Java、Android Kotlin、React Native、Vue 3 和原生 JavaScript 五个独立工程接入 [**Bazel**](https://bazel.build/)。状态 confirmed，创建及更新于 2026-12-31。当前实现已在本机验证，统一从各自项目根目录运行 `./bazelw run //:prepare`、`./bazelw build //:assemble`、`./bazelw test //:tests`，依赖各自的 Gradle、Expo、Xcode 或 Vite 工具链。保留各自组件目录与原命令。两套 Android 默认导出调试 APK 和 AAR，RN 默认导出两端 Metro 资源，Vue 3 与 JavaScript 默认导出静态站点。RN 与 JavaScript 另有 `//:apk`、`//:ios_app`。 ^jobsbaseconfig-bazel-five
 - 用户于 2026-12-27 确认 Swift UIKit 与 OC 的 `main`、`byPods` 工程根 README 用于介绍项目、传统构建和阅读入口，独立成章说明 [**Bazel**](https://bazel.build/) 在各自项目中的实践，用 [**Mermaid**](https://mermaid.js.org/) 绘制构建流程图，官网同步展示。白皮书 1.1～1.6 的操作、联调与巡检详述归各自的 `.项目相关报告/项目白皮书.md`。Swift 的 iPhone Duo 适配与验收归 `.项目相关报告/App骨架功能盘点.md`，语言特性与工程 FAQ 归 `SwiftDoc.md/Swift相关经验.md/Swift相关经验.md`。状态 confirmed，创建与更新于 2026-12-27。 ^ios-readme-scope
 - 从 OC 新项目平移能力到老项目时，不照搬本地 Pod 形态，不新增 Pod 依赖；应把源码、资源、Demo 入口和工程引用平移到老项目主工程既有目录与 target。
 
@@ -401,7 +406,7 @@ tags:
 - Demo 中暂不支持、当前环境不可用或没有目标 Scene 的动作仍保持可点击，并通过 Toast 解释原因；真正调用系统能力后执行失败才使用 Alert。Swift 反馈必须绑定当前页面的 `view.window`，避免多 Scene 下把提示投递到错误窗口。
 - OC 新工程保留主工程 Demo + 现有本地 Pods 基座；OC 老工程继续直接集成主工程，不新增 Pod，并把新增 `.m` 纳入文件同步组的 target 编译清单。
 - 2026-10-15 用户明确要求：OC 新旧工程与 Swift UIKit 工程统一适配 Xcode 27 / iOS 27 SDK 的 Scene 生命周期要求，持续保留已有多窗口能力；`AppDelegate` 只做进程初始化，业务窗口、独立根控制器及开屏由所属 Scene 连接流程创建，不能仅保留 SceneDelegate 文件却继续复用全局窗口或根控制器。状态：confirmed；适用范围为本笔记三仓映射；创建 / 更新：2026-10-15。
-- 同日确认文档交付：在 `JobsDocs/iOS相关的文档和资料.md/` 下维护 `UIScene生命周期迁移与Xcode27启动适配.md/UIScene生命周期迁移与Xcode27启动适配.md`，用可编辑 Mermaid 时序图详细对照旧 AppDelegate 启动、新 Scene 冷启动，以及进程存活时的新建 / 重连 / 激活窗口；区分进程启动一次与每次窗口连接的执行边界。验证记录只写实际执行结果，不把配置或语法检查当运行验收。
+- 同日确认文档交付：在 `JobsDocs/iOSDoc/UIKitDoc/` 下维护 `UIScene生命周期迁移与Xcode27启动适配.md/UIScene生命周期迁移与Xcode27启动适配.md`，用可编辑 Mermaid 时序图详细对照旧 AppDelegate 启动、新 Scene 冷启动，以及进程存活时的新建 / 重连 / 激活窗口；区分进程启动一次与每次窗口连接的执行边界。验证记录只写实际执行结果，不把配置或语法检查当运行验收。
 
 ## <span id="jobs-toc-heading-39" data-jobs-toc="v2">三十八、三端 Demo 架构智慧可发现性 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -901,7 +906,7 @@ tags:
 ### <span id="rn-workspaces-20261226">React Native 私有工作区组件治理</span>
 
 - 用户于 2026-12-26 要求参照「分析 Android 公共组件化可行性」对 JobsBaseConfig 下的 RN 工程开展同类治理，需求 confirmed，创建及更新于同日。适用于 `JobsBaseConfig@JobsRNBaseConfigDemo`。现有实现沿用 `JobsByRNPackages` 和 `@jobs-rn/*` 私有工作区，由真实页面调用公开 TypeScript API。项目、组件目录及各包分别维护 AGENTS.md。同步包说明、接入示例、独立官网和汇总官网。逐包隔离编译后验证宿主，模拟器、真机及托管结果分开记在本仓资产盘点。
-- 2026-12-26 用户要求 RN 多语言回归覆盖全部 Demo，包括 JobsRemoteKits 的内嵌练习。2026-12-27 补充要求在 Chrome、Android 模拟器与 iOS 模拟器分别逐页核查，并逐项检查主题切换能否全局统一。发现问题直接修复后重新回归。确认状态 confirmed，创建于 2026-12-26，更新于 2026-12-27。适用于 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsRNBaseConfigDemo`。验收覆盖各级路由、正文、交互状态及无障碍标签，逐页记录入口与验证边界。2026-12-27 用户对照 Swift UIKit 明确要求RN 首页浮钟叠在列表上方，不为浮钟下推首组。侧滑菜单的每个单元格标题保持单行。使用模拟器复核。
+- 2026-12-26 用户要求 RN 多语言回归覆盖全部 Demo，包括 JobsRemoteKits 的内嵌练习。2026-12-27 补充要求在 Chrome、Android 模拟器与 iOS 模拟器分别逐页核查，并逐项检查主题切换能否全局统一。2026-12-28 用户进一步要求将 RN 官网两部手机预览分别与 iOS、Android 模拟器在相同语言、主题和页面状态下逐页对照图标、颜色与布局，包括 JobsRemoteKits。发现问题直接修复后重新回归。确认状态 confirmed，创建于 2026-12-26，更新于 2026-12-28。适用于 `/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsRNBaseConfigDemo`。验收覆盖各级路由、正文、交互状态及无障碍标签，逐页记录入口与验证边界。2026-12-27 用户对照 Swift UIKit 明确要求RN 首页浮钟叠在列表上方，不为浮钟下推首组。侧滑菜单的每个单元格标题保持单行。使用模拟器复核。
 
 ### <span id="uniapp-workspaces-20261226">uni-app 私有工作区组件治理</span>
 
@@ -947,19 +952,27 @@ tags:
 - 其他前端语言与技术的 Demo 按 OC 新工程和 Swift UIKit 两套现行基准对齐，并保持各自独立的 Demo 汇总工程。沿用前述各语言工程入口和逐项资产核验。既有 Swift 目录快照是可用对照，后续同时覆盖 OC 新工程的实际行为及当前增量。
 - 可复用功能在各语言或前端技术的原生依赖生态内提取，由本地私有源码管理。继续沿用 CocoaPods、Flutter pub、npm workspaces、Gradle 和 HarmonyOS 的本地依赖方式。日常维护保持源码私有及发布关闭，包结构保留未来可分发的条件。将来需要对外发布时单独授权。公开 Git 仓中的源码可见性和包 registry 的发布开关分别管控。
 
+- <span id="jobsbaseconfig-bridges">工程交互与官网勾选项</span>。用户于 2026-12-31 明确要求，状态 confirmed，创建及更新同日。适用于 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的各端 Demo 及配对的 OC byPods。各工程演示 Unity、网页和 Flutter 交互，复用已完成的入口，Flutter 工程不再嵌入自身。父站在各项目卡片内用绿色打勾方框标出实际接入的 Bazel、Flutter 交互、Unity 演示、fastlane、项目级 AGENTS.md、已开展的单元测试和 .codegraph，iOS 项目另分别标出 CocoaPods／Podfile、SPM。按工程资产和验证记录核对，接入不等于真机或引擎实测。用户同日确认父站各分类分开列出 PC 端和手机端，组合文案用斜杠，如 `AI/AGENTS.md`，状态用括号，如「鸿蒙平板（待实测）」。卡片勾选项按构建、AI/测试、外源工具、iOS 工具分行，空类省略。父站去掉「对照两个端的实现」步骤、对应导航和「查看工程指南」按钮。同日明确勾选框按表格列对齐，父站首屏同时展示 PC/WindowsOS、PC/MacOS，iOS、Android、鸿蒙手机和 iPad、Android、鸿蒙平板。
+
+- <span id="jobsbaseconfig-tablets">移动端平板支持</span>。2026-12-31 用户明确要求并确认适用平台，状态 confirmed，创建及更新同日。适用于 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 仓内移动端及同级 `JobsOCBaseConfigDemo@ByPods`。Apple 移动端支持 iPad，覆盖 OC `main`、`byPods`、Swift UIKit、SwiftUI 各自的靶场与自研组件。四套组件目录统一叫 `JobsModules`，SwiftUI 原 `JobsByPods` 迁入该目录，工程也支持 Bazel。Android Java 与 Kotlin、鸿蒙 ArkTS 与仓颉分别适配各自平台的平板。父仓官网 `.官网/index.html`、各移动工程官网与相关 README 同步维护。
+
 ## <span id="jobsbaseconfig-site-preferences">JobsBaseConfig 各级官网主题与语言</span>
 
-- 用户于 2026-12-27 明确要求，状态 confirmed，创建及更新同日。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 父仓及所有子 Git 仓库的官网。参照 JobsIM，顶栏并排提供主题和语言切换，工程首页、组件目录、单组件子站及可单独打开的接入说明均须覆盖。按官网专项与 GUI 规则核对三态主题、十种语言和跟随系统。同改模板和导出清单，复查双击本地页面、刷新恢复、窄屏与实际导出物。
-- 用户于 2026-12-27 确认，状态 confirmed，创建及更新同日。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的 12 个直属子仓及单独检出的 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`，OC 的 main 与 byPods 分开维护，共 13 个工程官网。参照 Swift UIKit，使用 Three.js 在顶部轮播旁和正文交互体验区各提供一台可独立操作的手机，按各自工程的实际运行界面和行为逐项对齐。顶部操作留在机内。
+- <span id="jobsbaseconfig-hero">首屏与顶栏</span>（2026-12-27 用户截图和补充要求，confirmed，创建与更新同日）。13 个工程官网的顶栏显示对应完整工程名，如 JobsOCBaseConfigDemo。首屏去掉缩略图轮播及上一张、播放、下一张控件，保留上方可操作手机和下方交互体验区。
+
+- 用户于 2026-12-27 明确要求，状态 confirmed，2026-12-27 创建，2026-12-31 更新。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 父仓及所有子 Git 仓库的官网。参照 JobsIM，顶栏并排提供主题和语言切换，工程首页、组件目录、单组件子站及可单独打开的接入说明均须覆盖。2026-12-31 用户补充确认，旧组件官网也须补齐十种语言和跟随系统，范围含同级检出的 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods` 和 `/Users/jobs/Documents/GitHub/JobsProds` 中实际维护的组件副本。按官网专项与 GUI 规则核对三态主题、十种语言和跟随系统。同改模板和导出清单，复查双击本地页面、刷新恢复、窄屏与实际导出物。
+- 用户于 2026-12-27 确认，状态 confirmed，创建及更新同日。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的 12 个直属子仓及单独检出的 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`，OC 的 main 与 byPods 分开维护，共 13 个工程官网。参照 Swift UIKit，使用 Three.js 在首屏和正文交互体验区各提供一台可独立操作的手机，按各自工程的实际运行界面和行为逐项对齐。顶部操作留在机内。两处设备均不展示机外「返回、首页、复位」按钮。早先保留预览图与轮播控制的要求已 superseded，见[首屏与顶栏](#jobsbaseconfig-hero)。圆角下拉框给箭头留足右侧间距。桌面交互区由中间设备决定三栏高度，左右内容溢出时各自滚动。OC 两个分支的上下手机都按本分支原生悬浮按钮还原（紫色「按」和橙色旋转秒数）。
 
 ## <span id="jobsbaseconfig-platform-readme-20261201">JobsBaseConfig 父仓项目目录按平台链接</span>
+
+- 2026-12-28 用户确认（confirmed，创建及更新于当日）。`/Users/jobs/Documents/GitHub/JobsBaseConfig` 父仓及直属子仓的根 README 封面用仓内相对路径引用本地 GIF。父仓沿用同系列像素夜景，以 `JobsBaseConfig` 为标题，展示父仓管理 12 个直属子项目的关系。用户同日要求列车驶过时，对应的项目图标随车身位置依次响应。子仓标题取目录名 `@` 后的完整项目名。仅此范围内[[10-用户画像/长期偏好#project-readme-header|通用封面规则]]的 Picsum 随机图来源失效（superseded），头部顺序保留。用户同日认可 `JobsAndroidJavaBaseConfigDemo` 样稿并明确推广到所有直属子仓。子仓沿用像素夜景、列车、代码屏幕和咖啡杯的构图，按技术栈区分配色与图案。
 
 - 用户于 2026-12-26 确认（confirmed，创建及更新 2026-12-26），`/Users/jobs/Documents/GitHub/JobsBaseConfig` 的父仓官网统一接入各子仓自己的工程官网。在 `.官网/index.html` 保留源码入口，按子仓维护工程官网链接。OC 同卡分别列出 `main` 和 `byPods`，组件目录不能替代工程首页。新增或改名子仓时同步核对父仓官网和子仓声明的公开地址。
 
 - 2026-12-01 用户进一步确认：两站的父仓 README 项目表只保留项目名和本地目录／README 两列。GitHub 页面只包含本站内容，Gitee 页面只包含本站内容，由 Git 过滤器生成。对外用 OC 的 `main`、`byPods` 分支名。新增工程按真实运行平台交付自动巡检和 WebSocket 联调，并按证据记录目标与验证范围。
 
 - 用户于 2026-12-01 明确要求维护 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 根 README 的直属子仓清单，显示名称取本地目录 `@` 后的项目名，链接使用 GitHub 或 Gitee 的实际仓库地址。状态 confirmed，创建及更新日期 2026-12-01。维护时核对父仓登记和实际子仓远端。Gitee 的 OC 仓库默认分支为 `byPods`，本父仓目录链接到 `main`。
-- 2026-12-24 用户确认并授权本次发布（创建 2026-12-01，更新 2026-12-24，confirmed / verified）。`/Users/jobs/Documents/GitHub/JobsBaseConfig` 父仓只维护一个本地 `main`，开发提交保留 GitHub 链接及 OC 开发指针。码云使用 `node ./.Scripts/ReadmeLinks.mjs/ReadmeLinks.mjs push-gitee --dry-run` 演练，获准后去掉 `--dry-run` 发布。按已提交的 `remotes.json` 和 `.gitmodules` 转换根 README 与目录，核对父仓固定的 OC 老工程开发提交和码云 OC `main` 的文件树一致后换用快照指针。详见 [[#^oc-gitee-main-gitlink|OC 旧工程指针修复]]。以当前码云父仓 `main` 为唯一父提交，记录 `Source-Commit` 和 OC 两端提交号，换机须保留上次开发来源。内容相同跳过，独立改动或 OC 树不符停止。不使用通用双端推送，不合并另一端历史，不自动推送子仓或标签。五组隔离测试通过，真实码云从 `b0ace93` 快进到 `b0f0087`，来源 `2d26311`，已核验新克隆和重复演练。本次未推 GitHub，授权不延续。操作见父仓 `.Scripts/ReadmeLinks.mjs/README.md`。 ^jobsbaseconfig-gitee-publish
+- 2026-12-27 用户明确要求参照 OC 老工程，取代原先“仅保留本地 main、只用自定义动作”的约定（创建 2026-12-01，更新 2026-12-27，confirmed / 本机安装、GUI 映射与演练 verified）。`/Users/jobs/Documents/GitHub/JobsBaseConfig` 父仓在 `main` 开发，跟踪、拉取并推送 `GitHub/main`。本地 `Gitee@snapshot` 跟踪 `码云/main`，由 `.Scripts/ReadmeLinks.mjs/GiteeSnapshot.mjs` 管理，提供 `--install`、`--check`、`--sync`、`--uninstall`。新克隆单独安装。提交、合并、改写后的三个钩子只处理已提交的文件树，转换根 README 与目录并用同树的 OC 码云快照替换开发指针，内容不变则复用。与 [[#^oc-main-auto-snapshot|OC 老工程快照]] 不同，父仓两站有历史共祖。只沿码云既有发布历史单亲续接，保留上次 Source-Commit、Development-Commit、Gitee-Snapshot。pre-push 校验方向、快照内容和 OC 远端。Sourcetree 原生推送选码云时仅勾选 `Gitee@snapshot → main`，取消推送所有标签，不检出快照开发，不强推、不合并两边历史、不自动推送父仓或子仓。保留 [[SourceTree-脚本体系#universal-push-repair|修复 Git 无法 Push]] 作为备用入口，共用同一快照。用户此前自行发布的 `a6ac8ff` 来源是 `a5a017e`，此次直接复用。已核验真实 GUI 勾选、双端远程演练和隔离仓推送，未执行本次真实发布。 ^jobsbaseconfig-gitee-publish
 - 2026-12-19 用户确认（confirmed）。`/Users/jobs/Documents/GitHub/JobsBaseConfig` 各子仓根 README 以 JobsOCBaseConfigDemo 和 JobsSwiftBaseConfigDemo 为样本，开头依次为标题、徽标、封面图和独占行 `[toc]`。各端介绍同一套项目能力，写清本端的入口、运行方法、主要模块和实际差异。每个子仓单列持续集成 [**GitHub Actions**](https://docs.github.com/actions) 章节，逐仓依据工作流说明触发条件、检查内容和产物。
 - 2026-12-19 用户补充确认（confirmed）。父仓和直属子仓根 README 的徽标在同一行用空格分隔，交给阅读器按宽度换行，不插入 `<br>`。工程信息用 `- ` 无序列表逐项展开。正文不放资产盘点、目录结构、Git 历史与统计边界，独立报告仍在项目报告目录维护。SwiftUI 前言简述项目用途和上手示例，不写历史记录、盘点或验证批次。
 - 父仓和子仓都遵循 [[30-工作流决策/工作流决策#十五、Markdown 动态目录过滤器|Markdown 动态目录过滤器]] 规则。用户再次明确覆盖 `/Users/jobs/Documents/GitHub` 中自维护且包含有效 `[toc]` 的 Markdown。工作区保留标签，Git 暂存时生成可折叠目录，检出时还原。父仓双站发布须保留各站链接并按该站正文更新目录。
@@ -993,11 +1006,21 @@ tags:
 - 2026-12-08 限定验收通过。两套工程完整汇总产品均在 Xcode 27.2 的 arm64 iOS 模拟器配置成功编译并链接到独立 App。首装时的双阶段生成用隔离 CocoaPods 工程验证。Swift 验收使用相同锁定版本的临时 RxSwift 与 PromiseKit 源码镜像。IJK 和 Flutter Release 另有隔离真机编译及链接证据。完整产品 App 的实体设备运行不在此次已验证范围。
 - 2026-12-08 用户指定两套工程在 `SPMSupport/README.md` 说明汇总入口、各生成目录的用途及如何重建缓存。生成器路径以各工程的 `Scripts/ScriptsByPods/` 为准（confirmed）。
 
-- <span id="swift-jobsmodules-bazel">Swift UIKit 的三种入口</span>。2026-12-27 用户明确确认，状态 confirmed，创建与更新同日。上述目录约定仅在 Swift UIKit 更名为 `JobsModules`，保留 Pod 名、单模块 SwiftPM、根 `JobsAllPods`、原工作区与 Xcode 工程。自维护模块同时支持 CocoaPods、SwiftPM 和 Bazel。增量接入本机与 GitHub 工作流，覆盖 Podfile 安装前后脚本及宿主 Build Phases。用户同日要求用一个 Shell 脚本编排本地构建，日常说明优先提供工程根 `./build-ios.command`，保留分步命令便于排障。同步检查直接引用方和锁文件。其它模板自己的目录名保持不变。OCR 按 [[40-项目记忆/JobsProds-产品工程总览#jobsocr-ai-sync|双向维护约定]]。 2026-12-27 用户确认按重复编译、原生 Swift 目标与缓存、独立 Xcode 工程的顺序推进。完整宿主由 Bazel 调度 Xcode，一次构建核验自有模块，保留独立批编。原生验证 App 使用单独的 `JobsSwiftBazel.xcodeproj`，聚焦和全部原生模块两种视图共用文件。根 README 和官网同步维护 Mermaid 架构路线及 Bazel、CocoaPods、SPM 三枚支持徽标，明确完整宿主和原生子集的边界。
+- <span id="swift-jobsmodules-bazel">Swift UIKit 的三种入口</span>。2026-12-27 用户明确确认，状态 confirmed，创建与更新同日。当时上述目录约定仅在 Swift UIKit 更名为 `JobsModules`，OC 两仓后续按 [[#^oc-bazel-goal|2026-12-31 约定]] 跟进，保留 Pod 名、单模块 SwiftPM、根 `JobsAllPods`、原工作区与 Xcode 工程。自维护模块同时支持 CocoaPods、SwiftPM 和 Bazel。增量接入本机与 GitHub 工作流，覆盖 Podfile 安装前后脚本及宿主 Build Phases。用户同日要求用一个 Shell 脚本编排本地构建，日常说明优先提供工程根 `./build-ios.command`，保留分步命令便于排障。同步检查直接引用方和锁文件。其它模板自己的目录名保持不变。OCR 按 [[40-项目记忆/JobsProds-产品工程总览#jobsocr-ai-sync|双向维护约定]]。 2026-12-27 用户确认按重复编译、原生 Swift 目标与缓存、独立 Xcode 工程的顺序推进。完整宿主由 Bazel 调度 Xcode，一次构建核验自有模块，保留独立批编。原生验证 App 使用单独的 `JobsSwiftBazel.xcodeproj`，聚焦和全部原生模块两种视图共用文件。根 README 和官网同步维护 Mermaid 架构路线及 Bazel、CocoaPods、SPM 三枚支持徽标，明确完整宿主和原生子集的边界。
+
+## <span id="jobsbaseconfig-macos-labs">JobsBaseConfig 的三个原生 MacOS 桌面靶场</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+- 来源为用户于 2026-12-31 明确选择三套技术栈并两次强调独立性，状态 confirmed，创建与更新同日。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 下的桌面 Demo。Swift + AppKit、SwiftUI、Objective-C + AppKit 各有完全独立的项目文件夹、Xcode 工程和 App 入口。每个工程独用自己的 `JobsModules`，从实测的桌面功能中提炼可复用组件。单独移走任一工程，仍应能够构建和运行。
+- 三个工程分别维护模块源码和依赖声明。禁止合并成同一工程的三个 target，禁止共用模块目录、软链接或跨工程相对路径。此项不改变已有移动端工程的模块组织和 Git 子模块关系。
+- 用户于 2026-12-31 进一步确认，状态 confirmed。依照[[30-工作流决策/软件项目开发与交付规范#jobsbaseconfig-scope|JobsBaseConfig 全目录例外]]，三个桌面工程均沿用 iOS Swift 工程布局。根目录并列放同名 Xcode 工程、同名源码目录、`JobsModules/` 和 `Scripts/`，宿主分为启动入口、业务逻辑和其他。父仓 `.官网/index.html` 将三个桌面工程归入 Apple，不单列同级 MacOS 分类。桌面工程不参与 iPad 适配。
+- 用户于 2026-12-31 明确要求，状态 confirmed。三个桌面工程分别作为 JobsBaseConfig 的同级独立子模块。GitHub 使用 JobsKits 下的公开仓库，Gitee 使用 JobsGo 下的同名私有仓库。用户明确 Gitee 新建仓库只能选私有。两站同步各子仓的 main 和 About 简介、项目官网链接。每仓独立维护根目录 `AGENTS.md`、`Scripts/fastlane/`、工程官网和 `JobsModules` 组件官网，父站可分别直达。CocoaPods 沿用 iOS Swift、SwiftUI、Objective-C 的解耦方式，`Podfile` 负责平台、工程、目标及安装钩子，`Podfile.deps` 单独声明依赖组。保留原生工程和各自的组件源码。父仓本次仅本地登记。后续提交与推送按当次授权范围办理。
+- 用户于 2026-12-31 纠正桌面工程入口，confirmed。传统构建参照 iOS Swift，只从原同名 `.xcworkspace` 进入。CocoaPods 直连主工程，保留组件级 SwiftPM，不再生成或维护额外的 `*Pods.xcodeproj` 与 `*Pods.xcworkspace`（先前派生宿主方案 superseded）。允许独立的 Bazel 构建模式，可按需生成 `*Bazel.xcodeproj`，其生成物不提交。
 
 ## <span id="jobsbaseconfig-project-codex-skills-20261207">JobsBaseConfig 子仓脚本与项目级 Codex Skills</span>
 
-- 来源为用户于 2026-12-07 的明确要求，状态 confirmed。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的 12 个直属 Git 子仓。子仓工程级脚本仍在各自根目录 `Scripts/`。用户于 2026-12-22 确认，父仓原可见路径约定 superseded，仅该父仓使用 `.官网/`、`.项目相关报告/`、`.Scripts/` 和 `.子Git配置.md`，突出各直属子工程。项目级安装入口为 `Scripts/ScriptsByAI.command/ScriptsByAI.command`，可独立执行，并可由自维护 Podfile 在常规安装收尾调用。移动后同步引用、工程和工作流。
+- <span id="jobsbaseconfig-fastlane">JobsBaseConfig 各子工程的 Fastlane</span>。用户于 2026-12-28 明确要求，创建和更新同日，状态 confirmed。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的全部直属子工程。用户同日补充，独立的 `/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods` 也一起维护。总菜单中 `OC` 与 `OCByPods` 分别对应主工程源码版与同级的本地 Pod 版，后者独立检出，不改子模块关系。各端接入 Fastlane，在同一功能目录集中配置、依赖清单、macOS 原生 Shell `.command` 和说明，避免工程根目录散落。用户同日明确要求，除 iOS 工程外，所有直属工程同时维护 WindowsOS 原生 Fastlane 脚本，双击 `.cmd` 启动同包 PowerShell `.ps1`。Windows 总入口只列非 iOS 工程，当前包括 Android Java、Android Kotlin、Flutter、React Native、JavaScript、Vue3、UniApp、鸿蒙 ArkTS 与仓颉。使用入口按工程组织，子仓 `Scripts/fastlane/` 可独立运行，父仓 `.Scripts/fastlane/` 先选工程再选任务。与 JobsGenesis 中独立 iOS 打包脚本的无 Fastlane 依赖约定分开。
+
+- 来源为用户于 2026-12-07 的明确要求，状态 confirmed。适用 `/Users/jobs/Documents/GitHub/JobsBaseConfig` 的 12 个直属 Git 子仓。子仓工程级脚本仍在各自根目录 `Scripts/`。用户于 2026-12-22 确认，父仓原可见路径约定 superseded，该父仓使用 `.项目相关报告/`、`.Scripts/` 和 `.子Git配置.md`，突出各直属子工程。仅父仓使用 `.官网/` 的规则由[[30-工作流决策/软件项目开发与交付规范#hidden-website-20261227|GitHub 工作区官网目录]]替代（superseded）。项目级安装入口为 `Scripts/ScriptsByAI.command/ScriptsByAI.command`，可独立执行，并可由自维护 Podfile 在常规安装收尾调用。移动后同步引用、工程和工作流。
 - 安装源为 [JobsSkills](https://github.com/JobsKits/JobsSkills) 默认分支。安装目标选 Codex，全体子仓启用 `jobs-github-actions`、`jobs-git-repository`、`jobs-markdown-docs`、`jobs-macos-shell`，各仓再依所用语言和平台选装，iOS CocoaPods 场景加入 `jobs-podspec`。分别验证 `npx` 和它实际启动的 `skills` CLI。项目级安装产物由各仓 Git 忽略。
 
 - 2026-12-07 追加确认：本范围内仓库根目录禁止保留指向 `Scripts/` 的历史软链接。Xcode、Finder 及 CI 调用同步指向现行脚本。Android Java／Kotlin、HarmonyOS ArkTS／仓颉四个设备巡检入口统一使用原生 zsh `.command`，保留原 CLI 参数与产物格式。状态 confirmed。上述约束替代本节早期保留根目录兼容链接的做法。
@@ -1005,8 +1028,8 @@ tags:
 
 ## <span id="swift-site-sync-20261226">Swift UIKit 官网按变更增量同步</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- 2026-12-26 用户明确要求，状态 confirmed，创建／更新 2026-12-26。适用 /Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo。用户于 2026-12-26 更正命名。项目与各组件均以各自目录的 AGENTS.md 直接承载 AI 规约。原入口与正文分设的约定已 superseded，迁移见 [[30-工作流决策/软件项目开发与交付规范#component-sites-20261226|组件规约]]。官网项目名使用完整的 JobsSwiftBaseConfigDemo。用户同日明确要求全名单行展示，窄屏自适应，不折行。交互体验嵌入正文，顶部 Three.js 手机也能独立完整操作，点菜单、分组、时钟或下级示例均在机内切换，不下滚、不另开页面。依赖关系以官网下独立目录的数据为唯一底稿，供人通过网页、AI 通过结构化数据读取。pod install 成功后自动创建或同步，避免根目录重复长报告。该仓 AGENTS.md 为跨工程推广基准。每次改项目代码，同轮依据 Git 差异及新增项定位对应官网内容，只更新受影响的说明、评分、图表、交互或截图并验证，不全量审查重写。官网放在该 Swift 子仓的 官网/，由 Git 属性筛选发布范围，GitHub main 推送触发 Pages。此约定不授权以后自动提交或推送。
+- 2026-12-26 用户明确要求，状态 confirmed，创建／更新 2026-12-26。适用 /Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo。用户于 2026-12-26 更正命名。项目与各组件均以各自目录的 AGENTS.md 直接承载 AI 规约。原入口与正文分设的约定已 superseded，迁移见 [[30-工作流决策/软件项目开发与交付规范#component-sites-20261226|组件规约]]。官网项目名使用完整的 JobsSwiftBaseConfigDemo。用户同日明确要求全名单行展示，窄屏自适应，不折行。交互体验嵌入正文，顶部 Three.js 手机也能独立完整操作，点菜单、分组、时钟或下级示例均在机内切换，不下滚、不另开页面。依赖关系以官网下独立目录的数据为唯一底稿，供人通过网页、AI 通过结构化数据读取。pod install 成功后自动创建或同步，避免根目录重复长报告。该仓 AGENTS.md 为跨工程推广基准。每次改项目代码，同轮依据 Git 差异及新增项定位对应官网内容，只更新受影响的说明、评分、图表、交互或截图并验证，不全量审查重写。官网放在该 Swift 子仓的 `.官网/`，由 Git 属性筛选发布范围，GitHub main 推送触发 Pages。此约定不授权以后自动提交或推送。
 
-- 用户同日已明确要求将上述目录治理推广至 /Users/jobs/Documents/GitHub/JobsBaseConfig 下全部 12 个独立子工程和 /Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods，状态 confirmed，创建／更新 2026-12-26。各仓根 README.md 导航，AGENTS.md 按实际技术栈规定每次修改依据差异增量同步，工程官网与组件官网共存，专题盘点归 .项目相关报告/，依赖底稿统一在 官网/Dependencies/graph.json。按实际依赖管理器的项目安装成功或构建入口离线更新，分清声明与解析，不虚构锁定关系。OC 的 main 与 byPods 保持不同集成边界和独立发布路径，合并同一 Pages 制品。推广不包含提交、推送、修改父仓指针或改变已发布分支的授权。
+- 用户同日已明确要求将上述目录治理推广至 /Users/jobs/Documents/GitHub/JobsBaseConfig 下全部 12 个独立子工程和 /Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods，状态 confirmed，创建／更新 2026-12-26。各仓根 README.md 导航，AGENTS.md 按实际技术栈规定每次修改依据差异增量同步，工程官网与组件官网共存，专题盘点归 .项目相关报告/，依赖底稿统一在 `.官网/Dependencies/graph.json`。按实际依赖管理器的项目安装成功或构建入口离线更新，分清声明与解析，不虚构锁定关系。OC 的 main 与 byPods 保持不同集成边界和独立发布路径，合并同一 Pages 制品。推广不包含提交、推送、修改父仓指针或改变已发布分支的授权。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➔点我回到首页</a>

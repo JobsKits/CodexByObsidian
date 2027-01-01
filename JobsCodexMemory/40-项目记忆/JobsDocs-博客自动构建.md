@@ -2,11 +2,11 @@
 type: project-memory
 status: active
 confirmation: confirmed
-scope: JobsDocs 博客自动构建、HTML 内嵌展示、音乐交互与 GitHub Pages
+scope: JobsDocs 文章归档、博客自动构建、HTML 内嵌展示、音乐交互与 GitHub Pages
 repository: /Users/jobs/Documents/Github/JobsDocs
 source: 2026-10-08 当前会话用户明确要求“始终要自动构建”；现有工作流文件核验
 created: 2026-10-08
-updated: 2026-12-20
+updated: 2026-12-31
 tags:
   - codex-memory
   - project
@@ -36,7 +36,7 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：36（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：38（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 记录 JobsDocs 博客构建、产物回写、页面展示、音乐交互和 GitHub Pages 发布约定。
 
@@ -44,6 +44,8 @@ tags:
 
 - 仓库路径：`/Users/jobs/Documents/Github/JobsDocs`；远端为 [**GitHub**](https://github.com) 的 `JobsKits/JobsDocs`。
 - 适用范围：`.github/workflows/deploy-blog.yml`、`blog/` 的自动生成与产物回写以及区块链专题发布；不外推到 iOS、IM 或其它项目的构建策略。
+
+- <span id="jobsdocs-article-assets">文章目录与附件</span>。用户于 2026-12-28 确认归档方式，2026-12-31 明确 JobsDocs 全仓目录后缀规则（confirmed）。独立文章按 `文章名.md/文章名.md` 归档，专属附件放在正文旁的 `assets/`，文内用 `./assets/文件名`，不跨篇共用 `配图/`。只有单篇正文及专属附件的目录可保留 `.md`。分类、多篇或另有官网等独立入口的目录去掉后缀，保留正文文件名。迁移时同步跨篇链接、构建入口和目录过滤器登记，详见 `jobs-markdown-docs/SKILL.md#markdown-directory-suffix`。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、已确认约束 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -71,6 +73,8 @@ tags:
 
 - [**JobsDocs**](https://jobskits.github.io/JobsDocs/) 和[**区块链学习手册**](https://jobskits.github.io/JobsDocs/blockchain/) 共用 `gh-pages` 根目录。现有 `main` 的博客构建回写和 Cloudflare 流程保留。
 
-- 区块链主文保留可独立阅读的案例与判断，专题拆入同目录。网页生成器在 `区块链.md/.web/`，从已提交的 Hugo 产物和经目录过滤器处理的专题生成静态站。公开发布仅推静态产物，后续推送按当次授权执行。
+- 区块链主文保留可独立阅读的案例与判断，专题拆入同目录。网页生成器在 `区块链/.web/`，从已提交的 Hugo 产物和经目录过滤器处理的专题生成静态站。公开发布仅推静态产物，后续推送按当次授权执行。
+
+- <span id="portal-20261227">2026-12-27 用户确认</span>，JobsDocs 官网通过 Git 过滤器和 GitHub Pages 发布，根 README.md 提供超链接。状态 confirmed，创建与更新同日。[官网](https://jobskits.github.io/JobsDocs/portal/)与博客、区块链手册共用原发布分支。临时索引核验 README 目录往返，并通过 `jobs-pages` 属性和静态文件清单导出。仅官网与博客导航变更使用 `--portal-only` 增量模式。全站构建需按同版博客检索数据刷新官网目录，排除重复专题和隐私图片，保留默认分支博客自动回写。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

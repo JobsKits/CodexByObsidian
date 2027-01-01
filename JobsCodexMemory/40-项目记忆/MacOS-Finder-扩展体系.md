@@ -4,7 +4,7 @@ status: active
 scope: macos-finder-extensions
 repository: /Users/jobs/Documents/Github/JobsGenesis/OS@Extension/MacOS@Extension
 created: 2026-09-13
-updated: 2026-12-24
+updated: 2026-12-28
 tags:
   - codex-memory
   - project
@@ -71,7 +71,7 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：483（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：484（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 记录 `MacOS@Extension` 中 Finder 右键功能的工程粒度、安装选择和文档表达约束。
 
@@ -102,6 +102,8 @@ tags:
 - <span id="finder-terminal-delivery-20261220">Finder 右键脚本的着色验收</span>（用户于 2026-12-20 通过实际右键抽查确认，confirmed，创建于 2026-12-20，更新于 2026-12-21）。适用 `JobsGenesis/OS@Extension`。涉及启动器或临时副本时，核对独立入口、聚合菜单、已安装资源和本次实际生成的脚本。覆盖真实登录环境和继承禁色的情况，区分源码、伪终端验色及真实菜单触发的证据。具体结果见 `项目相关报告/右键脚本终端输出资产盘点.md#finder-flutter-terminal-20261220`。用户于 2026-12-21 按终端截图确认「拉取 Flutter Pub 依赖」的显示约定。成功步骤、完整的 Flutter 版本 JSON 和 `Dart SDK version` 整行用绿色，正在执行的步骤用黄色，失败结果用红色，工程目录和 Flutter 命令的实际路径用蓝色。此约定限定在该菜单，不固定 SDK 版本或本机路径。
 
 - <span id="folder-readme-20261215">文件夹右键打开 README.md</span>（2026-12-15 创建及更新，用户明确要求，confirmed）。适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`。右键目标文件夹时只打开该文件夹直属的 `README.md`，只检查一层，不递归。双端功能标识为 `open-readme`。macOS 实测 FinderSync 直接打开「文稿」下的文件会遇到 `-54 / permErr`，临时目录测试未覆盖该权限场景。1.1 改由配套宿主复核文件身份并交给默认应用，在「文稿」下的真实工程通过 Finder 和 Typora 验证。实现与验收见 `项目相关报告/右键真实目标资产盘点.md#open-readme`。
+
+- <span id="folder-project-website">文件夹右键打开项目官网</span>（2026-12-28 创建及更新，用户明确要求，confirmed）。适用 `/Users/jobs/Documents/GitHub/JobsGenesis/OS@Extension`。右键目标文件夹时，直属子目录存在 `官网` 或 `.官网` 才显示「🏠 打开项目官网」，不递归。同名普通文件不算。点击后沿用 [[40-项目记忆/SourceTree-脚本体系#sourcetree-project-website|Sourcetree 的官网选择]]，默认本地，优先 `.官网/index.html`，其次 `官网/index.html`。取消或无有效首页时不打开，选远程才核验 GitHub Pages。用户于 2026-12-28 确认 macOS 选择框和错误提示均需显示官网图标。两处共用宿主随包图标，缺失时回退到系统地球符号。
 
 - <span id="mermaid-export-sources-20261213">双端 Mermaid 导出入口</span>（2026-12-13 创建，2026-12-14 更新，用户明确确认）。`JobsGenesis/JobsCommand@Others` 与 `JobsGenesis/OS@Extension` 同时维护 MacOS 和 WindowsOS 版本。右键 `.md` 文档直接读取选择，桌面空白处右键或直接运行脚本时必须询问数据源，接受输入或拖入 Markdown 文件、递归目录。来源留空或指定路径无效时说明原因并持续重问，直到输入正确或用户主动停止。所有交互入口都询问输出文件夹，支持输入或拖入，回车默认当前用户系统桌面，目录不可用时重问。每次导出按成功文件数保存，单个文件直接放在目标目录，多个文件统一放入本次新建的同一个子文件夹。两端独立工具和菜单随包资源保持同一行为，README 说明 `export.cjs` 负责路径校验、提取与渲染图表，须与启动器一同保留。
 

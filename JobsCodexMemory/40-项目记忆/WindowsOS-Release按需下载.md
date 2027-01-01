@@ -1,11 +1,11 @@
 ---
 type: project-memory
 status: active
-scope: WindowsOS Release 下载入口
+scope: WindowsOS 官网与 Release 下载入口
 repository: /Users/jobs/Documents/Github/WindowsOS
-source: 2026-11-06 用户按键要求与分卷误报反馈；2026-11-13 合并目录重询及随后平台外层相对路径快捷入口整理要求
+source: 2026-11-06 用户按键要求与分卷误报反馈；2026-11-13 合并目录重询及随后平台外层相对路径快捷入口整理要求；2026-12-27 官网版本卡与光盘交互要求；2026-12-28 取消模型下方操作栏
 created: 2026-11-06
-updated: 2026-11-13
+updated: 2026-12-28
 tags:
   - codex-memory
   - project
@@ -27,6 +27,7 @@ tags:
 - [四、下载进度与下载后合并](#download-progress-and-merge)
 - [五、验证范围](#validation)
 - [六、每个版本仓库的双端下载入口](#per-repository-platform-downloaders)
+- [七、官网版本卡与光盘](#windowsos-site)
 
 </details>
 <!-- jobs-toc:end -->
@@ -35,9 +36,9 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：75（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：76（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-> 记录 `/Users/jobs/Documents/Github/WindowsOS` 的 Release 下载入口交互约定与有限验证，不推广为其它脚本的默认行为。
+> 记录 `/Users/jobs/Documents/Github/WindowsOS` 的官网与 Release 下载入口交互约定与有限验证，不推广为其它脚本的默认行为。
 
 ## 一、<span id="release-selection">多选按键与分卷识别</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -114,5 +115,9 @@ tags:
 - 验证范围：MacOS 新入口 47 项隔离检查通过，含真实 fzf / PTY 导航、搬移改名与中文空格路径、错仓拒绝、模拟小文件下载落点和校验跳过；WindowsOS 在本机 PowerShell 的 31 项隔离检查及 18 项独立定向检查通过，含本地 HTTPS / Range 续传、连续 100 次错误后恢复、跨端身份、分页与文件锁；原生 Windows CMD / fzf / WinPS 5.1 与真实镜像下载尚未验收。此记录不授权提交或推送。
 
 - 六版本子仓附件列表（2026-11-09，需求 confirmed／实现 scoped-verified）：12 份 MacOS／WindowsOS 实施下载器及 12 份就近 README 已同步[附件首行全选规则](#download-asset-list-all)。仅附件调用显式启用下载作用域；单项 Enter 勾选／取消、Space 确认，多项首行全选 Enter／Space 映射完整真实附件计划，继续原最终确认。MacOS 13 场景 25 项真实 fzf／PTY 断言、WindowsOS 19 项隔离＋5 项单项对齐＋12 项独立确认保护检查，以及六仓／作用域 21 项检查通过；12 份 README 的链接及目录检查通过。没有真实 API、镜像下载或实际忽略配置写入；Windows 原生 CMD／fzf／WinPS 5.1 仍未验收。
+
+## 七、<span id="windowsos-site">官网版本卡与光盘</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 2026-12-27 用户截图和明确要求，confirmed，2026-12-28 根据用户新截图更新。适用 `/Users/jobs/Documents/GitHub/WindowsOS/.官网/index.html`。每个 Windows 版本只占一张卡片，卡内分别链接对应子仓的 GitHub README.md 和 Releases。首屏三维光盘可点按弹出，再点收回。模型下方不显示版本选择、操作提示或复位按钮。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

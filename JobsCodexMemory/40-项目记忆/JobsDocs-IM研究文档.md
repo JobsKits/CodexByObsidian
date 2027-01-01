@@ -4,7 +4,7 @@ status: confirmed
 scope: JobsDocs IM 技术研究与自建产品需求
 source: 用户于 2026-09-25 确认完整 iOS IM 研究范围，2026-10-07 确认自建 IM 方向、三阶段/主营内核、低门槛部署与 AI 主力，2026-10-08 明确独立从零新建、本人 Swift 模板与 iOS SQLite 引擎，并委托 Codex 完成工程选型与验证、强调后端正式灾备、多端同步竞品对标和架构图交付；2026-10-09要求按审计意见整改原文、回归并同步README
 created: 2026-09-25
-updated: 2026-12-27
+updated: 2027-01-01
 tags:
   - ios
   - im
@@ -53,7 +53,7 @@ tags:
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：243（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：246（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 分别记录已确认的技术研究范围与自建产品约束；不把选型候选或尚未实施的能力写成已完成事实。
 
@@ -62,10 +62,11 @@ tags:
 - <span id="jobsprods-location">当前产品项目位置</span>：来源：用户2026-11-17明确要求将学术服务平台、啄木鸟维修平台-V3.8、JobsIM移入新建的 `JobsProds/`；状态 confirmed；2026-11-17 创建，2026-12-24 根据用户指示更新。`/Users/jobs/Documents/GitHub/JobsProds/JobsIM/` 现在是两期的分组目录。原单仓根路径和分期平铺路径均已被取代（superseded），历史条目按[[40-项目记忆/JobsProds-产品工程总览#jobsim-editions-20261223|JobsIM 分期、官网与本地提交约定]]解析到对应工作区。研究文档的现行入口见下文。本轮整目录移动，目录设备号与inode、Git工作区状态前后一致，原有未提交改动保留；未做业务运行或构建验收。
 
 - 仓库：`/Users/jobs/Documents/Github/JobsDocs`。
-- <span id="jobsdocs-im-learning">IM 研习入口</span>。用户于 2026-12-25 确认，状态 confirmed，创建和更新于当日。唯一总册为 `/Users/jobs/Documents/GitHub/JobsDocs/IM.md/IM.md`。同目录的 `telegram/telegram.md` 是单独的 iOS 源码精读，`index.html` 是左上角署名「IM学习研讨」的离线 Three.js 学习页。面向懂 iOS 但缺少 IM 产品与开发经验的读者。从多个独立的产品故障入手，用口语讲现象、猜测、复现和验证，避免围绕回执丢失一个例子讲完整份手册。保留 `#cases` 按现象选题，`#intro-ack` 的回执演示可切回时序图，示例编号与 1.2 一致。 用户于 2026-12-27 确认（confirmed）将源码下载与 iOS 精读合到一个「Telegram 专题」。另在 /Users/jobs/Documents/GitHub/JobsDocs/Bazel/ 独立维护 Bazel.md、配套 index.html 与 lab/，和 IM 专题互链。从熟悉 Xcode 的开发者视角讲清采用原因、历史、实际操作和迁移成本。知名 App 案例按平台和公开资料区分，不能从公司其他团队或依赖库的使用推断主工程。
+- <span id="telegram-kit-lab-20270101">TelegramKitLab 双端组件研习</span>。用户于 2027-01-01 确认（confirmed）在 GitHub 目录集中维护独立的 Swift 和 Objective-C 演示工程，选址 `/Users/jobs/Documents/GitHub/TelegramKitLab/`。从当前 Telegram iOS 源码抽取组件，沿用上游命名，便于后续逐项平行对账。每个组件配中文 README 和匹配的官网，分析结构、机制、原理并给出评价。根 README 和官网汇总所有组件。
+- <span id="jobsdocs-im-learning">IM 研习入口</span>。用户于 2026-12-25 确认，状态 confirmed，2026-12-31 更新入口。唯一总册为 `/Users/jobs/Documents/GitHub/JobsDocs/IM/IM.md`。同目录的 `telegram/telegram.md` 是单独的 iOS 源码精读，`index.html` 是左上角署名「IM学习研讨」的离线 Three.js 学习页。面向懂 iOS 但缺少 IM 产品与开发经验的读者。从多个独立的产品故障入手，用口语讲现象、猜测、复现和验证，避免围绕回执丢失一个例子讲完整份手册。保留 `#cases` 按现象选题，`#intro-ack` 的回执演示可切回时序图，示例编号与 1.2 一致。 用户于 2026-12-27 确认（confirmed）将源码下载与 iOS 精读合到一个「Telegram 专题」。另在 /Users/jobs/Documents/GitHub/JobsDocs/Bazel/ 独立维护 Bazel.md、配套 index.html 与 lab/，和 IM 专题互链。从熟悉 Xcode 的开发者视角讲清采用原因、历史、实际操作和迁移成本。知名 App 案例按平台和公开资料区分，不能从公司其他团队或依赖库的使用推断主工程。
 - 旧 iOS 目录内总册、四篇专题、SQL 面试手册和 Telegram 旧笔记的分散路径已被取代（superseded）。后续核对一手资料与源码后维护统一版本，不再并行保留旧稿。面试口述区分亲自做过的实验、源码证据和上线经历，不能把 AI 编写的 JobsIM 当成本人项目实战。
-- 用户于 2026-12-26 确认（confirmed）Telegram 源码下载跨 Mac 和 Windows，命名为 `【MacOS】Telegram 源代码下载.command`、`【WindowsOS】Telegram 源代码下载.cmd`（同目录 `.ps1`），脚本按功能封装并有中文注释和 Mermaid 说明。位于 `IM.md/telegram/`，学习页和博客分发 Mac 单文件与 Windows 整包。每个所选版本只保留一份 Git 源码，依赖与开发入口在原目录准备。旧 ZIP 阅读版外加同级 -Xcode 工作树的方案已被取代（superseded）。目前菜单覆盖 iOS、Android、Android X、Desktop、原生 macOS、Web K、Web A 和 TDLib。跟随上游真实工程或导入入口，区分打开阅读和编译运行。 2026-12-27 用户确认（confirmed）两端各有配套的 Telegram API 配置向导。IM 总册、Telegram 专题、脚本 README 与网页同步说明六步。浏览器由本人登录并申请应用，终端回填两项应用凭据，仓库外保存私有 JSON。Windows 的文件交给 Mac 导入，经确认刷新原工程、编译并运行模拟器。普通下载器的已有工程打开行为保留。记忆、文档和公共附件不放个人凭据。
-- 用户于 2026-12-25 至 26 日确认（confirmed）下载默认放在脚本旁。使用 fzf，提供无 fzf 的数字选择。存在目标则先询问，回车默认覆盖，n 沿用已有源码继续工程询问。显示下载速度、处理断流并遵循[[30-工作流决策/工作流决策#development-download-routing-20261216|自动下载选路]]，境外或地区未知不额外启用代理。Mac 生成工程单独确认，n 跳过，先体检 Python。Xcode 版本不符要提示风险，回车按本机版本继续并传 --overrideXcodeVersion，保持已运行的 Xcode，首次生成只显示路径，已有工程回车打开成功返回 0。源码会迁移或更新，保留 `telegram/telegram.md#tg-files` 的文件名、相对目录、职责、搜索词及固定提交链接，不另建导读工作区。改正文、脚本或 README 后从 `IM.md/.web` 构建并核验单文件网页和 Windows 包，按[[40-项目记忆/JobsDocs-博客自动构建|JobsDocs 博客约定]]核对本地页面和附件。
+- 用户于 2026-12-26 确认（confirmed）Telegram 源码下载跨 Mac 和 Windows，命名为 `【MacOS】Telegram 源代码下载.command`、`【WindowsOS】Telegram 源代码下载.cmd`（同目录 `.ps1`），脚本按功能封装并有中文注释和 Mermaid 说明。位于 `IM/telegram/`，学习页和博客分发 Mac 单文件与 Windows 整包。每个所选版本只保留一份 Git 源码，依赖与开发入口在原目录准备。旧 ZIP 阅读版外加同级 -Xcode 工作树的方案已被取代（superseded）。目前菜单覆盖 iOS、Android、Android X、Desktop、原生 macOS、Web K、Web A 和 TDLib。跟随上游真实工程或导入入口，区分打开阅读和编译运行。 2026-12-27 用户确认（confirmed）两端各有配套的 Telegram API 配置向导。IM 总册、Telegram 专题、脚本 README 与网页同步说明六步。浏览器由本人登录并申请应用，终端回填两项应用凭据，仓库外保存私有 JSON。普通下载器的已有工程打开行为保留。2026-12-28 用户确认（confirmed）两个 Mac .command 各置于含后缀的同名平级目录，各有 README.md。配置向导直达 https://my.telegram.org/apps，首屏选项只提示一次。可仅保存配置，继续生成和编译前必须询问源码位置，无效反复询问，允许主动取消。编译显示进度，自动打开所选模拟器。Windows 在官方 Telegram Android 工程上体检、经确认补齐环境、编译并运行选定的模拟器，缺工程明确提示，另可导出配置给 Mac。没有官方原生鸿蒙工程时不提供鸿蒙入口。脚本目录不存放 Windows ZIP，只在离线页和博客提供下载包。记忆、文档和公共附件不放个人凭据。
+- 用户于 2026-12-25 至 26 日确认（confirmed）下载默认放在脚本旁。使用 fzf，提供无 fzf 的数字选择。存在目标则先询问，回车默认覆盖，n 沿用已有源码继续工程询问。显示下载速度、处理断流并遵循[[30-工作流决策/工作流决策#development-download-routing-20261216|自动下载选路]]，境外或地区未知不额外启用代理。Mac 生成工程单独确认，n 跳过，先体检 Python。Xcode 版本不符要提示风险，回车按本机版本继续并传 --overrideXcodeVersion，保持已运行的 Xcode，首次生成只显示路径，已有工程回车打开成功返回 0。源码会迁移或更新，保留 `telegram/telegram.md#tg-files` 的文件名、相对目录、职责、搜索词及固定提交链接，不另建导读工作区。改正文、脚本或 README 后从 `IM/.web` 构建并核验单文件网页和 Windows 包，按[[40-项目记忆/JobsDocs-博客自动构建|JobsDocs 博客约定]]核对本地页面和附件。
 - 2026-12-26 实测（scoped-verified）新版在脚本旁 `Telegram-iOS-latest` 检出 4334a025cfdf，核对 14 个子模块，使用 Xcode 27.3 与研读配置原地生成 `Telegram/Telegram.xcodeproj`，工程及 Scheme 校验通过。Windows 脚本在 Mac PowerShell 和本地测试仓库验证，未在 Windows 实机验证。用户同日明确要求（confirmed）在 IM.md 官网提供手动操作的 Telegram 专题。#tg-source 从官网下载地址、生成工程到模拟器和真机分步讲解，区分脚本代做项与实际验证。原工程研读签名仍缺描述文件。同一工作树用 build-input/JobsSimulator/BUILD.bazel 生成 Telegram/Telegram-Simulator.xcodeproj，只有模拟器 Debug，详见 #tg-simulator。两种编译路径（直接 Bazel 和 xcodebuild 的 Telegram Scheme）均在 iOS 27.3 启动到欢迎页，后者用 LLDB 命中 Telegram 模块 main 符号断点。#tg-device 仅为个人签名步骤。未验证登录、收发和真机。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、已确认的范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -75,6 +76,10 @@ tags:
 - 这项约束仅适用于本套 IM 研究文档，不据此推断所有技术文档都必须扩写成百科。
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、自建 IM 产品的已确认约束 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- <span id="jobsim-required-e2ee-20261231">JobsIM 一二期单聊与群聊强制端到端加密</span>。用户在 2026-12-31 明确要求，状态 confirmed，创建和更新 2026-12-31，范围为 /Users/jobs/Documents/GitHub/JobsProds/JobsIM/。一期和二期的 1 对 1 单聊与群聊都必须默认强制端到端加密，取消仅靠 HTTPS／WSS 传输保护的普通聊天选项，禁止失败时回落明文。官网和项目 README 同步解释加密范围、优势以及与传输加密的区别。此条记录产品要求，验收进度另查两期资产盘点。
+
+- <span id="jobsim-exchange-evaluation-20261228">JobsIM 第三期的交易所接入选型</span>。2026-12-28 用户明确希望将来接入交易所，要求先向初学者介绍中心化交易所（CEX）和去中心化交易所（DEX），按相同条件客观比较优劣，并分别论证两条路线与 JobsIM 的对接。适用范围为 JobsIM 进阶版的候选方案及 `/Users/jobs/Documents/GitHub/JobsDocs/区块链交易所/` 教程。创建与更新同日，意向 confirmed。运营地区和技术路线尚未确定，当前仅做本机演练，未授权实盘或修改 JobsIM 产品。
 
 - 来源与状态：2026-10-07 用户十二条明确说明，`confirmed`；只适用于自建 IM 产品，不替代第二章的既有技术研究范围。
 - 文档所属仓库：`/Users/jobs/Documents/Github/JobsIM`（原第十四章根目录布局已由第十八章需求归档取代）；产品总纲为 `IM需求明细表.md`，服务/硬件/后端依赖放在 `IM后端架构表.md`；原由后端承载表字段的分工已由第十六章的独立数据库文档取代，平台/工程/端侧数据与构建放在 `IM前端架构表.md`，逐项交付台账为 `IM功能验收表.md`，输入原表为 `IM需求明细表.xlsx`。此处原“需求阶段尚无业务工程”已superseded，现按第十八章授权执行I编码。
@@ -107,7 +112,7 @@ tags:
 
 - 来源与状态：用户于 2026-10-07 明确要求融合进需求/架构/验收三表，`confirmed`；只适用于自建 IM 产品。本文第三章旧分档由本章取代，不修改其他 IM 研究范围。
 - 主营业务始终聚焦消息传递；基础版内核仅纯文本单聊，标准版增量支持静态图/动图、音频/视频消息、文件和群聊，高级版继承标准并强化私密性和聊天体验。原有身份、运维、机器人、中间件、会员等周边仍保留，但不成为主营消息可用的必经依赖。
-- 阅后即焚、对话加密以及消息置顶、@群成员、消息收藏属于高级能力；加密模块必须独立，允许切换加解密协议。具体安全协议与协商/迁移细节由 Codex 依第八章选定并验证，不能记成已实现或已审计。
+- 对话加密仅属高级能力的旧分期已 superseded，见[[40-项目记忆/JobsDocs-IM研究文档#jobsim-required-e2ee-20261231|JobsIM 一二期单聊与群聊强制端到端加密]]。原记录中的阅后即焚以及消息置顶、@群成员、消息收藏属于高级能力；加密模块必须独立，允许切换加解密协议。具体安全协议与协商/迁移细节由 Codex 依第八章选定并验证，不能记成已实现或已审计。
 - 收讫后 n 秒删除的 n 由后台配置，不在代码中写死；触发删除必须预留回调，方便未来接入其他行为。删除生命周期与扩展接口作为基础内核设计、后续版本继承；云端副本清理与高级阅后即焚分别定义。
 - 需求、架构与验收表共同维护这些边界；当前仅文档设计，代码尚未实现、三个阶段尚未验收/封版。
 
@@ -200,7 +205,7 @@ tags:
 
 - 来源与状态：用户于2026-11-14明确要求先吸收友商／竞品优势完善现有JobsIM需求，最后再写代码；SDK在核心代码形成后考虑；全局只维护一套需求，不建V1.0等平行版本或版本对照。状态confirmed，适用仓库 `/Users/jobs/Documents/Github/JobsIM`，创建／更新2026-11-14。
 - 当前I基础自托管优先快速搭建并覆盖更多自有日常能力：本地账号密码／非邮件恢复、单聊群聊、文字／图动图／语音视频消息／文件、群管理、回复编辑反应转发搜索、@／置顶／收藏、静态头像、前台及本地通知、主题／十语和备份恢复。此前纯文本基础、标准才媒体群、高级才@／置顶／收藏的阶段划分已superseded；基础完整五端目标保留，可先交付范围明确的端侧试用。
-- 外部业务账号／凭据／费用／资质／厂商通道及独立专项资源后排：II邮件OTP／SMTP、远程推送、RTC／TURN、地图、通讯录发现和协作自动化；III加密／协议切换／焚毁、多入口、强保护灾备及特定业务。自托管开源数据库／缓存／编解码不是延后普通媒体／群功能的理由。SDK及宿主接入产品化列代码稳定后的II-06，不作基础门禁。
+- 外部业务账号／凭据／费用／资质／厂商通道及独立专项资源后排：II邮件OTP／SMTP、远程推送、RTC／TURN、地图、通讯录发现和协作自动化；III协议切换／焚毁（仅在 III 提供端到端加密的旧安排已 superseded，见[[40-项目记忆/JobsDocs-IM研究文档#jobsim-required-e2ee-20261231|JobsIM 一二期单聊与群聊强制端到端加密]]）、多入口、强保护灾备及特定业务。自托管开源数据库／缓存／编解码不是延后普通媒体／群功能的理由。SDK及宿主接入产品化列代码稳定后的II-06，不作基础门禁。
 - 部署保护档独立于功能标段：基本自托管默认，强保护完整A/D/B/C/E/F及原RPO/RTO合同归III-02，启用后仍须守住。基本档的日志与restore_epoch不能随业务PITR回滚；after_receipt等不可逆功能具备相应端存储及删除事实保护后才可启用。
 - 用户进一步明确基础聊天不接入支付；普通支付、IM内部资金转账／账单、数字货币钱包收付款均后续专项。普通支付按用户不具备支付牌照的约束接持牌渠道SDK／API；数字货币范围是钱包收款和付款，网络／资产／地址／手续费、签名广播确认、交易哈希与对账分别定义，不将链上钱包与内部余额混同，不推断免牌照或合规结论。
 - 用户插入询问并确认IM加密协议可切换及地图定位：原E2EE／协议选择切换／旧密文可读与不降级要求保留；单次／实时位置、地图卡片、双向授权的附近发现保留在后续扩展，不作为基础依赖。

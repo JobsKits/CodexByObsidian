@@ -5,7 +5,7 @@ scope: "Jobs Inline Ask · VS Code 桌面扩展"
 repository: "/Users/jobs/Documents/GitHub/JobsProds/JobsInlineAsk"
 source: "用户 2026-12-15 明确要求按行或指定名称提问、原位显示请求状态、提供双端安装脚本和 README，并告知已移入 JobsProds"
 created: 2026-12-15
-updated: 2026-12-21
+updated: 2026-12-29
 tags:
   - codex-memory
   - project
@@ -41,7 +41,7 @@ tags:
 
 - <span id="inline-ask-site">独立官网</span>。用户于 2026-12-21 明确要求（confirmed，当日创建与更新）在 JobsInlineAsk 根目录维护 Three.js 官网，由用户推送代码后经 GitHub Pages 自动发布，根 README 前言保留官网地址。入口为 `官网/index.html`，本地示例演示行尾问答，提供双端安装包。本地配置按 `JobsKits/JobsInlineAsk` 的 `main` 分支编写，预期地址为 [官网](https://jobskits.github.io/JobsInlineAsk/)，实际仓库和首次上线待核。
 
-- 2026-12-15，scoped-verified。版本 `JobsKits.jobs-inline-ask@1.0.1`，源码在 `代码/项目代码/VSCode`。双端入口位于 `部署`，共用 `部署/公共组件/JobsInlineAsk` 内的 VSIX 与发布清单。MacOS 已安装，隔离宿主实测名称提问、接受和撤销。WindowsOS 脚本在 MacOS 的 PowerShell 上隔离验证，原生双击待核。既有窗口升级后需重载，旧标记可手动「解释当前行」。
+- 2026-12-15，scoped-verified。版本 `JobsKits.jobs-inline-ask@1.0.1`，源码在 `代码/项目代码/VSCode`。双端入口位于 `部署`，当时共用 `部署/公共组件/JobsInlineAsk` 内的 VSIX 与发布清单（历史布局，superseded。2026-12-29 起按[[30-工作流决策/软件项目开发与交付规范#deployment-portable-self-contained|所有工程按系统独立交付部署脚本]]执行）。MacOS 已安装，隔离宿主实测名称提问、接受和撤销。WindowsOS 脚本在 MacOS 的 PowerShell 上隔离验证，原生双击待核。既有窗口升级后需重载，旧标记可手动「解释当前行」。
 - 复用 CLI 登录，工作区授权由用户选择。按名称提问优先取工作区内定义，缺少定义时提示推测。显示请求秒数，预览后按 Tab 写入，Esc 取消。具体边界见工程资产盘点。该条只适用此插件，不作为其他工程自动发送源码的授权。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>
